@@ -1,0 +1,12 @@
+{"width":1280,"height":720,"fps":30,"shots":[
+ {"duration":3.5,"text":"Everyone was winning. Except him.","bg":"#0e0e0e"},
+ {"duration":3,"counter":"THEIRS 1,231  /  MINE 0","text":"[POV phone: friend with new car]","text_size":28,"bg":"#15171a"},
+ {"duration":3,"counter":"THEIRS 1,231  /  MINE 0","text":"he's younger than you.","text_color":"#7fd17f","text_size":40,"text_pos":"top","bg":"#15171a"},
+ {"duration":3,"counter":"THEIRS 1,412  /  MINE 0","text":"what's the point. someone already did it better.","text_color":"#7fd17f","text_size":34,"bg":"#15171a"},
+ {"duration":3,"counter":"THEIRS 1,500  /  MINE 0","text":"you're behind.","text_color":"#7fd17f","text_size":72,"bg":"#101010"},
+ {"duration":3,"text":"They weren't ahead. They had just started.","bg":"#0e0e0e"},
+ {"duration":2.5,"counter":"THEIRS 1,500  /  MINE 1","text":"DAY 1.","text_size":96,"bg":"#1b1712"},
+ {"duration":3,"counter":"MINE 47","text":"3 views.     delete it.","text_color":"#7fd17f","text_size":40,"bg":"#1b1712"},
+ {"duration":3,"text":"Envy shows you their finish line.\nIt hides their first step.","text_size":38,"bg":"#2a1c12"},
+ {"duration":4,"text":"ENVY.","text_size":96,"bg":"#0e0e0e"}
+]}
