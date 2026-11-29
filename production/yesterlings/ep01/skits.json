@@ -1,52 +1,207 @@
 {
   "_comment": "Dialogue skits inserted AFTER narration line index `after`. Each line: who (character id), text. Voices are assigned per character in `voices`.",
   "voices": {
-    "steward": {"speaker": "eric", "instruct": "Smug, bored medieval official, slightly nasal, dry sarcasm."},
-    "you": {"speaker": "aiden", "instruct": "Young peasant man, surprised and frustrated, natural conversational tone."},
-    "lord": {"speaker": "dylan", "instruct": "Arrogant rich lord, slow, condescending, posh."},
-    "priest": {"speaker": "uncle_fu", "instruct": "Calm old priest, soft but firm, slightly sing-song."},
-    "mother": {"speaker": "serena", "instruct": "Tired but loving peasant mother, gentle, a little sad."},
-    "kid": {"speaker": "vivian", "instruct": "Small cheerful child, high and sweet, innocent."},
-    "neighbor": {"speaker": "ryan", "instruct": "Nervous peasant neighbour, whispering urgently."},
-    "collector": {"speaker": "eric", "instruct": "Cold tax collector, flat and unimpressed, clipped words."},
-    "guard": {"speaker": "dylan", "instruct": "Dim but confident guard, loud and blunt."}
+    "steward": {
+      "speaker": "eric",
+      "instruct": "Smug, bored medieval official, slightly nasal, dry sarcasm."
+    },
+    "you": {
+      "speaker": "aiden",
+      "instruct": "Young peasant man, surprised and frustrated, natural conversational tone."
+    },
+    "lord": {
+      "speaker": "dylan",
+      "instruct": "Arrogant rich lord, slow, condescending, posh."
+    },
+    "priest": {
+      "speaker": "ryan",
+      "instruct": "Old calm village priest, slow, soft, gentle but firm, deep voice."
+    },
+    "mother": {
+      "speaker": "serena",
+      "instruct": "Tired but loving peasant mother, gentle, a little sad."
+    },
+    "kid": {
+      "speaker": "vivian",
+      "instruct": "Small cheerful child, high and sweet, innocent."
+    },
+    "neighbor": {
+      "speaker": "ryan",
+      "instruct": "Nervous peasant neighbour, whispering urgently."
+    },
+    "collector": {
+      "speaker": "eric",
+      "instruct": "Cold tax collector, flat and unimpressed, clipped words."
+    },
+    "guard": {
+      "speaker": "dylan",
+      "instruct": "Dim but confident guard, loud and blunt."
+    }
   },
   "skits": [
-    {"after": 4, "scene": "skitMerchet", "lines": [
-      {"who": "steward", "text": "A wedding? Lovely. That'll be one merchet."},
-      {"who": "you", "text": "To marry off my own daughter?"},
-      {"who": "steward", "text": "Especially your own daughter."}]},
-    {"after": 9, "scene": "skitWeek", "lines": [
-      {"who": "lord", "text": "Monday, Wednesday, Friday. My field."},
-      {"who": "you", "text": "And when do I work mine?"},
-      {"who": "lord", "text": "Sunday's free. Go to church."}]},
-    {"after": 10, "scene": "skitTithe", "lines": [
-      {"who": "priest", "text": "One tenth, my son."},
-      {"who": "you", "text": "One tenth of what?"},
-      {"who": "priest", "text": "Of everything."}]},
-    {"after": 13, "scene": "skitPig", "lines": [
-      {"who": "kid", "text": "Goodnight, Agnes!"},
-      {"who": "mother", "text": "Sweetheart... don't get attached."}]},
-    {"after": 14, "scene": "skitRumor", "lines": [
-      {"who": "neighbor", "text": "Did you hear? The port towns are sick. People are dying in days."},
-      {"who": "you", "text": "That's far away. It won't come here."}]},
-    {"after": 23, "scene": "skitWages", "lines": [
-      {"who": "lord", "text": "Same pay as last year."},
-      {"who": "you", "text": "Last year there were four hundred of us, my lord."},
-      {"who": "lord", "text": "...Fine. Double."}]},
-    {"after": 25, "scene": "skitArrest", "lines": [
-      {"who": "guard", "text": "You're under arrest!"},
-      {"who": "you", "text": "For what?"},
-      {"who": "guard", "text": "Asking for a raise."}]},
-    {"after": 35, "scene": "skitTax", "lines": [
-      {"who": "collector", "text": "One shilling. Each."},
-      {"who": "you", "text": "Each? There are five of us!"},
-      {"who": "collector", "text": "Then that's five shillings."}]},
-    {"after": 38, "scene": "skitMarch", "lines": [
-      {"who": "neighbor", "text": "We march at dawn. Are you coming?"},
-      {"who": "you", "text": "I... I have children."}]},
-    {"after": 50, "scene": "skitHeriot", "lines": [
-      {"who": "steward", "text": "My condolences to the family."},
-      {"who": "steward", "text": "I'll be taking the cow."}]}
+    {
+      "after": 4,
+      "scene": "skitMerchet",
+      "lines": [
+        {
+          "who": "steward",
+          "text": "A wedding? Lovely. That'll be one merchet."
+        },
+        {
+          "who": "you",
+          "text": "To marry off my own daughter?"
+        },
+        {
+          "who": "steward",
+          "text": "Especially your own daughter."
+        }
+      ]
+    },
+    {
+      "after": 9,
+      "scene": "skitWeek",
+      "lines": [
+        {
+          "who": "lord",
+          "text": "Monday, Wednesday, Friday. My field."
+        },
+        {
+          "who": "you",
+          "text": "And when do I work mine?"
+        },
+        {
+          "who": "lord",
+          "text": "Sunday's free. Go to church."
+        }
+      ]
+    },
+    {
+      "after": 10,
+      "scene": "skitTithe",
+      "lines": [
+        {
+          "who": "priest",
+          "text": "A tenth, my son."
+        },
+        {
+          "who": "you",
+          "text": "One tenth of what?"
+        },
+        {
+          "who": "priest",
+          "text": "Of everything."
+        }
+      ]
+    },
+    {
+      "after": 13,
+      "scene": "skitPig",
+      "lines": [
+        {
+          "who": "kid",
+          "text": "Good night, Agnes!"
+        },
+        {
+          "who": "mother",
+          "text": "Sweetheart... don't get attached."
+        }
+      ]
+    },
+    {
+      "after": 14,
+      "scene": "skitRumor",
+      "lines": [
+        {
+          "who": "neighbor",
+          "text": "Did you hear? The port towns are sick. People are dying in days."
+        },
+        {
+          "who": "you",
+          "text": "That's far away. It won't come here."
+        }
+      ]
+    },
+    {
+      "after": 23,
+      "scene": "skitWages",
+      "lines": [
+        {
+          "who": "lord",
+          "text": "Same pay as last year."
+        },
+        {
+          "who": "you",
+          "text": "Last year there were four hundred of us, my lord."
+        },
+        {
+          "who": "lord",
+          "text": "Fine. Double."
+        }
+      ]
+    },
+    {
+      "after": 25,
+      "scene": "skitArrest",
+      "lines": [
+        {
+          "who": "guard",
+          "text": "You're under arrest!"
+        },
+        {
+          "who": "you",
+          "text": "For what?"
+        },
+        {
+          "who": "guard",
+          "text": "For asking for a raise."
+        }
+      ]
+    },
+    {
+      "after": 35,
+      "scene": "skitTax",
+      "lines": [
+        {
+          "who": "collector",
+          "text": "One shilling. Each."
+        },
+        {
+          "who": "you",
+          "text": "Each? There are five of us!"
+        },
+        {
+          "who": "collector",
+          "text": "Then that's five shillings."
+        }
+      ]
+    },
+    {
+      "after": 38,
+      "scene": "skitMarch",
+      "lines": [
+        {
+          "who": "neighbor",
+          "text": "We march at dawn. Are you coming?"
+        },
+        {
+          "who": "you",
+          "text": "I... I have children."
+        }
+      ]
+    },
+    {
+      "after": 50,
+      "scene": "skitHeriot",
+      "lines": [
+        {
+          "who": "steward",
+          "text": "My condolences to the family."
+        },
+        {
+          "who": "steward",
+          "text": "I'll be taking the cow."
+        }
+      ]
+    }
   ]
 }

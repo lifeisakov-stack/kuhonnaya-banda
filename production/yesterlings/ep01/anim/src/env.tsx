@@ -121,7 +121,7 @@ export const Fire: React.FC<{ x: number; y: number; s?: number; glow?: number }>
 export const Cradle: React.FC<{ x: number; y: number; s?: number; baby?: boolean; mood?: "sleep" | "scared" | "happy" }> = ({ x, y, s = 1, baby = true, mood = "sleep" }) => {
   const f = useCurrentFrame();
   return (<g transform={`translate(${x} ${y}) scale(${s}) rotate(${osc(f, 70, 3)})`}>
-    {baby && <Bean x={0} y={-30} s={1.05} age="baby" mood={mood} />}
+    {baby && <Bean x={0} y={-20} s={1.5} age="baby" mood={mood} />}
     <path d="M-180 -90 Q0 60 180 -90" fill="#8a5a33" stroke={P.ink} strokeWidth={9} />
     <path d="M-195 -90 H195" stroke={P.ink} strokeWidth={11} strokeLinecap="round" />
   </g>);

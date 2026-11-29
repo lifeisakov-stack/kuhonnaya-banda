@@ -49,11 +49,11 @@ const Skit: React.FC<SceneProps & { bg: React.ReactNode; L: BeanProps & { id: st
 
 /* ---------------- narration beats ---------------- */
 export const N: Record<number, C> = {
-  0: ({ d }) => { const c = cuts(d, 3); return <Shots flash shots={[
-    [c[0], <Stage d={c[1]} cam={[960, 560, 1, 960, 600, 1.12]}><HutInterior doctor={0}><Cradle x={1180} y={900} /></HutInterior></Stage>],
-    [c[1], <Stage d={d} start={c[1]} cam={[1180, 760, 2.2, 1180, 780, 2.5]}><HutInterior><Cradle x={1180} y={900} mood="scared" /></HutInterior></Stage>],
-    [c[2], <Stage d={d} start={c[2]} cam={[1385, 380, 2.2, 1385, 400, 2.7]} shakeAt={c[2] + 4}><HutInterior doctor={1}><Cradle x={1180} y={900} mood="scared" /></HutInterior></Stage>]]} />; },
-  1: ({ d }) => (<><Stage d={d} cam={[1180, 780, 2.6, 1180, 780, 3]}><HutInterior><Cradle x={1180} y={900} mood="scared" /></HutInterior></Stage><Slam text="It's being a {baby}." at={Math.round(d * 0.55)} y={110} /></>),
+  0: ({ d }) => { const f = useCurrentFrame(); const c = cuts(d, 3); return <Shots flash shots={[
+    [c[0], <Stage d={c[1]} cam={[1300, 600, 1.15, 900, 620, 1.25]}><Bg v="night" />{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(i) * 1920} cy={rnd(i + 3) * 420} r={2 + rnd(i + 5) * 2} fill="#f6efd4" opacity={0.5 + osc(f, 30, 0.4, i * 7)} />)}<circle cx={1600} cy={170} r={60} fill="#f6efd4" /><Hills col="#2c2a26" /><Ground col="#1f1c18" y={780} />{[0, 1, 2].map((i) => <g key={i}><Hut x={300 + i * 520} y={880} s={1.05} smoke={false} /><rect x={300 + i * 520 + 40} y={790} width={34} height={30} fill="#f2a541" opacity={0.8 + osc(f, 9, 0.2, i * 5)} /></g>)}<rect width={1920} height={1080} fill="#0a0d18" opacity={0.45} /><Bean x={1750 - lin(f, 0, c[1]) * 700} y={1000} s={1.1} acc="doctor" hood="#111" mood="angry" walk facing={-1} seed={4} /><Rain n={50} op={0.2} /></Stage>],
+    [c[1], <Stage d={c[2]} start={c[1]} cam={[960, 560, 1, 1180, 780, 1.9]}><HutInterior><Cradle x={1180} y={900} s={1.25} /></HutInterior></Stage>],
+    [c[2], <Stage d={d} start={c[2]} cam={[1385, 380, 2.2, 1385, 400, 2.7]} shakeAt={c[2] + 4}><HutInterior doctor={1}><Cradle x={1180} y={900} s={1.25} mood="scared" /></HutInterior></Stage>]]} />; },
+  1: ({ d }) => (<><Stage d={d} cam={[1180, 780, 1.9, 1180, 760, 2.2]}><HutInterior><Cradle x={1180} y={900} s={1.25} mood="scared" /></HutInterior></Stage><Slam text="It's being a {baby}." at={Math.round(d * 0.55)} y={110} /></>),
   2: ({ d }) => { const f = useCurrentFrame(); return (<AbsoluteFill><Stage d={d} cam={[960, 560, 1, 960, 560, 1.05]}><Bg v="parch" /><g transform={`translate(0 ${(1 - springIn(f, 6, 20)) * 400})`}><Bean x={960} y={1000} s={1.3} hourglass mood="happy" seed={3} /></g></Stage>
     <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Fraunces, serif", fontStyle: "italic", fontWeight: 900, fontSize: 72, color: P.ink, opacity: lin(f, 4, 14) }}>Once upon a time… there was</div>
     <div style={{ position: "absolute", top: 220, width: "100%", textAlign: "center", fontFamily: "Fraunces, serif", fontWeight: 900, fontSize: 140, color: P.red, scale: String(springIn(f, Math.round(d * 0.5), 14)) }}>you.</div></AbsoluteFill>); },
