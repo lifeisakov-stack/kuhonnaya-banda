@@ -1,0 +1,371 @@
+# lang=en dur=860
+[00:00] This is Jensen and Jensen has a huge problem.
+[00:03] For 33 years, he built one company.
+[00:06] It almost went broke and he saved it.
+[00:08] He bet a huge share of his profits on software
+[00:11] nobody wanted and waited 10 years to be right.
+[00:14] He turned a video game chip maker
+[00:16] into the most valuable company on earth.
+[00:18] 33 years and this week he lost it
+[00:22] because he couldn't keep his pants zipped.
+[00:24] We accept your resignation.
+[00:26] Can I keep the jacket?
+[00:27] No.
+[00:28] But that's Jensen's problem.
+[00:30] Here's Nvidia's.
+[00:31] Nobody thought he would actually go.
+[00:33] Two days before he quit, the betting markets gave it 18%
+[00:37] because nobody could picture Nvidia without him.
+[00:40] Nvidia never had a number two.
+[00:42] 60 people reported straight to one man.
+[00:44] No backup, no plan B.
+[00:46] There has to be somebody else.
+[00:48] The guy in the leather jacket.
+[00:50] That's Jensen.
+[00:51] The other guy in the leather jacket?
+[00:53] Wall Street has even put a price on it.
+[00:56] One analyst says Nvidia is worth $300 a share
+[00:59] with Jensen in that jacket and 225 with it empty.
+[01:02] That gap is almost $2 trillion.
+[01:05] Right now, the finance chief is holding it.
+[01:08] The president wants to hand it to Tim Cook
+[01:10] and on Tuesday, Nvidia reports its numbers
+[01:12] without him for the first time ever.
+[01:14] So how does a man throw away 33 years of work?
+[01:18] We've told that story already.
+[01:19] The big question is the one he left behind.
+[01:22] Can Nvidia survive without him?
+[01:28] April 1993, Jensen Huang and two other engineers
+[01:32] start a graphics chip company.
+[01:34] They call it Nvidia.
+[01:35] Jensen, Microsoft just set the rules for PC games.
+[01:39] Everything's triangles.
+[01:41] Our chip does curves.
+[01:43] Only curves.
+[01:45] Nvidia has cut a beautiful key for a lock
+[01:48] that just got changed.
+[01:49] Worse, its biggest customer, Sega,
+[01:51] is paying for the next chip built the same wrong way.
+[01:55] So Jensen flies to Japan.
+[01:57] Our chip is a dead end.
+[01:58] Cancel our contract.
+[02:00] Hire someone else.
+[02:01] You flew here to fire yourself?
+[02:03] Yes.
+[02:04] And keep the money you still owe us inside Nvidia
+[02:07] as an investment.
+[02:08] In the company whose chip doesn't work.
+[02:10] You'll probably lose it.
+[02:11] Sega said yes.
+[02:13] $5 million, and it kept Nvidia alive.
+[02:16] The reason?
+[02:17] Sega's boss simply believed in him.
+[02:20] How long have we got?
+[02:21] 30 days.
+[02:22] Same as always.
+[02:23] That was the company's motto.
+[02:25] 30 days from going out of business.
+[02:27] In 1997, its next chip sold about a million in four months.
+[02:32] And within a few years,
+[02:33] Nvidia was the king of gaming chips.
+[02:35] Then, in 2006, Jensen spent a big piece of the money
+[02:39] on something gamers would never see.
+[02:41] He called it CUDA.
+[02:43] A graphics chip does thousands of tiny sums at once.
+[02:46] Scientists could use that for anything.
+[02:48] Who pays for it?
+[02:49] Nobody, yet.
+[02:51] It cost Nvidia a huge share of its profits.
+[02:54] And for years, it earned almost nothing.
+[02:56] Three years.
+[02:57] Still flat.
+[02:59] It's eating our margins.
+[03:00] It's early.
+[03:01] I can't put early in a forecast.
+[03:04] Then leave it out of the forecast.
+[03:05] Keep it in the company.
+[03:06] In 2012, a team in Toronto won an image recognition contest
+[03:11] by a mile, with a program trained
+[03:13] on two Nvidia gaming cards.
+[03:15] Every AI lab on Earth noticed.
+[03:17] CUDA took a decade to pay off.
+[03:19] Today, nine of every 10 graphics chips
+[03:22] that run AI are Nvidia's.
+[03:24] And that finance chief?
+[03:25] He was right.
+[03:26] Every year CUDA lost money.
+[03:28] Cutting it was the sensible call.
+[03:30] Even the investors who think Nvidia will be fine
+[03:33] give Jensen's pipeline two years.
+[03:35] So who signs year three?
+[03:37] As of this week, Nvidia's boss is its finance chief.
+[03:43] Back to that test.
+[03:44] Name one Nvidia executive who isn't Jensen Huang.
+[03:48] You can't.
+[03:49] That was on purpose.
+[03:50] For years, Jensen was Nvidia's only face,
+[03:53] inside and out.
+[03:55] Most big companies are built like an office tower.
+[03:57] Nvidia was built like a bicycle wheel.
+[04:00] 60 people reported straight to Jensen.
+[04:03] No chief operating officer, no one-on-ones.
+[04:06] I don't have one-on-ones with them because it's impossible.
+[04:09] He even reviewed every employee's pay.
+[04:11] Who needs a decision?
+[04:13] Me.
+[04:13] Yes.
+[04:14] Yes.
+[04:14] No.
+[04:15] Yes.
+[04:15] Next.
+[04:16] It made Nvidia fast.
+[04:18] In Jensen's own words, my management style
+[04:20] is what made it possible for the company to grow.
+[04:23] It also meant this.
+[04:25] So who's number two?
+[04:27] There isn't one.
+[04:27] No succession plan either.
+[04:29] So what was the hub holding?
+[04:31] First, the customers.
+[04:33] Who buys all these chips?
+[04:34] Three direct buyers.
+[04:36] About $0.44 of every dollar this year so far.
+[04:39] And who did they deal with?
+[04:41] Guess.
+[04:41] One investor, Thomas Ferguson, said this.
+[04:44] As a student of economic history,
+[04:46] I don't know if there's ever been such a key man holding
+[04:49] so much of this industry up.
+[04:51] And that industry includes your money.
+[04:54] I don't own Nvidia.
+[04:55] You got an S&P 500 fund in there?
+[04:58] Yes.
+[04:59] Then you own Nvidia.
+[05:00] Put $10,000 in an S&P 500 fund, and $6,000 or $700 of it
+[05:05] is Nvidia.
+[05:06] One of the biggest bets in your whole retirement
+[05:09] is riding on one company.
+[05:11] And that company was riding on one man.
+[05:13] I never picked this guy.
+[05:15] You didn't have to.
+[05:16] You just had to save for retirement.
+[05:19] So my retirement rides on Tuesday.
+[05:22] And I didn't even get a vote.
+[05:23] Everybody has a call on Tuesday.
+[05:25] Most people never act on it.
+[05:27] Nvidia sits inside a fund they never picked.
+[05:30] I do have a theory.
+[05:32] I'm just not betting my retirement on it.
+[05:34] You don't have to.
+[05:35] Trench.io gives you access to stocks, crypto, and more
+[05:39] with up to 1,000x multiplier.
+[05:42] Meaning a trade that would normally make $20 in profit
+[05:46] could make $20,000 with 1,000x multiplier
+[05:49] because your position size is 1,000 times larger.
+[05:53] You can also never lose more than you put into a trade.
+[05:56] But your upside is uncapped.
+[05:59] So if you think Nvidia is going down
+[06:01] because their CEO just resigned, you
+[06:03] can place that trade with up to 1,000x like this.
+[06:07] Then the candles do what candles do.
+[06:09] And you close the trade whenever you like.
+[06:12] Thousands of people are already trading on trench.io
+[06:15] every day with over $10 billion in notional trading
+[06:19] volume and more than 2 million withdrawn so far.
+[06:22] Signing up is free.
+[06:24] And trench.io is giving five people $500 each.
+[06:28] Sign up with the code PAPERB.
+[06:30] It's on screen and in the first link in the description.
+[06:33] Now, back to Nvidia.
+[06:35] For 33 years, one man made the big bets there.
+[06:39] As of this week, someone very different makes them.
+[06:45] Thursday, November 12th, Nvidia's new boss
+[06:48] is Collette Cress, 13 years running Nvidia's money.
+[06:51] Before that, Cisco, Microsoft, and Texas Instruments.
+[06:55] Her job in public was reading out the results.
+[06:58] Now she's interim CEO and still CFO.
+[07:01] So the finance chief reports to herself.
+[07:03] I'd like money for something bold.
+[07:06] Show me the numbers.
+[07:08] There aren't any yet.
+[07:09] Then come back when there are.
+[07:11] Is she the new Jensen?
+[07:12] She's the one to steady the ship for a year.
+[07:16] Then they hire an outsider.
+[07:18] That's what an interim boss is for.
+[07:20] Keep customers calm.
+[07:21] Hit the numbers.
+[07:22] Break nothing.
+[07:23] We've seen this exact move before.
+[07:25] August 2010, HP's CEO, Mark Herd,
+[07:29] resigns after an investigation finds
+[07:31] a close personal relationship with a contractor
+[07:34] and inaccurate expense reports.
+[07:36] So who runs HP now?
+[07:39] Me, temporarily.
+[07:40] In two weeks, HP was $15 billion lighter.
+[07:45] One study later looked at six big CEO scandal exits.
+[07:49] Over the next year, HP did the worst of all six,
+[07:52] nearly 40 points behind the market.
+[07:54] Intel tried it too.
+[07:56] In 2018, its CEO resigned over a past relationship
+[08:00] with an employee.
+[08:01] So who runs Intel now?
+[08:03] Me, temporarily.
+[08:04] Want to make it permanent?
+[08:06] Sure.
+[08:07] Under Swan, Intel's next manufacturing step slipped again.
+[08:11] And in 2021, it replaced him with an engineer too late.
+[08:15] Last year, the company that had passed it, NVIDIA,
+[08:18] put $5 billion into Intel.
+[08:21] A burger chain can run on the spreadsheet.
+[08:23] A kitchen with three Michelin stars can't.
+[08:26] Its best dish exists because the chef tried something weird
+[08:29] and said, again, NVIDIA is that kitchen.
+[08:32] And the chef just walked out.
+[08:33] Rivals can smell it.
+[08:35] The first morning after the scandal broke,
+[08:37] Google unveiled a new AI chip built for governments
+[08:41] and regulated industries.
+[08:42] And every month NVIDIA goes without a permanent boss,
+[08:45] rivals sales pitch gets easier.
+[08:48] Steadying the ship is the job.
+[08:50] Look at what calm costs.
+[08:51] Colette, would you bet a huge share of our profits
+[08:54] on something with no customers for years?
+[08:57] What's the return?
+[08:58] Nobody knows.
+[09:00] Then no.
+[09:01] Perfect answer.
+[09:02] It is.
+[09:03] It's also the answer that would have killed CUDA.
+[09:08] Apple lost Steve Jobs twice.
+[09:10] The first time, it nearly went broke.
+[09:13] The second time, it became one of the richest companies
+[09:15] on earth.
+[09:16] The difference was who picked the next boss.
+[09:19] 1985, Apple's board strips Jobs of his duties.
+[09:23] We're backing the professional, Steve.
+[09:25] We'll take it from here.
+[09:26] Sure you will.
+[09:27] In September, he resigns.
+[09:28] Apple goes through three CEOs in 12 years
+[09:32] and a pile of forgettable computers.
+[09:34] In two years, it loses almost $2 billion.
+[09:38] When Jobs comes back, he takes $150 million from Bill Gates.
+[09:42] Apple got rescued by Microsoft?
+[09:44] That's how bad it got.
+[09:46] 2011 is the opposite.
+[09:48] Jobs is dying, and he picks his successor himself,
+[09:51] Tim Cook, who had run Apple's operations for years.
+[09:55] It's yours, Tim.
+[09:55] You already know where everything is.
+[09:57] Cook took over at about $347 billion.
+[10:01] This September, Apple was worth $4.7 trillion.
+[10:05] Nvidia, this week, is 1985.
+[10:08] There was no plan B.
+[10:09] In March, on a podcast,
+[10:11] Jensen waved off classic succession plans.
+[10:14] His idea was to pass on what he knew
+[10:16] as often and continuously as you can.
+[10:19] And for 33 years, a company now worth trillions
+[10:22] had no board chair.
+[10:24] It announced its first one on Thursday.
+[10:26] We have a chair now.
+[10:27] Since when?
+[10:29] Since Wednesday night.
+[10:30] So who's on the list?
+[10:32] Colette, a few of Jensen's engineers.
+[10:34] Lisa Su, who runs AMD.
+[10:36] Isn't AMD the rival?
+[10:38] Yes, she's also his cousin.
+[10:40] The real list doesn't exist yet.
+[10:43] The board hired an outside firm to write it.
+[10:45] Nobody had one ready.
+[10:46] Whoever gets it also inherits Washington,
+[10:49] where Jensen did the talking himself.
+[10:51] Last year, Trump wanted 20% of Nvidia's
+[10:54] China chip sales for the government.
+[10:56] Jensen talked him down to 15.
+[10:58] So we negotiated a little deal.
+[11:00] That deal was personal.
+[11:02] Now, Congress wants answers.
+[11:04] An Nvidia's forecast counts on nothing
+[11:06] from China's data centers.
+[11:08] A new boss inherits the hearings,
+[11:10] not the friendship.
+[11:11] Then the president joined the search.
+[11:13] There is only one man to take his place.
+[11:15] Tim Cook of Apple.
+[11:17] A legend replaces a legend.
+[11:19] Doesn't Tim Cook already have a job?
+[11:21] He stepped down as Apple's CEO on September 1st.
+[11:25] So the pick to replace a CEO who just left?
+[11:28] Is a CEO who just left?
+[11:30] Elon Musk had already said hiring Jensen would be an honor.
+[11:34] Cook is a great operator.
+[11:36] Under him, Apple got the watch and AirPods,
+[11:39] but never another iPhone.
+[11:41] An operator keeps a machine running.
+[11:43] Nvidia's machine was one man making bets.
+[11:49] On Tuesday, Nvidia reports,
+[11:51] what are they expecting?
+[11:52] About $108 billion of sales for the quarter,
+[11:56] more than a billion a day.
+[11:57] The numbers will be great.
+[11:59] That's the trap.
+[12:00] Those chips were designed, ordered,
+[12:02] and promised while Jensen was in charge.
+[12:04] The first report after a founder leaves
+[12:07] is the founder's last bets paying out.
+[12:09] Intel kept making money for years
+[12:11] while it lost its lead.
+[12:13] Wall Street is split three ways.
+[12:15] Analyst J Goldberg says the quarter will be good
+[12:18] and nobody will care.
+[12:19] Investor Dan Niles bet his interviewer dinner
+[12:22] that a strong report sends the stock up, whoever is CEO.
+[12:25] And Ives says it's worth a quarter less without him.
+[12:28] The bulls have a real case.
+[12:30] Nvidia's next three chip generations
+[12:32] are already mapped out through 2028.
+[12:35] In March, Jensen said he could see
+[12:37] at least a trillion dollars of sales
+[12:40] from his two newest chips through next year.
+[12:42] It has about 40,000 employees, not one.
+[12:45] Fund manager Jeremiah Buckley says,
+[12:48] we think visibility is extremely high for 2027.
+[12:51] And in 2011, the year jobs stepped down and died,
+[12:55] Apple's stock went up.
+[12:56] So it's fine.
+[12:58] For two years, when somebody has to make the next bet.
+[13:01] Okay, Tuesday, what am I watching?
+[13:03] Who answers the questions?
+[13:05] For the first time, it won't be Jensen.
+[13:07] And?
+[13:08] Anything after 2028 where the map ends.
+[13:11] And China, now that the man who cut the deals is gone.
+[13:14] That's how Nvidia fails.
+[13:15] Not with a crash on Tuesday,
+[13:17] it keeps making money for years
+[13:19] and never makes the next CUDA
+[13:21] because nobody left in charge is paid to bet like that.
+[13:24] In 2013, Morris Chang, the founder of TSMC,
+[13:29] the company that makes Nvidia's chips,
+[13:30] offered Jensen the top job there.
+[13:33] Chang spent 10 minutes making his pitch.
+[13:35] Jensen listened and said no.
+[13:37] He already had a job.
+[13:38] He doesn't anymore.
+[13:39] His plan for this day was to pass on everything he knew,
+[13:42] as often as he could to everyone at Nvidia.
+[13:45] That $2 trillion gap is Wall Street betting that it didn't.
+[13:49] Tuesday won't settle that.
+[13:50] The next big bet will.
+[13:52] And right now, nobody knows who gets to make it.
+[13:56] And don't forget to go check out trench.io.
+[13:59] They have multipliers of all the way to 1000X
+[14:02] on stocks and crypto.
+[14:03] They're also giving away $500 to five people
+[14:06] who sign up for free and use code paper B.
+[14:09] Link is in the description and pinned comment.

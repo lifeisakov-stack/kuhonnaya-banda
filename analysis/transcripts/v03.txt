@@ -1,0 +1,277 @@
+# lang=en dur=813
+[00:00] In 1993, three guys sat in a Denny's and decided to start a company.
+[00:04] 30 years later, that company was worth more than the entire stock market of most countries.
+[00:10] Not a phone company, not a burger company, a company that makes graphics cards.
+[00:15] Yeah, the thing your cousin uses to play Fortnite at 240 frames per second.
+[00:20] So how did a gaming chip company become the engine behind chat GPT, self-driving
+[00:24] cars and basically the entire AI boom?
+[00:28] And here's the wild part.
+[00:29] This company almost died.
+[00:31] More than once.
+[00:32] One time it was literally about a month away from going broke.
+[00:35] Stick around, because the story of Nvidia is the story of one guy making one insanely risky
+[00:40] bet.
+[00:41] While pretty much everyone told him he was cooked.
+[00:44] Let's get into it.
+[00:45] Our main character is Jensen Huang.
+[00:47] He was born in Taiwan in 1963.
+[00:50] And when he was about nine, his parents sent him and his older brother to the United
+[00:53] States to get a better education.
+[00:56] Now you'd think he landed somewhere nice.
+[00:58] Nope.
+[00:59] He ended up at a boarding school in rural Kentucky, which was way tougher than he expected.
+[01:04] And his job there?
+[01:05] Cleaning the bathrooms.
+[01:06] Every day.
+[01:07] Future multi-billionaire scrubbing toilets at age nine.
+[01:11] Honestly, kind of an origin story, right?
+[01:14] He survived it, moved on and ended up studying electrical engineering at Oregon State.
+[01:18] Then he got a job at a chip company called LSI Logic, then at AMD.
+[01:23] And somewhere in there, he met two engineers who worked at Sun Microsystems.
+[01:27] Chris Malachowski and Curtis Priem.
+[01:31] These two were obsessed with one idea.
+[01:33] Computers were getting boring at displaying things.
+[01:36] Games, 3D graphics, video, all of it was coming, and regular processors just couldn't keep
+[01:42] up.
+[01:43] So in 1993, the three of them met at a Denny's in San Jose.
+[01:47] Fun fact, Jensen actually worked at a Denny's as a teenager.
+[01:51] Washing dishes.
+[01:52] The man really went from dishwasher to running one of the most valuable companies on earth.
+[01:57] It would glow up.
+[01:58] They started the company with around $40,000.
+[02:01] That's it.
+[02:02] For a chip company, that's like trying to start a space program with your lunch money.
+[02:06] They needed a name.
+[02:07] They called all their files N.V. short for next version.
+[02:12] Then they looked for a word with those letters in it and landed on NVIDIA, the Latin
+[02:16] word for N.V.
+[02:18] Yes, the company's name literally means jealousy.
+[02:22] The goal was to make everybody else green with N.V.
+[02:25] And look, it worked.
+[02:28] In 1995, NVIDIA launched its first real product, the N.V.
+[02:32] One.
+[02:33] And it was a disaster.
+[02:35] Here's why.
+[02:36] Every other company was building graphics out of triangles.
+[02:39] Triangles were becoming the standard.
+[02:41] NVIDIA decided to do it with curved surfaces instead, because they thought it was smarter.
+[02:46] It was smarter.
+[02:47] It was also completely incompatible with everything.
+[02:50] And then Microsoft released its graphics standard, DirectX.
+[02:53] Built around, you guessed it, triangles.
+[02:56] So the N.V.
+[02:57] One was basically a brilliant chip speaking a language nobody else spoke.
+[03:00] Sales tanked.
+[03:01] Then it got worse.
+[03:03] NVIDIA had a deal with Sega, the video game company, to build a chip for their next console.
+[03:09] But the engineers realized the approach was wrong.
+[03:12] Jensen had to fly to Sega and tell them, basically, hey, so what we promised you isn't
+[03:17] going to work.
+[03:19] Now in a normal world, Sega says, see you in court.
+[03:23] Instead, Sega's boss believed in Jensen enough that Sega still invested $5 million in NVIDIA.
+[03:29] $5 million that according to Jensen himself kept the company alive.
+[03:34] Because at that point, NVIDIA was about 30 days from going out of business.
+[03:38] They laid off most of the staff.
+[03:40] The company was down to roughly 35 people.
+[03:43] So the question is, how do you come back from that?
+[03:45] Easy.
+[03:46] You admit you were wrong and build the thing everyone actually wants.
+[03:49] In 1997, NVIDIA released the Riva 128.
+[03:53] This time, triangles, fully compatible with DirectX.
+[03:57] And it was fast.
+[03:59] Over a million units flew off the shelves in just a few months.
+[04:02] Jensen has said that the company survived because it was willing to quickly kill its
+[04:06] own bad idea.
+[04:07] Lesson learned, being stubborn is cool, but being stubborn about a failing product
+[04:12] is just ego.
+[04:13] Then the momentum kicked in.
+[04:15] NVIDIA went public in January 1999 at $12 a share.
+[04:19] And later that year came the product that changed everything, the GeForce 256.
+[04:24] NVIDIA marketed it as the world's first GPU, the graphics processing unit.
+[04:30] Was it technically the first chip ever to do graphics?
+[04:33] Not exactly.
+[04:34] But NVIDIA invented the term, put it on the box, and basically owned the word.
+[04:39] That's not just engineering.
+[04:41] That's marketing genius.
+[04:42] And the funniest part?
+[04:44] Today everybody says GPU.
+[04:46] Everybody.
+[04:47] NVIDIA basically named an entire industry.
+[04:50] Unreal.
+[04:51] But of course there was competition.
+[04:53] The big dog back then was a company called 3DFX.
+[04:57] Their voodoo cards were the cool thing every gamer wanted.
+[05:00] NVIDIA's strategy was simple.
+[05:02] Release new chips on a brutal six month cycle.
+[05:05] Faster, faster, faster.
+[05:07] 3DFX couldn't keep up.
+[05:09] They stumbled, made some bad decisions, and by 2000, 3DFX was done.
+[05:15] NVIDIA bought a big chunk of its assets.
+[05:18] Another rival, ATI, hung around for years.
+[05:21] Then AMD bought ATI in 2006.
+[05:24] So the GPU world became basically a two player game.
+[05:27] NVIDIA vs AMD, and it still is.
+[05:30] Also in 2000, NVIDIA landed a massive deal to provide the graphics chip for Microsoft's
+[05:35] first Xbox.
+[05:37] Also gamers everywhere were suddenly running NVIDIA technology without even knowing it.
+[05:41] Quick pause.
+[05:43] If you're enjoying the story so far, subscribe to CEO Zoned, so you don't miss the next
+[05:47] company breakdown.
+[05:48] Okay, now, here's where the story gets really interesting.
+[05:52] Because everything so far was just warm up.
+[05:55] By the mid 2000s, NVIDIA was a successful gaming company.
+[05:59] Great revenue, great products, happy investors.
+[06:02] But Jensen was staring at something weird.
+[06:04] A GPU is made of thousands of tiny cores doing lots of simple math at the same time.
+[06:09] That's perfect for graphics.
+[06:11] But it's also perfect for science, medicine, finance, weather simulation, anything that
+[06:18] needs a mountain of calculations.
+[06:20] The problem?
+[06:21] Nobody could easily use a GPU for that.
+[06:23] You had to trick it by disguising your math as graphics.
+[06:27] It was painful.
+[06:28] So NVIDIA built a tool called CUDA, released around 2007.
+[06:32] It let normal programmers write code for GPUs in a normal way.
+[06:36] Suddenly, this gaming chip was a general-purpose supercomputer.
+[06:40] Sounds amazing, right?
+[06:41] Wall Street hated it.
+[06:43] Why?
+[06:44] Because CUDA cost a fortune.
+[06:46] NVIDIA was putting this extra hardware into every single chip, including the cheap gaming
+[06:51] ones, just so the software would work everywhere.
+[06:54] That ate into profits.
+[06:56] Investors were basically like, why are you spending billions on a hobby project?
+[07:01] Even the 2008 financial crisis hit, and the stock lost most of its value.
+[07:06] Analysts said NVIDIA was wasting money.
+[07:09] Critics said it was distracted.
+[07:10] And Jensen?
+[07:11] He doubled down.
+[07:13] For years.
+[07:14] Even though almost nobody could say what CUDA was actually for.
+[07:18] That's the part that makes you go, wait.
+[07:20] Why would anyone keep pouring money into something that doesn't pay off for a decade?
+[07:25] Because he saw something nobody else did.
+[07:27] He was building a moat.
+[07:29] Think about it.
+[07:30] Every developer who learned CUDA, every university that taught it, every research lab that built
+[07:36] software on it, all of them were now locked in.
+[07:39] Even if a competitor made a faster chip, you'd have to rewrite everything.
+[07:43] NVIDIA wasn't just selling chips.
+[07:45] It was selling a whole ecosystem.
+[07:48] That ecosystem is basically the reason NVIDIA is still untouchable today.
+[07:52] Fast forward to 2012, there's an annual competition called ImageNet, where researchers
+[07:58] try to build software that can recognize what's in a photo.
+[08:01] A cat, a car, a dog, whatever.
+[08:04] For years, progress was slow.
+[08:07] Then a team from the University of Toronto showed up.
+[08:09] Alex Krzevsky, Ilya Sudskiever, and their professor, Jeffrey Hinton.
+[08:14] They built a neural network called AlexNet.
+[08:17] And here's the part that matters for our story.
+[08:19] They trained it on two NVIDIA gaming graphics cards.
+[08:22] Two.
+[08:23] In a bedroom level setup, AlexNet didn't just win.
+[08:27] It crushed the competition.
+[08:29] It beat the runner up by a massive margin.
+[08:31] And the whole AI world went, wait, what just happened?
+[08:36] What happened is that neural networks needed insane amounts of parallel math, and GPUs
+[08:41] were built for exactly that.
+[08:43] Gamers had accidentally funded the hardware that AI needed.
+[08:47] Jensen noticed immediately.
+[08:48] NVIDIA pivoted hard.
+[08:50] Suddenly the company wasn't just about games anymore.
+[08:53] Deep learning became the main character.
+[08:55] In 2016, Jensen personally delivered NVIDIA's first AI supercomputer, the DGX1, to a brand
+[09:03] new startup called OpenAI.
+[09:05] Elon Musk was there for it.
+[09:07] Yes, that OpenAI.
+[09:09] Remember that for later.
+[09:10] Now, not everything was smooth, let's be honest.
+[09:14] Around 2017 and 2018, crypto miners bought up GPUs like crazy.
+[09:19] Because mining coins needed the same kind of math.
+[09:22] Gamers couldn't find cards.
+[09:23] Prices went insane.
+[09:25] NVIDIA made a ton of money.
+[09:27] And then crypto crashed and NVIDIA was stuck with piles of unsold inventory.
+[09:31] The stock took a beating.
+[09:33] In 2018, NVIDIA launched RTX.
+[09:36] Graphics cards with real-time ray tracing, which makes light in games look realistic.
+[09:40] People called it overpriced.
+[09:42] They also called it the future.
+[09:44] Both were kind of true.
+[09:46] Then in 2020, NVIDIA announced it would buy ARM, the chip design company behind
+[09:51] basically every smartphone, for $40 billion.
+[09:55] Gamers around the world said, absolutely not.
+[09:58] The deal collapsed in 2022.
+[10:00] So by 2022, NVIDIA was big, rich, and successful.
+[10:05] But it was still mostly known as the gaming company.
+[10:08] And then chatGPT dropped.
+[10:10] November 2022.
+[10:13] OpenAI releases chatGPT.
+[10:15] Within days, the whole world is talking about it.
+[10:18] Within two months, a hundred million people are using it.
+[10:21] And here's the thing about AI chatbots.
+[10:23] They run on GPUs.
+[10:25] Thousands and thousands of them.
+[10:27] Not just to train the model, but every single time someone types a question.
+[10:32] Who made basically all of those GPUs?
+[10:34] Say it with me.
+[10:35] NVIDIA.
+[10:37] Their data center chips, especially the H100, became the most wanted piece of technology
+[10:42] on the planet.
+[10:43] Tech giants were begging for them.
+[10:45] Startups were using them as collateral for loans.
+[10:48] Countries wanted them.
+[10:49] It was like the entire planet was in a line outside one single shop.
+[10:53] In May 2023, NVIDIA reported earnings that blew everyone's minds.
+[10:57] And the stock jumped around 24% in a day.
+[11:00] By the end of that month, it hit $1 trillion in value.
+[11:04] By early 2024, $2 trillion.
+[11:06] Mid 2024, $3 trillion.
+[11:09] And at points, it was bigger than Microsoft and Apple.
+[11:12] And in October 2025, NVIDIA became the first company in history to hit $5 trillion.
+[11:18] 5 trillion.
+[11:19] Remember, $40,000 at that Denny's table.
+[11:23] And it's not even over.
+[11:24] As of October 2026, NVIDIA's market cap is hovering close to $6 trillion, with NVIDIA
+[11:30] saying it expects around $1 trillion in sales from its newest chip families across
+[11:35] 2026 and 2027.
+[11:38] Jensen, meanwhile, is out here in the same leather jacket, being treated like a rock
+[11:42] star.
+[11:43] He gets mobbed at events.
+[11:45] Fans ask him to sign things.
+[11:46] For a chip CEO.
+[11:49] Here's the part nobody saw coming.
+[11:52] Gaming isn't even the main business anymore.
+[11:54] The data center side, the AI side, is now the vast majority of NVIDIA's revenue.
+[12:00] Gamers built the company, and AI made it a giant.
+[12:03] And NVIDIA doesn't even make its chips.
+[12:05] It designs them.
+[12:07] And a company in Taiwan called TSMC manufactures them.
+[12:10] So the most valuable company on the planet depends on a few factories on one island.
+[12:15] That's a big risk.
+[12:16] And it's part of why chip politics is such a mess right now.
+[12:19] With export rules and restrictions on what can be sold to China, becoming one of NVIDIA's
+[12:24] biggest headaches.
+[12:25] Plus, there are rivals, AMD, and even NVIDIA's own customers, like Google and Amazon, building
+[12:32] their own AI chips.
+[12:34] Nobody wants to depend on one company forever.
+[12:36] So the big question is, can NVIDIA stay on top?
+[12:40] Look at the whole timeline.
+[12:41] NVIDIA started with a failed first product.
+[12:44] It nearly went bankrupt.
+[12:45] It was hated by Wall Street for betting on software nobody understood.
+[12:49] It got mocked for being a gaming company for years.
+[12:52] And every single time, the move that saved it was the same one.
+[12:56] Jensen made a huge bet early, and then stayed stubborn about the vision, while staying
+[13:01] flexible about the details.
+[13:03] Killed the bad chip, kept the company.
+[13:05] Spent a decade on CUDA, built a moat.
+[13:08] Noticed AI before everyone else.
+[13:10] Own the market.
+[13:12] So the real story isn't a chip company got lucky.
+[13:15] It's that a team survived long enough for luck to find them.
+[13:19] That's the story of NVIDIA, the company named after Envy, that ended up making the whole
+[13:24] world a little jealous.
+[13:26] If you want to see how another giant went from nothing to everything, check out the
+[13:30] next video on screen.
+[13:32] See you there.

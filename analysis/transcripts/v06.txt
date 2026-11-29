@@ -1,0 +1,232 @@
+# lang=en dur=900
+[00:00] On Thursday, Nvidia lost more than $400 billion in a single morning, and it hadn't done anything
+[00:07] wrong. Nobody had. No bank failed. No law passed. The economy looked fine. The S&P 500 still
+[00:14] lost more than $2 trillion by mid-morning, and the NASDAQ needed just six minutes
+[00:20] to give back a rally that was one day old. So why did the stock market just crash?
+[00:26] And was this the AI bubble popping? Best day after a midterm since 1982! Does this come
+[00:33] with a receipt?
+[00:34] The short answer is an election. 600,000 chips stuck in Hong Kong and some very rich people
+[00:40] locking in a very good year. The long answer starts a month earlier, on the 6th of October,
+[00:46] in Santa Clara, California. That day, Nvidia closed at the highest price it had ever
+[00:54] A month before, it was worth about $5.4 trillion, roughly 8 cents of every dollar in the whole
+[01:01] S&P 500. If you own a plain index fund, the safe, boring kind everyone recommends, you
+[01:08] own a lot of Nvidia.
+[01:10] Add the rest of the magnificent seven, Apple, Microsoft, Amazon, Alphabet, Meta, and Tesla,
+[01:17] and about $35 of every hundred in that fund sits on seven companies.
+[01:22] I'm diversified. 500 companies.
+[01:25] Seven of them are a third of the pie.
+[01:28] That is a big slice.
+[01:30] Even at the dot-com peak, the market wasn't this lopsided, and most of those giants are
+[01:36] betting on the same thing. That bet is expensive.
+[01:40] This year, the four biggest cloud companies plan to spend over $700 billion building
+[01:46] data centers. Next year, more than a trillion.
+[01:49] The biggest line on that shopping list says Nvidia, whose last quarter brought in $96 billion,
+[01:55] more than double the year before.
+[02:00] By late October, investors were staring at four cracks. Crack one. The money goes in a circle.
+[02:06] Nvidia invests in its own customers, the AI labs and chip rental firms that then buy
+[02:12] Nvidia chips. It owns a stake in CoreWeave, which rents those chips out, and agreed
+[02:17] to buy up to $6.3 billion of the computing power CoreWeave can't sell.
+[02:23] Nvidia's own finance chief knows how that sounds.
+[02:26] We know some will call this circular financing.
+[02:29] Here's a few billion dollars.
+[02:32] Wow, what should I spend it on?
+[02:34] Funny you should ask.
+[02:36] Crack two. The chips are the collateral.
+[02:38] Firms like CoreWeave borrowed huge sums to buy chips,
+[02:42] rented them out, and pledged those same chips to borrow more.
+[02:46] At one point, CoreWeave owed over $5 for every dollar of equity.
+[02:51] Fine, while a used chip holds its value.
+[02:53] But Nvidia brings out a new generation every year or two, and each one makes the last one worth less.
+[03:00] And Michael Burry, who called the housing crash, says the giants book their servers as lasting longer than they do,
+[03:06] which flatters profits. The nightmare.
+[03:09] One borrower misses one payment, the lender grabs the chips to sell,
+[03:13] and everyone learns that afternoon what a used AI chip is worth in a hurry.
+[03:18] It hasn't happened, but every chip investor has thought about it.
+[03:21] Crack three. Who's paying?
+[03:23] By the end of July, Nvidia was owed about $63 billion for chips it had shipped but not been paid for yet.
+[03:31] And this year, just three buyers made up more than two-fifths of its sales.
+[03:36] Picture a restaurant where three tables order two of every five plates,
+[03:40] and a lot of the food goes on a tab.
+[03:43] Crack four. The plug. You can buy a chip. You can't buy electricity that doesn't exist.
+[03:48] In Northern Virginia, the data center capital of the world,
+[03:52] the wait to hook a new building up to the grid had stretched to about seven years.
+[03:57] And the power that does exist, somebody pays for.
+[04:00] On America's biggest grid, across 13 states, power plants get paid just to stand ready,
+[04:06] and families cover that in their bills.
+[04:09] Then the data centers piled in.
+[04:11] Households there were paying an estimated $25 to $30 a month more than in 2024.
+[04:17] And the grid's own watchdog blamed data centers first.
+[04:21] Why is the electric bill up again?
+[04:24] Hi, neighbor.
+[04:25] Nobody reads a spending report. Everybody reads their power bill.
+[04:29] Hold that thought.
+[04:30] Wall Street had its own bad news.
+[04:32] On October 29th, Google had its worst trading day ever.
+[04:36] The next day, Intel fell by a quarter.
+[04:39] Chip stocks slid into a bear market, and Apple, the boring one, passed Nvidia in value.
+[04:45] By the 2nd of November, the 47 biggest AI and chip stocks had lost about $5 trillion since the top.
+[04:53] That's about what the whole dot com crash wiped out.
+[04:55] And that took two and a half years.
+[04:58] This took four weeks.
+[05:00] Then came the election.
+[05:03] Tuesday, the 3rd of November, Democrats won the House.
+[05:07] Then they won the Senate.
+[05:09] Further down the ballot, in 10 states, there were 41 local votes on data centers.
+[05:14] Voters went against them in 40.
+[05:17] 21 of those were in Ohio.
+[05:19] The one town that said yes was Harwood, North Dakota.
+[05:22] Ohio, no. Ohio, no. Ohio, no. Ohio.
+[05:28] Hi, yes, over here.
+[05:31] That's the power bill showing up at the ballot box.
+[05:33] In Ohio, Sherrod Brown beat John Husted, who'd been called the face of data centers.
+[05:39] In Texas, Elon Musk, the cycle's biggest donor with at least $474 million, lost both big races.
+[05:48] His reaction?
+[05:49] Data center's in space.
+[05:51] Looking pretty appealing right now.
+[05:53] Here's why a town vote moves Wall Street.
+[05:55] A data center needs land, power, and a permit.
+[05:59] And all three are local.
+[06:00] Goldman Sachs figured moratoriums like these could hit about 45% of America's planned data center expansion.
+[06:08] And the bigger fear was Washington.
+[06:10] For years, AI was mostly left alone to build.
+[06:14] Now, a Democratic Congress elected the same night voters said no to data centers,
+[06:19] might want rules on where data centers go, who pays for their power, and how fast the buildout runs.
+[06:25] One congressman, Robert Garcia, had two words for AI executives.
+[06:30] Lawyer up.
+[06:31] So, data centers.
+[06:33] So, data centers.
+[06:36] We were just leaving.
+[06:37] No rule has passed.
+[06:39] Not one.
+[06:40] It was the fear of a rule that did the selling.
+[06:42] That trillion-dollar shopping list had picked up some small print, if they let us build it.
+[06:50] And on Wednesday, Wall Street partied anyway.
+[06:53] The Dow jumped 1,569 points, about 3%.
+[06:58] It's best day after a midterm since 1982, and oil fell more than 9%.
+[07:04] Traders loved the cheap oil.
+[07:06] They hadn't gotten to the new Congress yet.
+[07:08] The party lasted one day.
+[07:09] That morning, Vice President J.D. Vance had posted on X.
+[07:14] The reason we lost is the war.
+[07:16] The war with Iran.
+[07:18] That raised hopes of a deal, and oil fell.
+[07:21] By Thursday morning, traders doubted it, and oil climbed again.
+[07:25] Then, before the opening bell, Reuters dropped the next problem.
+[07:29] About 600,000 of Nvidia's H-200 chips were sitting in Hong Kong, waiting for Beijing to let them in.
+[07:36] Washington had cleared the sales last winter, case by case, with a 25% tariff.
+[07:42] In August, Beijing let companies use them in Hong Kong, into mainland China, in bulk, still waiting.
+[07:48] You said we can sell them!
+[07:51] You can. 25% please.
+[07:54] They're in Hong Kong. Can they come in?
+[07:56] Not moving. Not yet.
+[07:58] The strange part, Nvidia had already taken a $400 million hit on H-200s that nobody bought,
+[08:05] and the ones that did have buyers couldn't get through the door.
+[08:11] 9.30. The bell rings in New York.
+[08:14] It takes the NASDAQ six minutes to give back the whole rally.
+[08:17] So much for Wednesday.
+[08:19] 10.35. The NASDAQ is down 4%, and the Dow 700 points.
+[08:24] Across the S&P 500, more than $2 trillion has vanished, and more than $400 billion of it is Nvidia alone.
+[08:32] That's about twice Amazon's entire building budget for the year.
+[08:36] 11.17. The VIX, Wall Street's fear gauge, is up 65%.
+[08:42] Think of it as the price of crash insurance, and everybody wants some.
+[08:47] 11.37. The Dow is on track for its worst second day after a midterm,
+[08:52] in records going back to 1896.
+[08:55] 138. AMD's boss, Lisa Su, speaks up, with her stock down 15%.
+[09:02] I think the market can sometimes be a little bit short-sighted.
+[09:08] 258. And this is where ordinary people come in.
+[09:11] Maybe you're at work checking your phone under the desk.
+[09:14] You own a plain S&P 500 fund.
+[09:17] If it holds a quarter of a million dollars, Nvidia alone took about $990 out of it that morning.
+[09:24] By now, small investors have sold, on net, $358 million of stock, the most since March 2020.
+[09:33] Buy the dip.
+[09:34] Or sell the dip. Or sell the dip.
+[09:37] Viraj Patel at Vanda Research called it,
+[09:40] a total capitulation by retail investors, with no signs of buying the dip.
+[09:45] 306. Charlie McElegate, a strategist at Nomura, explains who's really selling.
+[09:51] They're shooting the generals.
+[09:53] The generals are the year's biggest winners.
+[09:56] Hedge funds had made a fortune in 2026, and with two months to go, they sold the winners to lock it in.
+[10:02] Computer-driven funds and funds on borrowed money were forced to sell, too, and nobody stepped in to buy.
+[10:09] Great year. Let's bank it. Sell the winners.
+[10:12] Which ones?
+[10:13] Yes. Yes.
+[10:15] Single-name stock moves are absolutely bonkers.
+[10:19] 4 o'clock. The closing bell. The Dow lost 1,833 points.
+[10:24] The S&P fell over 4%. The Nasdaq fell 5.5%.
+[10:29] Its biggest drop in 19 months, and is now in a correction, at least 10% below its high.
+[10:35] Chip stocks had their worst day since March 2020.
+[10:39] Nvidia closed at $181, down more than 9%.
+[10:43] And while everything burned, App Lovin rose almost 30%,
+[10:48] and Goldman Sachs picked that day to name 109 new partners, its biggest class since 2010.
+[10:55] Honestly? Honestly? Honestly? Great day to get promoted.
+[11:01] It's easy to think a crash like this only hurts rich people. It doesn't.
+[11:06] Around 70 million Americans save in a 401k, mostly through the same index funds.
+[11:11] And the pensions of teachers and firefighters hold them, too.
+[11:14] When the seven giants fall, they fall, too.
+[11:17] It goes deeper than stocks.
+[11:19] Data centers run on borrowed money, much of it raised from insurers and pension funds.
+[11:24] PIMCO bought a big piece of the bonds for Metta's giant Louisiana data center with Saver's money.
+[11:30] And Washington has moved to open 401ks to this kind of lending.
+[11:34] So your retirement may be quietly lending to a half-built building.
+[11:39] And some get hit without owning a share, the electricians.
+[11:42] Some making $260,000 a year on data center jobs, and the diners that feed them.
+[11:49] Thursday didn't stop that work.
+[11:51] But if the spending stops, it lands there first.
+[11:54] If you're 25, Thursday was a sale.
+[11:57] If you're 62 and retiring in the spring, it was a very long day.
+[12:04] So who do you get angry at?
+[12:06] Every crash wants a villain.
+[12:08] 2008 had the banks.
+[12:10] Thursday doesn't really have one.
+[12:12] I just didn't want the bill.
+[12:14] I just wanted to keep my good year.
+[12:16] I just said not yet.
+[12:18] I just sold chips.
+[12:20] Every one of those choices made sense on its own.
+[12:23] They just all landed on the same morning.
+[12:25] So here's why the stock market crashed.
+[12:28] A market that's one-third AI had been sliding for a month.
+[12:32] Then, in three days, voters elected a Congress that might reign in data centers.
+[12:37] Beijing left 600,000 chips at the door, and funds sitting on a great year cashed out.
+[12:43] Nothing broke.
+[12:44] The fear did it.
+[12:46] It isn't new, either.
+[12:47] In the 1840s, Britain went mad for railways.
+[12:51] And at the peak, it was pouring about 7% of its economy into track.
+[12:55] Railway shares lost nearly two-thirds of their value.
+[12:59] And a third or more of the approved lines never got built.
+[13:02] But many of the lines that did get built are still part of Britain's railway today.
+[13:06] Here's the catch.
+[13:08] A railway can wait for its trains.
+[13:10] A chip sitting in a dark building just gets older.
+[13:13] So, was Thursday the AI bubble popping?
+[13:16] Not yet.
+[13:17] Both tariff crash days in April 2025 were bigger,
+[13:21] and together erased a record $6.6 trillion.
+[13:26] Jobless claims were near their lowest since 1969, and no rule had passed.
+[13:31] Bernie Sanders called for a national moratorium on data centers.
+[13:36] Americans don't want big tech oligarchs wrecking the environment.
+[13:40] A call, not a bill.
+[13:42] A bubble doesn't pop when prices fall.
+[13:44] It pops when the money stops.
+[13:46] On Thursday, the money hadn't stopped.
+[13:49] NVIDIA's sales were still doubling.
+[13:51] The giants were still expected to spend more than a trillion dollars next year.
+[13:56] But here's the part almost nobody noticed.
+[13:58] A week before the crash, one giant blinked.
+[14:02] Microsoft cut its spending plan from $175 billion to $170 billion.
+[14:08] That's less than 3% tiny.
+[14:10] But it's a foot moving toward the break.
+[14:13] And on Tuesday, the people who pay the electric bill
+[14:16] elected a Congress that might want to say in where the buildings go.
+[14:19] So Thursday wasn't the pop.
+[14:21] It was the day the market noticed there's a pin,
+[14:24] and that voters, Washington and Beijing, all have a hand on it.
+[14:28] NVIDIA is now about a quarter below its October record.
+[14:32] Its next report is due on the 17th of November,
+[14:35] and the 600,000 chips are still in Hong Kong.
+[14:38] The rally died in six minutes.
+[14:41] What happens next gets decided much more slowly,
+[14:44] by permits, power lines, and an electric bill on a kitchen table in Ohio.
+[14:49] On Thursday, Lisa Su said the market can be a little bit short-sighted.
+[14:54] That afternoon, it might have been the furthest it had looked in months.
