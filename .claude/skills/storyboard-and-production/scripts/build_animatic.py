@@ -1,6 +1,6 @@
 """Turn narrated lines (from qwen_tts_narrate.py) into an animatic: shots.json + narration.wav -> mp4.
 
-Usage: python3 -I build_animatic.py <voice_dir> <out.mp4> [img_dir]
+Usage: python3 -I build_animatic.py <voice_dir> <out.mp4> [img_dir] [--baked]
 - One shot per script line, duration = line audio + 0.35 s pause.
 - Card text: the **bold phrase** from the ЭКРАН cell if present, else the scene description in [brackets].
 - Counter (СЧЁТЧИК cell) is carried forward until it changes.
@@ -10,6 +10,7 @@ import json, os, re, subprocess, sys
 
 vd, out = sys.argv[1], sys.argv[2]
 img_dir = sys.argv[3] if len(sys.argv) > 3 else None
+baked = "--baked" in sys.argv   # frames already contain text and counter
 rows = json.load(open(os.path.join(vd, "lines.json")))
 here = os.path.dirname(os.path.abspath(__file__))
 GAP = 0.35
@@ -49,7 +50,10 @@ for i, r in enumerate(rows):
          "text_color": color, "bg": "#15110d" if i % 2 else "#1b1510"}
     img = os.path.join(img_dir, f"{i:03d}.png") if img_dir else None
     if img and os.path.exists(img):
-        s.update({"image": img, "motion": motions[i % 4], "text": wrap(bold[0]) if bold else "", "text_pos": "bottom"})
+        if baked:   # text + counter already drawn into the frame (render_scenes.js)
+            s.update({"image": img, "motion": "zoom_in" if i % 2 == 0 else "zoom_out", "zoom": 0.035, "text": "", "counter": ""})
+        else:
+            s.update({"image": img, "motion": motions[i % 4], "text": wrap(bold[0]) if bold else "", "text_pos": "bottom"})
     shots.append(s)
 shots_path = os.path.join(vd, "shots.json")
 json.dump({"width": 1280, "height": 720, "fps": 30, "audio": narr, "shots": shots}, open(shots_path, "w"), ensure_ascii=False, indent=1)

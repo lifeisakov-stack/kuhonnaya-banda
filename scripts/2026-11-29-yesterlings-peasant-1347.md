@@ -55,7 +55,7 @@
 | 6:10 | You have three children. You will bury one of them. In your world, that's not unusual. That doesn't make it hurt less. | Три маленьких силуэта, один становится крестиком. Тёплый свет очага. | |
 | 6:24 | You're thirty now. If you've made it this far, remember the numbers: you can expect to live into your fifties. | Шкала из начала: ты на отметке «30 → ~52». | AGE 30 |
 | 6:36 | And you're about to see something no peasant in England has seen before. | Чёрная карточка: **1381** | |
-| 6:42 | The king needs money for war in France. So, in 1380, the government passes a new poll tax: twelve pence — a shilling — from every person over fifteen. Rich or poor, the same. | Монеты, сборщик налогов с длинным свитком. **1 SHILLING · EVERY PERSON OVER 15** | YEAR 1380 · AGE 40 |
+| 6:42 | The king needs money for war in France. So, in 1380, the government passes a new poll tax: twelve pence — a shilling — from every person over fifteen. Rich or poor, the same. | Монеты, сборщик налогов с длинным свитком. **1 SHILLING · EVERY PERSON OVER 15** | YEAR 1380 · AGE 40 · COINS 7 |
 | 6:58 | For a lord, a shilling is nothing. For your family of five adults — it's a lot of your savings. Gone. | Твой мешочек монет: из него высыпается почти всё. | COINS 7 → 2 |
 | 7:08 | On the thirtieth of May, 1381, tax collectors arrive in a village called Fobbing, in Essex. The villagers throw them out. | Деревня Фобинг, сборщики бегут. | YEAR 1381 · AGE 41 |
 | 7:18 | Within days, it spreads. Thousands of peasants march on London. They burn records. They demand an end to serfdom. They want to be free men. This is the Peasants' Revolt. | Толпа с вилами идёт по карте к Лондону. Горящие свитки. **THE PEASANTS' REVOLT** | |
@@ -68,7 +68,7 @@
 | 8:36 | But unofficially? Something has broken. The lords now know that there are fewer of you, that you'll move if you're squeezed — and that you can burn the paper that says you belong to them. | Горящий свиток превращается в пепел, ветер уносит. | |
 | 8:52 | Over the next century, serfdom in England slowly fades away. Not because of one battle. Because of a shortage of people. Because of the plague. | Линия времени: 1348 → 1381 → 1450 → 1500, цепь звено за звеном рассыпается. | |
 | 9:06 | Remember what I said at the start? That the worst thing that ever happened to your village would be the luckiest thing for your family? This is what I meant. | Возврат к кадру с чумным доктором из 0:00, но он растворяется. | |
-| 9:16 | You're fifty now. Old, for your world — but not as rare as people think. | Йестерлинг с седыми бровями сидит у очага. | AGE 50 |
+| 9:16 | You're fifty now. Old, for your world — but not as rare as people think. | Йестерлинг с седыми бровями сидит у очага. | YEAR 1390 · AGE 50 |
 | 9:24 | Your back hurts every morning. Your hands are like tree bark. You've lived through two plagues, a revolution, and forty harvests. | Руки крупно, морщины. Счётчик урожаев: **40 HARVESTS**. | |
 | 9:36 | And when you die, at about fifty-two, the lord collects one last payment: your best animal. It's called a heriot. Even your death has a price. | Корова уходит к дому лорда. Свиток: **HERIOT — the lord takes your best beast.** | YEAR 1392 · AGE 52 |
 | 9:52 | But the night before, your granddaughter is born. Same hut. Same fire. Same village. | Тот же кадр хижины, что в 0:00. Младенец в люльке. | YEAR 1392 · AGE 0 |

@@ -11,7 +11,7 @@ shots.json:
   "font": "/path/to/font.ttf",               # optional
   "shots": [
     {"image": "img/01.png", "duration": 3.5,
-     "motion": "zoom_in" | "zoom_out" | "pan_left" | "pan_right" | "still",
+     "motion": "zoom_in" | "zoom_out" | "pan_left" | "pan_right" | "still", "zoom": 0.10,
      "text": "He was clean for 412 days.",    # optional, centred caption
      "text_pos": "center" | "bottom" | "top",
      "text_color": "white", "text_size": 44,
@@ -49,7 +49,8 @@ for i, s in enumerate(cfg["shots"]):
     img = s.get("image")
     img = os.path.join(base, img) if img and not os.path.isabs(img) else img
     motion = s.get("motion", "zoom_in")
-    z = {"zoom_in": f"1+0.10*on/{n}", "zoom_out": f"1.10-0.10*on/{n}"}.get(motion, "1.08")
+    za = float(s.get("zoom", 0.10))   # zoom amount; use ~0.035 when text/counters sit near the frame edge
+    z = {"zoom_in": f"1+{za}*on/{n}", "zoom_out": f"{1+za}-{za}*on/{n}"}.get(motion, f"{1+za*0.8}")
     x = {"pan_left": f"(iw-iw/zoom)*(1-on/{n})", "pan_right": f"(iw-iw/zoom)*on/{n}"}.get(motion, "iw/2-(iw/zoom/2)")
     if motion == "still":
         z, x = "1", "0"
