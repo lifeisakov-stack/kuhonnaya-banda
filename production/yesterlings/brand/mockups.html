@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2b1d12;--parch:#ead9b5;--parch2:#d9c08c;--red:#c8281e;--night:#0f0c0a}
+  body{margin:0;background:#1a1410;font-family:'Fraunces',Georgia,serif;color:var(--ink)}
+  .row{display:flex;gap:24px;padding:24px;flex-wrap:wrap}
+  .card{width:640px;height:360px;position:relative;overflow:hidden;border-radius:10px;box-shadow:0 6px 24px #0008}
+  .label{color:#cbb98f;font:600 14px/1.4 system-ui;padding:4px 24px}
+  /* logo */
+  .logo{background:radial-gradient(circle at 50% 40%,#f3e6c6,var(--parch) 60%,var(--parch2));display:flex;align-items:center;justify-content:center;gap:22px}
+  .word{font-weight:900;font-size:64px;letter-spacing:-1px}
+  .word span{color:var(--red)}
+  .tag{font:italic 600 18px Fraunces,serif;opacity:.75;margin-top:-6px}
+  /* thumbs */
+  .t{background:radial-gradient(ellipse at 65% 55%,#3a2a1c,var(--night) 70%)}
+  .big{position:absolute;font-family:Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;line-height:.95;text-shadow:0 3px 0 #000}
+  .big b{color:var(--red);font-weight:400}
+  .counter{position:absolute;font:700 18px system-ui;color:#f3e6c6;background:#0009;border:2px solid #f3e6c680;border-radius:6px;padding:6px 10px}
+  .counter b{color:var(--red)}
+  .corner{position:absolute;right:14px;bottom:10px;width:46px;height:46px}
+</style></head><body>
+
+<div class="label">ЛОГОТИП — маскот «Йестерлинг»: малыш в капюшоне с песочными часами</div>
+<div class="row">
+  <div class="card logo">
+    <svg width="170" height="210" viewBox="0 0 170 210" id="mascot">
+      <!-- hood/body -->
+      <path d="M85 18 C40 18 28 70 30 105 C32 150 46 190 85 190 C124 190 138 150 140 105 C142 70 130 18 85 18Z" fill="#7a4e2d" stroke="#2b1d12" stroke-width="5"/>
+      <path d="M85 18 C70 4 58 2 52 6 C62 10 70 16 74 24Z" fill="#7a4e2d" stroke="#2b1d12" stroke-width="5" stroke-linejoin="round"/>
+      <!-- face -->
+      <ellipse cx="85" cy="92" rx="38" ry="34" fill="#f3dcc0" stroke="#2b1d12" stroke-width="5"/>
+      <ellipse cx="72" cy="92" rx="5" ry="7" fill="#2b1d12"/><ellipse cx="98" cy="92" rx="5" ry="7" fill="#2b1d12"/>
+      <circle cx="70" cy="89" r="1.8" fill="#fff"/><circle cx="96" cy="89" r="1.8" fill="#fff"/>
+      <path d="M77 108 Q85 114 93 108" fill="none" stroke="#2b1d12" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="62" cy="104" rx="6" ry="3.5" fill="#e8a08a" opacity=".7"/><ellipse cx="108" cy="104" rx="6" ry="3.5" fill="#e8a08a" opacity=".7"/>
+      <!-- hourglass -->
+      <g transform="translate(95 128) rotate(12)">
+        <rect x="0" y="0" width="44" height="7" rx="2" fill="#2b1d12"/><rect x="0" y="55" width="44" height="7" rx="2" fill="#2b1d12"/>
+        <path d="M5 7 L39 7 L24 31 L39 55 L5 55 L20 31Z" fill="#fff8e6" stroke="#2b1d12" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M11 12 L33 12 L22 27Z" fill="#c8281e"/><path d="M10 52 L34 52 L22 41Z" fill="#c8281e"/>
+      </g>
+      <ellipse cx="60" cy="160" rx="12" ry="9" fill="#f3dcc0" stroke="#2b1d12" stroke-width="4"/>
+    </svg>
+    <div><div class="word">Yester<span>lings</span></div><div class="tag">Once upon a time… it was you.</div></div>
+  </div>
+  <div class="card logo" style="background:var(--night)">
+    <svg width="230" height="230" viewBox="0 0 230 230">
+      <circle cx="115" cy="115" r="108" fill="#ead9b5" stroke="#c8281e" stroke-width="8"/>
+      <use href="#mascot" x="30" y="12" transform="scale(1)"/>
+    </svg>
+    <div style="color:#ead9b5"><div class="word" style="font-size:52px">Yester<span>lings</span></div><div class="tag" style="color:#ead9b5">аватарка канала (круг)</div></div>
+  </div>
+</div>
+
+<div class="label">ОБЛОЖКИ — 3 варианта для первого ролика «You're Born a Medieval Peasant in 1347»</div>
+<div class="row">
+  <!-- A: age counter -->
+  <div class="card t">
+    <svg style="position:absolute;right:30px;bottom:0" width="330" height="330" viewBox="0 0 330 330">
+      <!-- plague doctor silhouette -->
+      <path d="M210 40 C250 40 270 80 268 120 L330 150 L268 160 C270 230 290 300 300 330 L120 330 C140 280 150 220 150 160 C140 110 160 40 210 40Z" fill="#000" opacity=".85"/>
+      <circle cx="228" cy="112" r="10" fill="#c8281e"/>
+      <path d="M150 60 L270 60 L250 30 L170 30Z" fill="#000"/>
+    </svg>
+    <svg style="position:absolute;left:250px;bottom:20px" width="120" height="150" viewBox="0 0 170 210"><use href="#mascot"/></svg>
+    <svg style="position:absolute;left:330px;top:120px" width="90" height="120"><path d="M10 10 Q60 30 70 105" fill="none" stroke="#c8281e" stroke-width="7" stroke-linecap="round"/><path d="M55 92 L70 110 L82 88" fill="none" stroke="#c8281e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="big" style="left:28px;top:34px;font-size:84px">Most die<br>by <b>31..</b></div>
+    <div class="counter" style="left:28px;bottom:26px">YEAR <b>1348</b> · AGE 8</div>
+  </div>
+  <!-- B: half the village -->
+  <div class="card t" style="background:radial-gradient(ellipse at 50% 70%,#4a3320,#0f0c0a 70%)">
+    <svg style="position:absolute;left:0;bottom:30px" width="640" height="150" viewBox="0 0 640 150">
+      <defs><g id="p"><circle cx="0" cy="0" r="9"/><rect x="-8" y="10" width="16" height="30" rx="7"/></g></defs>
+      <g fill="#ead9b5"><use href="#p" x="60" y="90"/><use href="#p" x="110" y="90"/><use href="#p" x="160" y="90"/><use href="#p" x="210" y="90"/><use href="#p" x="260" y="90"/></g>
+      <g fill="#c8281e" opacity=".9"><use href="#p" x="380" y="90"/><use href="#p" x="430" y="90"/><use href="#p" x="480" y="90"/><use href="#p" x="530" y="90"/><use href="#p" x="580" y="90"/></g>
+    </svg>
+    <svg style="position:absolute;left:285px;bottom:24px" width="70" height="88" viewBox="0 0 170 210"><use href="#mascot"/></svg>
+    <div class="big" style="left:0;right:0;top:40px;text-align:center;font-size:76px">They die. <b>You</b> don't..</div>
+  </div>
+  <!-- C: parchment storybook -->
+  <div class="card" style="background:radial-gradient(circle at 40% 40%,#f3e6c6,#d9c08c)">
+    <svg style="position:absolute;right:40px;bottom:10px" width="220" height="270" viewBox="0 0 170 210"><use href="#mascot"/></svg>
+    <div style="position:absolute;left:32px;top:40px;font:900 64px/1 Fraunces,serif;color:#2b1d12">Born a<br>peasant.<br><span style="color:#c8281e">1347.</span></div>
+    <div style="position:absolute;left:32px;bottom:28px;font:italic 700 22px Fraunces,serif;color:#2b1d12">Your whole life →</div>
+  </div>
+</div>
+</body></html>
