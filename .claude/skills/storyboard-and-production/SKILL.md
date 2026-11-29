@@ -36,6 +36,18 @@ description: Превращает готовый сценарий в видео 
 - **Музыка**: только лицензионная (YouTube Audio Library / Epidemic / Artlist) или сгенерированная. Для притч — фортепиано/эмбиент, смена настроения ровно на "DAY 1.". Указывай в раскадровке, где тишина.
 - Субтитры: для роликов с диктором — сожги ключевые фразы крупно, полные субтитры — отдельным .srt (расшифруй готовую озвучку `viral-video-analyzer/scripts/transcribe.py`).
 
+## 4.1. Qwen (без кредитов ElevenLabs)
+**Озвучка — локально, бесплатно, без ключа:** открытая модель Qwen3-TTS на процессоре.
+```bash
+python3 .claude/skills/storyboard-and-production/scripts/qwen_tts_narrate.py scripts/<сценарий>.md "$SCRATCH/voice" ryan   # в фоне, ~4× медленнее реального времени
+python3 -I .claude/skills/storyboard-and-production/scripts/build_animatic.py "$SCRATCH/voice" "$SCRATCH/animatic.mp4" [папка_картинок]
+```
+Установка — в шапке `qwen_tts_narrate.py` (подводные камни: колесо `sox` не собирается, нужен `transformers==4.57.3`). Голоса: `ryan` (рассказчик, медленнее), `aiden` (быстрее, моложе). Разборчивость проверяй обратной расшифровкой Whisper.
+**Картинки Qwen-Image:** локально не запустить (20B, нужен GPU). Варианты: (а) ключ DashScope для `dashscope-intl.aliyuncs.com` через `request_credential`; (б) токен Hugging Face для демо `Qwen/Qwen-Image-2512` (`gradio_client`, endpoint `/infer`) — без токена бесплатный лимит GPU обычно уже исчерпан; (в) пользователь генерирует сам по `prompts.md`. Ключи никогда не просить в чат.
+
+## Уроки прогонов
+- 2026-11-29, Yesterlings #1: демо Qwen3-TTS/Qwen-TTS на Hugging Face падают или упираются в лимит ZeroGPU → локальная Qwen3-TTS 0.6B работает стабильно (13,9 с речи за 56 с). Озвучивать построчно по таблице сценария — длительности реплик сразу дают тайминг кадров.
+
 ## 5. Сборка
 **Быстро (аниматик или стиль "картинки + наезд камеры", как v03):**
 ```bash
