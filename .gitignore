@@ -8,3 +8,10 @@
 production/*/img/
 production/*/audio/
 production/*/remotion/node_modules/
+production/*/check/
+production/*/mix/
+production/*/remotion/out/
+production/*/remotion/public/
+*.png
+*.jpg
+*.jpeg
