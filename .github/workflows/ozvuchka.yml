@@ -2,11 +2,25 @@ name: Озвучка Qwen
 
 on:
   workflow_dispatch:
+    inputs:
+      episode:
+        description: "Какую серию озвучить"
+        required: true
+        default: seriya1
+        type: choice
+        options:
+          - seriya1
+          - russian_is_easy
+          - russian_is_easy_scenki
 
 jobs:
   tts:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    defaults:
+      run:
+        # проект «Кухонной банды» целиком лежит в этой папке
+        working-directory: production/kuhonnaya-banda
     steps:
       - name: Скачать файлы репозитория
         uses: actions/checkout@v4
@@ -17,19 +31,32 @@ jobs:
           python-version: "3.12"
 
       - name: Установить системные пакеты
-        run: sudo apt-get update && sudo apt-get install -y sox libsox-dev ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y sox libsox-dev ffmpeg librsvg2-bin fonts-open-sans fonts-noto-color-emoji
 
       - name: Установить Qwen3-TTS (версия для процессора)
         run: |
           pip install --upgrade pip
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install qwen-tts soundfile numpy
+          pip install qwen-tts soundfile numpy pillow
 
       - name: Озвучить реплики
-        run: python .claude/skills/storyboard-and-production/scripts/ozvuchka.py
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python ozvuchka.py
+
+      - name: Собрать видео
+        if: inputs.episode == 'russian_is_easy'
+        run: python video_russian_is_easy.py
+
+      - name: Выложить видео
+        if: inputs.episode == 'russian_is_easy'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-russian_is_easy
+          path: production/kuhonnaya-banda/video/
 
       - name: Выложить аудиофайлы
         uses: actions/upload-artifact@v4
         with:
-          name: ozvuchka-audio
-          path: audio/
+          name: ozvuchka-audio-${{ inputs.episode }}
+          path: production/kuhonnaya-banda/audio/
