@@ -10,3 +10,5 @@ production/*/audio/
 production/*/remotion/node_modules/
 production/*/*/anim/node_modules/
 production/*/*/anim/out/
+# образцы голосов для клонирования (нужны workflow «Озвучка Qwen»)
+!production/voices/*.mp3
