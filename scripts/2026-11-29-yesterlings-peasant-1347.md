@@ -32,7 +32,7 @@
 | 1:42 | Here's your week. Two or three days, you work your family's strips of land. And two or three days, you work the lord's land. For free. At harvest, he wants even more. | Календарь недели: дни раскрашены в «твоё» и «лорда». Крупно: **3 DAYS A WEEK. UNPAID.** | |
 | 1:58 | And whatever you grow, the church takes a tenth. It's called the tithe. Imagine your boss takes three days of your week, and then someone else takes ten percent of your paycheck. That's your deal. Forever. | Мешок зерна, от него отсыпают каждый десятый. «Ты против босса» — сравнение с офисом. | COINS 3 → 2 |
 | 2:16 | Now — what would you guess you eat? | Вопрос крупно. | |
-| 2:20 | Mostly pottage: a stew of oats, peas, beans, cabbage — whatever's in the garden — boiling in one pot over the fire, sometimes for days. Bread. Cheese. And ale. Lots of ale, because it's food, and it's safer than some of the water. | Котёл над очагом, ингредиенты падают по одному. | |
+| 2:20 | Mostly pottage: a stew of oats, peas, beans, cabbage — whatever's in the garden — boiling in one pot over the fire, sometimes for days. Bread. Cheese. And ale. Lots of ale — it's a big part of your diet. | Котёл над очагом, ингредиенты падают по одному. | |
 | 2:38 | Meat? On a feast day, maybe. A pig is a fortune. You give it a name. You also eat it. | Свинка с именем на табличке → пустая табличка. (Шутка.) | |
 | 2:48 | It's not a happy life, exactly. But it's a life. It has a rhythm. Plant. Weed. Harvest. Church on Sunday. Feast days. And it would have stayed exactly like this… if it weren't for a ship that docks in the south of England in the summer of 1348. | Смена времён года на одном кадре поля. Корабль на горизонте, крысы на канате. | YEAR 1348 · AGE 8 |
 | 3:08 | Remember that thing I said about one in three? This is where it comes true. | Чёрная карточка: **THE GREAT PESTILENCE** | |
@@ -91,7 +91,7 @@
 | Ordinance 1349 и Statute of Labourers 1351 — заморозка зарплат и запрет переходить; рост стоимости труда местами >60% | [Wikipedia: Statute of Labourers](https://en.wikipedia.org/wiki/Statute_of_Labourers_1351) |
 | Подушный налог 1380: 12 пенсов (шиллинг) с каждого старше 15; Фобинг, Эссекс, 30.05.1381; обещания короля забыты; итог — отказ от подушного налога | [History Hit](https://www.historyhit.com/key-causes-of-the-peasants-revolt/), [Spartacus](https://spartacus-educational.com/Peasants_Revolt.htm) |
 
-`[ПРОВЕРИТЬ перед озвучкой]`: «pottage варилась днями» и «эль безопаснее воды» — распространённые утверждения, но второе историки оспаривают. Безопаснее сказать: «ale — a big part of your diet» (правка внесена в формулировку «safer than some of the water»).
+`[ПРОВЕРИТЬ перед озвучкой]`: «pottage варилась днями» и «эль безопаснее воды» — распространённые утверждения, но второе историки оспаривают. Безопаснее сказать: «ale — a big part of your diet» (в тексте уже исправлено на «a big part of your diet»).
 Герой, деревня и его семья — вымышленные; все цифры и события — реальные.
 
 ## Оценка script-critic (итерация 1 → 2)
