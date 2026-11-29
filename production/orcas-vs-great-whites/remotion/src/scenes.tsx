@@ -610,7 +610,7 @@ const S27 = () => {
         <div style={{ padding: 30, color: "#fff", fontFamily: FONT }}>
           <div style={{ fontFamily: MONO, color: C.yellow, fontSize: 30 }}>2015</div>
           <div style={{ fontWeight: 900, fontSize: 40, letterSpacing: 2, marginTop: 10 }}>SEVENGILL SHARKS</div>
-          <div style={{ fontWeight: 700, fontSize: 26, color: C.dim, marginTop: 8 }}>found dead, livers gone</div>
+          <div style={{ fontWeight: 700, fontSize: 26, color: C.dim, marginTop: 8 }}>found dead</div>
         </div>
       </Card>
       <Card x={1180} y={540} w={620} h={860} at={w} bg="#e9dcc0" rot={2}>
@@ -645,7 +645,7 @@ const S28 = () => {
         </svg>
       )}
       {f > slide && <At x={990} y={interpolate(f, [slide, slide + 20], [520, 330], clamp)} scale={pop(f, slide)}><LiverIcon w={180} /></At>}
-      <At x={420} y={290} scale={pop(f, 4)}><Orca w={560} mask fin="starboard" /></At>
+      <At x={320} y={230} scale={pop(f, 4)}><Orca w={420} mask fin="starboard" /></At>
       <div style={{ position: "absolute", left: 120, top: 560, display: "flex", flexDirection: "column", gap: 26, fontFamily: FONT, fontWeight: 900, fontSize: 40, letterSpacing: 2, color: "#fff" }}>
         <div style={{ opacity: pop(f, grab) }}><span style={{ color: C.yellow }}>1.</span> GRAB THE FINS</div>
         <div style={{ opacity: pop(f, tear) }}><span style={{ color: C.yellow }}>2.</span> OPEN THE CHEST</div>
@@ -777,7 +777,7 @@ const S35 = () => {
 const MenuScene: React.FC<{ sel: number; crossed: number[]; win?: number; art: React.ReactNode; markAt?: number }> = ({ sel, crossed, win, art }) => (
   <Ocean>
     <Menu sel={sel} crossed={crossed} win={win} />
-    <div style={{ position: "absolute", left: 900, top: 140, width: 900, height: 800 }}>{art}</div>
+    <div style={{ position: "absolute", left: 860, top: 140, width: 1000, height: 800, overflow: "hidden" }}>{art}</div>
   </Ocean>
 );
 
@@ -1000,6 +1000,7 @@ const S48 = () => {
   return (
     <AbsoluteFill style={{ background: "#020608" }}>
       <At x={lerp(f, 0, d, 2100, 1400, false)} y={560} opacity={0.35} flip><div style={{ filter: "brightness(0.5)" }}><Orca w={900} speed={0.5} /></div></At>
+      <Label x={960} y={540} center at={6} size={58} color="#c9d6db">But that's not the scariest part…</Label>
     </AbsoluteFill>
   );
 };
@@ -1063,7 +1064,7 @@ const S52 = () => {
   return (
     <Dark>
       <Pyramid levels={["", "", "SEALS", "FISH", "KRILL"]} at={0} />
-      <At x={960} y={interpolate(up, [0, 1], [640, 220])} scale={pop(f, 2)}><Orca w={380} /></At>
+      {f > lease - 12 && <At x={interpolate(up, [0, 1], [300, 960])} y={interpolate(up, [0, 1], [1000, 220])} rot={interpolate(up, [0, 1], [-25, 0])}><Orca w={380} /></At>}
       <At x={960 + up * 260} y={interpolate(up, [0, 1], [240, 410])} rot={up * 10}><Shark w={300} speed={0.6} /></At>
       <Punch at={lease} y={960} size={110} color={C.yellow}>It's a lease.</Punch>
       {f > ended && <Label x={1500} y={190} at={ended} bg={C.red} size={34}>Lease ended</Label>}

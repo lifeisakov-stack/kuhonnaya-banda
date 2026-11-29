@@ -16,13 +16,11 @@ This is the story of Port and Starboard, the two killer whales that kicked the o
 
 Timestamps:
 0:00 What scares a great white?
-0:52 The great white
-2:15 The day the sharks ran
-3:42 The surgeons
-5:30 If you were the shark…
-6:24 What happens when the king leaves
-
-(точные таймкоды глав — из `remotion/src/data/timeline.json`, строки 5, 15, 24, 36, 42; обновить после финального рендера)
+0:47 The great white
+2:11 The day the sharks ran
+3:28 The surgeons
+5:13 If you were the shark…
+5:56 What happens when the king leaves
 
 Which predator should we cover next? Tell me in the comments.
 
