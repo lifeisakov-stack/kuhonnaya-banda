@@ -14,7 +14,8 @@ EXTRA = {2: 0.5, 4: 0.6, 5: 0.25, 14: 0.4, 23: 0.5, 35: 0.5, 40: 0.4, 41: 0.6, 4
 LEAD = 0.35  # silence before first line
 TAIL = {54: 3.0}
 CHAPTERS = [5, 15, 24]
-BOOM_WORDS = {2: "disappeared", 23: "terror", 52: "lease", 35: "less", 34: "alone", 1: "gone"}
+BOOM_WORDS = {2: ["disappeared"], 23: ["terror"], 52: ["lease"], 35: ["fin", "less"], 34: ["alone"], 1: ["gone"], 8: ["hits"], 28: ["grab", "tear"], 26: ["port", "starboard"], 31: ["flip"], 51: ["truth"]}
+START_BOOMS = [18]  # impact right at scene start (+34 frames)
 
 asr = WhisperModel("small", device="cpu", compute_type="int8")
 tl = []; t = LEAD; voice = np.zeros(int(SR * 900), dtype=np.float32)
@@ -41,11 +42,11 @@ booms, whooshes = [], []
 for l in tl:
     whooshes.append(l["start"])
     if l["i"] in CHAPTERS: booms.append(l["start"])
-    wd = BOOM_WORDS.get(l["i"])
-    if wd:
+    for wd in BOOM_WORDS.get(l["i"], []):
         for w in l["words"]:
             if w["w"].lower().strip(".,!?'\"").startswith(wd):
                 booms.append(l["start"] + round(w["s"] * FPS)); break
+    if l["i"] in START_BOOMS: booms.append(l["start"] + 34)
 mt = {"fps": FPS, "total": total, "lines": [{"i": l["i"], "start": l["start"], "dur": l["dur"]} for l in tl],
       "sections": {"calm": [53, 54], "drop": [48]}, "booms": booms, "whooshes": whooshes}
 json.dump(mt, open("mix/music_tl.json", "w"))
