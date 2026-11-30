@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Orca, Shark } from "./animals";
+import { Orca, Shark } from "./painted";
 import { FONT, C } from "./theme";
 
 export const Thumb: React.FC = () => (

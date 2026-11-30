@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT, MONO } from "./theme";
-import { Caustics, Rays, School, Seabed, Snow, SurfaceBelow, Vignette } from "./fx";
+import { Caustics, Rays, School, Snow, Vignette } from "./fx";
 import { EPIC } from "./fonts";
 import { useDur } from "./words";
 
@@ -15,29 +15,42 @@ export const pop = (f: number, start: number, dur = 12) =>
   interpolate(f, [start, start + dur], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.56, 0.64, 1) });
 
 /* ---------------- Backgrounds ---------------- */
-export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string; surface?: number | false; floor?: number | false; school?: boolean; rays?: number; px?: number }> = ({ dark = 0, children, tint, surface = false, floor = false, school = true, rays = 1, px = 0 }) => {
+/** painted background plate with slow drift (Ken Burns) + parallax */
+export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: number; blur?: number; drift?: number }> = ({ name, px = 0, zoom = 1.08, dim = 0, blur = 0, drift = 1 }) => {
+  const f = useCurrentFrame();
+  const s = zoom + f * 0.00012 * drift;
+  const dx = Math.sin(f / 240) * 18 * drift - px * 0.15;
+  const dy = Math.cos(f / 300) * 10 * drift;
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${tint ?? "#1d6f88"} 0%, #0f4459 28%, #072a39 62%, #02121a 100%)`, overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 700, top: -520, width: 1300, height: 900, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(170,240,255,0.35) 0%, rgba(120,210,235,0.12) 40%, transparent 70%)" }} />
-      {rays > 0 && <Rays strength={rays} x={1250 - px * 0.1} />}
-      <Caustics opacity={surface !== false ? 0.3 : 0.14} y={surface !== false ? surface : -60} />
-      {school && <School x={-300} y={360} n={46} scale={0.8} opacity={0.22} speed={0.6} />}
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Img src={staticFile(`gen/plates/${name}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${dx}px, ${dy}px) scale(${s})`, filter: `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})` }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string; surface?: number | false; floor?: number | false; school?: boolean; rays?: number; px?: number; plate?: string }> = ({ dark = 0, children, surface = false, floor = false, school = true, rays = 1, px = 0, plate }) => {
+  const name = plate ?? (surface !== false ? "uw_surface" : floor !== false ? "uw_reef" : "uw_open");
+  return (
+    <AbsoluteFill style={{ background: "#062433", overflow: "hidden" }}>
+      <Plate name={name} px={px} />
+      {rays > 0 && <Rays strength={rays * 0.7} x={1250 - px * 0.1} />}
+      <Caustics opacity={surface !== false ? 0.22 : 0.1} y={surface !== false ? surface : -60} />
+      {school && <School x={-300} y={360} n={40} scale={0.8} opacity={0.18} speed={0.6} />}
       <Snow layer="far" px={px} />
-      {surface !== false && <SurfaceBelow y={surface} />}
-      {floor !== false && <Seabed y={floor} px={px} />}
       <Snow layer="mid" px={px} />
       {children}
       <Snow layer="near" px={px} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,8,14,0.45) 100%)" }} />
-      <Vignette strength={0.65} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,8,14,0.4) 100%)" }} />
+      <Vignette strength={0.6} />
       {dark > 0 && <AbsoluteFill style={{ background: `rgba(2,8,12,${dark})` }} />}
     </AbsoluteFill>
   );
 };
 
 export const Dark: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #16323d 0%, #08151b 55%, #02070a 100%)" }}>
-    <Rays strength={0.35} x={960} spread={50} count={6} />
+  <AbsoluteFill style={{ background: "#02070a" }}>
+    <Plate name="uw_deep" dim={0.45} blur={2} />
+    <Rays strength={0.3} x={960} spread={50} count={6} />
     <Snow layer="far" count={40} />
     {children}
     <Vignette strength={0.55} />

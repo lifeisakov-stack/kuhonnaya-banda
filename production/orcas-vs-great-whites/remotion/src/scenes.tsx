@@ -2,7 +2,8 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, MONO } from "./theme";
 import { At, Card, Cam, Counter, Dark, Label, Mark, Ocean, Paper, Punch, Title, clamp, lerp, pop, prog, roll } from "./ui";
-import { Boat, Car, Fish, Heli, Orca, Penguin, Seal, Shark, Stick } from "./animals";
+import { Boat, Car, Fish, Heli, Penguin, Stick } from "./animals";
+import { Orca, Seal, Shark } from "./painted";
 import { BrainIcon, Bolt, Cage, Drop, FamilyTree, GeoMap, Jaw, LiverIcon, Menu, Num, Pyramid, Rock, Splash, Star, Stopwatch, Throne, TopOrca, TopShark, Viewfinder } from "./props";
 import { useAt, useDur } from "./words";
 import { EPIC } from "./fonts";
@@ -567,19 +568,40 @@ const S24 = () => {
   );
 };
 
+/** sharks circling the cage: smooth turn (edge-on squash) instead of an instant flip, depth scale + blur behind */
+const CageOrbit: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {[0, 1, 2].map((i) => {
+        const a = f / 75 + (i * Math.PI * 2) / 3;
+        const depth = Math.sin(a); // +1 front, -1 behind the cage
+        const dir = -Math.sin(a); // horizontal velocity sign
+        const sx = Math.max(-1, Math.min(1, dir * 2.5));
+        const turn = Math.abs(sx) < 0.35 ? 0.35 * Math.sign(sx || 1) : sx;
+        const sc = 0.78 + 0.28 * depth;
+        return (
+          <div key={i} style={{ position: "absolute", left: 960 + Math.cos(a) * 640, top: 600 + depth * 200, transform: `translate(-50%,-50%) scale(${(turn * sc).toFixed(3)}, ${sc.toFixed(3)}) rotate(${Math.cos(a) * 6 * Math.sign(dir)}deg)`, zIndex: depth > 0 ? 10 : 1, filter: depth < 0 ? `blur(${(-depth * 3).toFixed(1)}px) brightness(${(1 + depth * 0.35).toFixed(2)})` : undefined }}>
+            <Shark w={420 - i * 30} phase={i} speed={1.2} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 const S25 = () => {
   const { f, at } = useD();
   return (
     <Ocean>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 160, background: "rgba(200,235,245,0.15)" }} />
       <At x={960} y={110}><Boat w={520} /></At>
-      <At x={960} y={420}><Cage w={300} /></At>
-      <At x={920} y={420}><Stick h={120} color="#ffd36b" /></At>
-      <At x={1000} y={420}><Stick h={120} color="#ffd36b" wave /></At>
-      {[0, 1, 2].map((i) => {
-        const a = f / 60 + (i * Math.PI * 2) / 3;
-        return <At key={i} x={960 + Math.cos(a) * 600} y={560 + Math.sin(a) * 220} flip={Math.sin(a) > 0}><Shark w={360 - i * 30} phase={i} /></At>;
-      })}
+      <div style={{ position: "absolute", inset: 0, zIndex: 5 }}>
+        <At x={960} y={420}><Cage w={300} /></At>
+        <At x={920} y={420}><Stick h={120} color="#ffd36b" /></At>
+        <At x={1000} y={420}><Stick h={120} color="#ffd36b" wave /></At>
+      </div>
+      <CageOrbit />
       {f % 45 < 3 && <div style={{ position: "absolute", left: 1000, top: 70, width: 60, height: 60, borderRadius: 30, background: "#fff", boxShadow: "0 0 60px #fff" }} />}
       <Label x={960} y={980} center at={at("capital", 0.5)} size={44} bg="rgba(5,15,20,0.8)" color={C.yellow}>Great white capital of the world</Label>
     </Ocean>

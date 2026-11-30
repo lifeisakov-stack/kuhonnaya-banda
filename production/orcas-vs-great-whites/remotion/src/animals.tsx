@@ -106,8 +106,8 @@ type AnimalProps = { w?: number; speed?: number; phase?: number; style?: React.C
 
 /* ------------------------------------------------------------------ ORCA
    viewBox 0 -60 400 220 (faces right) — same frame as before so layouts hold */
-export const Orca: React.FC<AnimalProps & { fin?: "tall" | "port" | "starboard" | "female"; mask?: boolean; tie?: boolean; mouthOpen?: number; amp?: number; lit?: number }> = ({
-  w = 400, speed = 1, phase = 0, fin = "tall", style, mask, tie, mouthOpen = 0, amp = 0.032, lit = 1,
+export const VOrca: React.FC<AnimalProps & { bodyless?: boolean; fin?: "tall" | "port" | "starboard" | "female"; mask?: boolean; tie?: boolean; mouthOpen?: number; amp?: number; lit?: number }> = ({
+  w = 400, speed = 1, phase = 0, fin = "tall", style, mask, tie, mouthOpen = 0, amp = 0.032, lit = 1, bodyless,
 }) => {
   const f = useCurrentFrame();
   const id = uid();
@@ -156,6 +156,7 @@ export const Orca: React.FC<AnimalProps & { fin?: "tall" | "port" | "starboard" 
         </linearGradient>
         <filter id={`bl${id}`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
+      {!bodyless && (<>
       {/* far pectoral */}
       <path d={spline(pecFar)} fill="#06080a" />
       <path d={spline(flukes)} fill={`url(#of${id})`} />
@@ -176,6 +177,7 @@ export const Orca: React.FC<AnimalProps & { fin?: "tall" | "port" | "starboard" 
       <circle cx={eye[0]} cy={eye[1]} r={3.2} fill="#050607" />
       <circle cx={eye[0] + 1} cy={eye[1] - 1} r={1} fill="#cfe7ef" />
       <path d={spline(pecPts)} fill={`url(#of${id})`} />
+      </>)}
       {mask && (() => {
         const a = B.bp(0.84, 0.25), b = B.bp(1.0, 0.1), c = B.bp(1.0, -0.6), d = B.bp(0.86, -0.75);
         return (
@@ -200,16 +202,16 @@ export const Orca: React.FC<AnimalProps & { fin?: "tall" | "port" | "starboard" 
 
 /* ------------------------------------------------------------ GREAT WHITE
    viewBox 0 -40 400 200 (faces right) */
-export const Shark: React.FC<AnimalProps & { tint?: string; belly?: string; crown?: boolean; upside?: boolean; scared?: boolean; xray?: boolean; liver?: number; cut?: boolean; teeth?: boolean; mouthOpen?: number; amp?: number; scars?: boolean; lit?: number }> = ({
-  w = 400, speed = 1, phase = 0, style, tint, belly, crown, upside, scared, xray, liver = 0, cut, teeth, mouthOpen = 0, amp = 0.03, scars = true, lit = 1,
+export const VShark: React.FC<AnimalProps & { bodyless?: boolean; tint?: string; belly?: string; crown?: boolean; upside?: boolean; scared?: boolean; xray?: boolean; liver?: number; cut?: boolean; teeth?: boolean; mouthOpen?: number; amp?: number; scars?: boolean; lit?: number }> = ({
+  w = 400, speed = 1, phase = 0, style, tint, belly, crown, upside, scared, xray, liver = 0, cut, teeth, mouthOpen = 0, amp = 0.03, scars = true, lit = 1, bodyless,
 }) => {
   const f = useCurrentFrame();
   const id = uid();
   const time = sw(f, speed, phase);
   const B = makeBody({
     x0: 84, x1: 396, y: 82, amp: speed === 0 ? 0 : amp, waves: 0.6, time, head: 0.08,
-    top: [[0, 0.026], [0.1, 0.038], [0.25, 0.08], [0.5, 0.138], [0.7, 0.138], [0.85, 0.108], [0.94, 0.072], [0.975, 0.045], [0.995, 0.012], [1, 0.004]],
-    bot: [[0, 0.026], [0.1, 0.034], [0.25, 0.07], [0.5, 0.125], [0.7, 0.13], [0.85, 0.105], [0.94, 0.074], [0.985, 0.04], [1, 0.014]],
+    top: [[0, 0.02], [0.1, 0.028], [0.25, 0.058], [0.42, 0.108], [0.58, 0.134], [0.72, 0.128], [0.85, 0.1], [0.93, 0.07], [0.975, 0.04], [0.995, 0.012], [1, 0.004]],
+    bot: [[0, 0.02], [0.1, 0.026], [0.25, 0.05], [0.42, 0.095], [0.6, 0.125], [0.74, 0.126], [0.86, 0.098], [0.94, 0.068], [0.985, 0.036], [1, 0.014]],
   });
   const top = tint ?? "#5e7380";
   const mid = tint ? tint : "#7a8f9a";
@@ -258,6 +260,7 @@ export const Shark: React.FC<AnimalProps & { tint?: string; belly?: string; crow
         </linearGradient>
         <filter id={`bl${id}`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
+      {!bodyless && (<>
       <path d={spline(pecF)} fill="#33434c" />
       <path d={spline(caudal)} fill={`url(#sf${id})`} />
       <path d={spline(d2)} fill={`url(#sf${id})`} />
@@ -297,6 +300,8 @@ export const Shark: React.FC<AnimalProps & { tint?: string; belly?: string; crow
       <circle cx={eye[0]} cy={eye[1]} r={scared ? 5.5 : 3.6} fill={scared ? "#f8fbfb" : "#060708"} />
       {scared ? <circle cx={eye[0] + 1.2} cy={eye[1]} r={2.2} fill="#060708" /> : <circle cx={eye[0] + 1} cy={eye[1] - 1.1} r={1} fill="#d8eef5" />}
       <path d={spline(pecN)} fill={`url(#sf${id})`} />
+      </>)}
+      {bodyless && scared && (<><circle cx={eye[0]} cy={eye[1]} r={5.5} fill="#f8fbfb" /><circle cx={eye[0] + 1.2} cy={eye[1]} r={2.2} fill="#060708" /></>)}
       {xray && (
         <g>
           <path d={B.outline} fill="rgba(6,30,46,0.78)" stroke="#7fd3ea" strokeWidth={2} />
@@ -327,7 +332,7 @@ export const Shark: React.FC<AnimalProps & { tint?: string; belly?: string; crow
 };
 
 /* ---------- SEAL (faces right) viewBox 0 0 200 90 ---------- */
-export const Seal: React.FC<AnimalProps & { tint?: string }> = ({ w = 160, speed = 1, phase = 0, style, tint }) => {
+export const VSeal: React.FC<AnimalProps & { tint?: string }> = ({ w = 160, speed = 1, phase = 0, style, tint }) => {
   const f = useCurrentFrame();
   const id = uid();
   const time = sw(f, speed * 1.4, phase);

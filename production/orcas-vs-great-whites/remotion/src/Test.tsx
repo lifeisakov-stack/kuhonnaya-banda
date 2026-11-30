@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Orca, Shark, Seal } from "./animals";
+import { Orca, Shark, Seal } from "./painted";
 import { Ocean, At } from "./ui";
 
 export const Test: React.FC = () => (

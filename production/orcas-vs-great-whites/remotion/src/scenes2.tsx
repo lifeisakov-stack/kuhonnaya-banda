@@ -9,8 +9,9 @@ import {
 } from "remotion";
 import { C, MONO, FONT } from "./theme";
 import { EPIC } from "./fonts";
-import { At, Counter, Ocean, Punch, Title, clamp, lerp, pop, prog } from "./ui";
-import { Boat, Heli, Orca, Seal, Shark } from "./animals";
+import { At, Counter, Ocean, Plate, Punch, Title, clamp, lerp, pop, prog } from "./ui";
+import { Boat, Heli } from "./animals";
+import { Orca, Seal, Shark } from "./painted";
 import {
   Blood,
   Bubbles,
@@ -159,121 +160,18 @@ const Tag: React.FC<{
 /* ================================================================== S0 — night beach, the carcass */
 const NightSea: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
-  const wave = (i: number) => {
-    const base = 600 + i * 34;
-    let d = `M-60 ${base}`;
-    for (let k = 0; k <= 26; k++)
-      d += ` L${-60 + k * 80} ${(base + Math.sin(k * 0.7 + f / (16 + i * 3) + i) * (5 + i * 2)).toFixed(1)}`;
+  const wash = (Math.sin(f / 50) + 1) / 2;
+  const edge = (y: number, amp: number, ph: number) => {
+    let d = `M-60 ${y}`;
+    for (let k = 0; k <= 32; k++) d += ` L${-60 + k * 64} ${(y + Math.sin(k * 0.9 + f / 18 + ph) * amp + Math.sin(k * 0.37 - f / 27) * amp * 1.6).toFixed(1)}`;
     return d;
   };
-  const wash = (Math.sin(f / 45) + 1) / 2; // foam reach
+  const yW = 770 + wash * 120;
   return (
-    <AbsoluteFill
-      style={{
-        background:
-          "linear-gradient(180deg,#03070f 0%,#0a1626 38%,#11263a 56%)",
-        overflow: "hidden",
-      }}
-    >
-      {new Array(70).fill(0).map((_, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: random(`st${i}`) * 1920,
-            top: random(`sy${i}`) * 520,
-            width: 2 + random(`ss${i}`) * 2,
-            height: 2 + random(`ss${i}`) * 2,
-            borderRadius: 2,
-            background: "#fff",
-            opacity:
-              0.2 + 0.6 * Math.abs(Math.sin(f / 25 + i)) * random(`so${i}`),
-          }}
-        />
-      ))}
-      <div
-        style={{
-          position: "absolute",
-          left: 1380,
-          top: 90,
-          width: 120,
-          height: 120,
-          borderRadius: 60,
-          background:
-            "radial-gradient(circle at 40% 40%, #ffffff, #dfe7ec 60%, #b8c6cf)",
-          boxShadow: "0 0 90px 30px rgba(200,225,240,0.35)",
-        }}
-      />
-      {[0, 1, 2].map((i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: -400 + ((f * (0.4 + i * 0.2) + i * 700) % 2600),
-            top: 120 + i * 80,
-            width: 600,
-            height: 60,
-            borderRadius: 60,
-            background: "rgba(20,35,55,0.75)",
-            filter: "blur(18px)",
-          }}
-        />
-      ))}
-      <svg
-        width={1920}
-        height={1080}
-        style={{ position: "absolute", inset: 0 }}
-      >
-        <defs>
-          <linearGradient id="nsea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0f2a3e" />
-            <stop offset="1" stopColor="#06141f" />
-          </linearGradient>
-          <linearGradient id="nsand" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2e2a22" />
-            <stop offset="1" stopColor="#161410" />
-          </linearGradient>
-        </defs>
-        <rect x={0} y={580} width={1920} height={200} fill="url(#nsea)" />
-        {/* moon path on water */}
-        {new Array(16).fill(0).map((_, i) => (
-          <rect
-            key={i}
-            x={1440 - 60 + Math.sin(f / 7 + i) * 20 - i * 3}
-            y={592 + i * 11}
-            width={120 + i * 6}
-            height={3}
-            fill="rgba(220,235,245,0.5)"
-            opacity={1 - i / 18}
-          />
-        ))}
-        {[0, 1, 2, 3].map((i) => (
-          <path
-            key={i}
-            d={wave(i)}
-            stroke="rgba(200,230,240,0.35)"
-            strokeWidth={2 + i}
-            fill="none"
-          />
-        ))}
-        <path
-          d={`M-60 ${740} C400 ${715 + Math.sin(f / 20) * 6} 1000 728 1980 ${705 + Math.sin(f / 25) * 6} L1980 1100 L-60 1100 Z`}
-          fill="url(#nsand)"
-        />
-        {/* foam wash sheet */}
-        <path
-          d={`M-60 ${732} C500 ${720 + wash * 50} 1100 ${722 + wash * 60} 1980 ${700 + wash * 40} L1980 ${704} C1100 716 500 712 -60 728 Z`}
-          fill="rgba(225,240,245,0.55)"
-        />
-        <path
-          d={`M-60 ${740 + wash * 50} C500 ${740 + wash * 70} 1100 ${745 + wash * 80} 1980 ${725 + wash * 60}`}
-          stroke="rgba(235,248,250,0.7)"
-          strokeWidth={4}
-          fill="none"
-          strokeDasharray="30 18"
-        />
-      </svg>
+    <AbsoluteFill style={{ overflow: "hidden", background: "#050b14" }}>
+      <Plate name="beach_night" drift={0.5} />
       {children}
+      <Vignette strength={0.5} />
     </AbsoluteFill>
   );
 };
@@ -286,34 +184,38 @@ const S0 = () => {
   const beamX = interpolate(
     f,
     [0, back, tail, w],
-    [300, 700, 560, 1180],
+    [300, 560, 420, 985],
     clamp,
   );
-  const beamY = interpolate(f, [0, back, tail, w], [700, 800, 860, 900], clamp);
+  const beamY = interpolate(f, [0, back, tail, w], [760, 840, 880, 950], clamp);
   return (
     <Camera
       keys={[
         [0, 1.0, 960, 540],
-        [w - 30, 1.18, 1000, 700],
-        [w + 6, 2.0, 1190, 830],
-        [d, 2.15, 1200, 830],
+        [w - 30, 1.18, 860, 700],
+        [w + 6, 2.0, 985, 830],
+        [d, 2.15, 990, 830],
       ]}
     >
       <NightSea>
         <Rig
-          x={960}
-          y={800}
+          x={760}
+          y={820}
           w={980}
           h={sharkH(980)}
-          rot={5}
-          filter="saturate(0.35) brightness(0.55)"
+          rot={4}
+          filter="saturate(0.55) brightness(0.72) contrast(1.05)"
         >
           <Shark w={980} speed={0} cut scars />
         </Rig>
+        {/* bury the lower body in the real sand of the plate */}
+        <div style={{ position: "absolute", inset: 0, WebkitMaskImage: "linear-gradient(180deg, transparent 0%, transparent 86%, #000 89%)", maskImage: "linear-gradient(180deg, transparent 0%, transparent 86%, #000 89%)" }}>
+          <Plate name="beach_night" drift={0.5} />
+        </div>
         <div
           style={{
             position: "absolute",
-            left: 960 - 520,
+            left: 760 - 520,
             top: 975,
             width: 1040,
             height: 50,
@@ -349,8 +251,8 @@ const S0 = () => {
           <div
             style={{
               position: "absolute",
-              left: 1192,
-              top: 930,
+              left: 985,
+              top: 960,
               width: 190 * (1.4 - 0.4 * pop(f, w)),
               height: 110 * (1.4 - 0.4 * pop(f, w)),
               translate: "-50% -50%",
@@ -365,8 +267,8 @@ const S0 = () => {
           <div
             style={{
               position: "absolute",
-              left: 1300,
-              top: 820,
+              left: 1090,
+              top: 850,
               fontFamily: EPIC,
               fontSize: 40,
               color: "#fff",
@@ -418,6 +320,7 @@ const S1 = () => {
           "radial-gradient(ellipse at 50% 50%, #0b2a38 0%, #041219 60%, #010608 100%)",
       }}
     >
+      <Plate name="lab" dim={0.35} blur={3} />
       <div
         style={{
           position: "absolute",
@@ -1469,32 +1372,12 @@ const S31 = () => {
 const AerialSea: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill
-      style={{
-        background:
-          "radial-gradient(ellipse at 50% 45%, #1f7b96 0%, #0f4f66 55%, #083344 100%)",
-        overflow: "hidden",
-      }}
-    >
-      {new Array(60).fill(0).map((_, i) => {
-        const x =
-          ((((random(`gx${i}`) * 2200 - f * 1.2) % 2200) + 2200) % 2200) - 140;
+    <AbsoluteFill style={{ overflow: "hidden", background: "#0b4258" }}>
+      <Plate name="aerial" drift={2} zoom={1.15} />
+      {new Array(50).fill(0).map((_, i) => {
+        const x = ((random(`gx${i}`) * 2200 - f * 1.2) % 2200 + 2200) % 2200 - 140;
         const y = random(`gy${i}`) * 1080;
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              width: 60 + random(`gw${i}`) * 120,
-              height: 3,
-              borderRadius: 3,
-              background: "rgba(220,250,255,0.35)",
-              opacity: 0.3 + 0.7 * Math.abs(Math.sin(f / 12 + i)),
-            }}
-          />
-        );
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: 40 + random(`gw${i}`) * 80, height: 3, borderRadius: 3, background: "rgba(235,252,255,0.5)", opacity: Math.max(0, Math.sin(f / 9 + i * 1.7)) }} />;
       })}
       {children}
     </AbsoluteFill>
@@ -1858,31 +1741,19 @@ const S51 = () => {
 
 
 /* ================================================================== above-water set */
-const SeaSky: React.FC<{ mood?: "day" | "sunset"; horizon?: number; children?: React.ReactNode }> = ({ mood = "day", horizon = 520, children }) => {
+const SeaSky: React.FC<{ mood?: "day" | "sunset"; horizon?: number; plate?: string; children?: React.ReactNode }> = ({ mood = "day", horizon = 520, plate, children }) => {
   const f = useCurrentFrame();
   const sunset = mood === "sunset";
-  const sky = sunset ? "linear-gradient(180deg,#2b2350 0%,#8a4a6b 35%,#f08a4b 75%,#ffc36b 100%)" : "linear-gradient(180deg,#4f93b5 0%,#9cc9da 60%,#dcecef 100%)";
-  const sea = sunset ? ["#3a2f4f", "#1a1d33"] : ["#2f7c96", "#0c3b4f"];
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: horizon, background: sky }} />
-      <div style={{ position: "absolute", left: sunset ? 1180 : 1500, top: sunset ? horizon - 120 : 90, width: sunset ? 240 : 120, height: sunset ? 240 : 120, borderRadius: "50%", background: sunset ? "radial-gradient(circle,#fff3c4,#ffb347 60%,rgba(255,150,60,0))" : "radial-gradient(circle,#ffffff,#fff6d8 50%,rgba(255,255,255,0))", boxShadow: sunset ? "0 0 160px 60px rgba(255,170,80,0.5)" : "0 0 120px 40px rgba(255,255,240,0.5)" }} />
-      {new Array(6).fill(0).map((_, i) => (
-        <div key={i} style={{ position: "absolute", left: ((random(`cl${i}`) * 2400 + f * (0.3 + i * 0.08)) % 2600) - 400, top: 60 + random(`ct${i}`) * (horizon - 220), width: 380 + random(`cw${i}`) * 300, height: 70 + random(`ch${i}`) * 50, borderRadius: 80, background: sunset ? "rgba(255,190,170,0.45)" : "rgba(255,255,255,0.75)", filter: "blur(10px)" }} />
-      ))}
-      <div style={{ position: "absolute", left: 0, right: 0, top: horizon, bottom: 0, background: `linear-gradient(180deg, ${sea[0]}, ${sea[1]})` }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: horizon - 30, height: 60, background: sunset ? "rgba(255,190,140,0.35)" : "rgba(230,245,250,0.6)", filter: "blur(16px)" }} />
-      {sunset && new Array(22).fill(0).map((_, i) => <div key={i} style={{ position: "absolute", left: 1300 - 40 - i * 4 + Math.sin(f / 6 + i) * 18, top: horizon + 6 + i * 14, width: 80 + i * 10, height: 4, background: "rgba(255,210,140,0.75)", opacity: 1 - i / 24 }} />)}
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        {new Array(9).fill(0).map((_, i) => {
-          const y = horizon + 10 + i * i * 7;
-          let d = `M-60 ${y}`;
-          for (let k = 0; k <= 30; k++) d += ` L${-60 + k * 70} ${(y + Math.sin(k * (0.9 - i * 0.05) + f / (10 + i) + i) * (1 + i * 1.3)).toFixed(1)}`;
-          return <path key={i} d={d} stroke={sunset ? "rgba(255,200,150,0.25)" : "rgba(235,250,255,0.35)"} strokeWidth={1 + i * 0.5} fill="none" />;
-        })}
-      </svg>
+      <Plate name={plate ?? (sunset ? "beach_sunset" : "sea_day")} drift={0.6} />
+      {new Array(40).fill(0).map((_, i) => {
+        const y = horizon + 20 + random(`wy${i}`) * (1080 - horizon - 40);
+        const x = ((random(`wx${i}`) * 2100 + f * (0.4 + (y - horizon) / 900)) % 2100) - 90;
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: 30 + (y - horizon) / 6, height: 2 + (y - horizon) / 240, borderRadius: 3, background: sunset ? "rgba(255,215,160,0.6)" : "rgba(245,252,255,0.6)", opacity: Math.max(0, Math.sin(f / 11 + i * 2.1)) }} />;
+      })}
       {children}
-      <Vignette strength={0.45} />
+      <Vignette strength={0.4} />
     </AbsoluteFill>
   );
 };
@@ -1900,7 +1771,7 @@ const S17 = () => {
   const { f, d } = useD();
   return (
     <Camera keys={[[0, 1.0, 960, 540], [d, 1.12, 1000, 520]]}>
-      <SeaSky>
+      <SeaSky horizon={690}>
         <Rig x={lerp(f, 0, d, 700, 1000, false)} y={500 + Math.sin(f / 15) * 6} w={560} h={224} rot={Math.sin(f / 20) * 2}><Boat w={560} /></Rig>
         {[0, 1].map((i) => <Fin key={i} x={lerp(f, 0, d, 1500 + i * 160, 1150 + i * 160, false)} y={640 + i * 40} h={70 + i * 20} />)}
       </SeaSky>
@@ -1913,7 +1784,7 @@ const S32 = () => {
   const { f, d } = useD();
   return (
     <Camera keys={[[0, 1.0, 960, 540], [d, 1.1, 1100, 500]]}>
-      <SeaSky horizon={600}>
+      <SeaSky horizon={690} plate="sea_coast">
         <Rig x={lerp(f, 0, d, -200, 2000, false)} y={250 + Math.sin(f / 10) * 10} w={460} h={215} rot={-4}><Heli w={460} /></Rig>
         {[0, 1, 2, 3, 4].map((i) => <Fin key={i} x={lerp(f, 0, d, 400 + i * 260, 700 + i * 260, false)} y={760 + (i % 2) * 70} h={50 + (i % 3) * 14} bend={i === 1 ? -20 : i === 2 ? 20 : 0} />)}
         <Fin x={lerp(f, 0, d, 1050, 1400, false)} y={720} h={40} color="#4f616c" />
@@ -1929,13 +1800,6 @@ const S53 = () => {
   return (
     <Camera keys={[[0, 1.1, 900, 600], [d, 1.0, 960, 540]]}>
       <SeaSky mood="sunset" horizon={560}>
-        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-          <defs><linearGradient id="sand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c99a6a" /><stop offset="1" stopColor="#6b4a36" /></linearGradient></defs>
-          <path d={`M-60 820 C500 ${790 + Math.sin(f / 30) * 6} 1100 800 1980 770 L1980 1100 L-60 1100 Z`} fill="url(#sand2)" />
-          <path d={`M-60 818 C500 ${788 + Math.sin(f / 30) * 6} 1100 798 1980 768`} stroke="rgba(255,235,210,0.8)" strokeWidth={5} fill="none" strokeDasharray="40 20" />
-          <path d="M1060 840 C1100 700 1320 640 1500 690 C1640 720 1700 800 1720 860 Z" fill="#2a2230" />
-          <path d="M260 900 C280 800 460 770 560 810 C620 840 640 880 650 910 Z" fill="#2a2230" />
-        </svg>
         <Rig x={1300} y={655} w={280} h={126} filter="brightness(0.6) sepia(0.3)"><Seal w={280} speed={0.15} /></Rig>
         <Rig x={1500} y={680} w={240} h={108} flip filter="brightness(0.6) sepia(0.3)"><Seal w={240} speed={0.15} phase={1} /></Rig>
         <Rig x={440} y={775} w={250} h={113} filter="brightness(0.6) sepia(0.3)"><Seal w={250} speed={0.15} phase={2} /></Rig>
