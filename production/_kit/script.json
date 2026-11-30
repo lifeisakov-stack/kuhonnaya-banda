@@ -1,0 +1,4 @@
+[
+ {"id": "s01", "text": "It's seven twelve on a Tuesday morning, and you are fast asleep.", "mood": "quiet", "sfx": [["chime", 0.6]]},
+ {"id": "s02", "text": "Six months later, the streets are busy again.", "extra": 0.5}
+]

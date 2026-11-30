@@ -5,6 +5,8 @@ description: Превращает готовый сценарий в видео 
 
 # Раскадровка и производство
 
+> **ВСЕГДА НАЧИНАЙ С `production/_kit/`** (стандарт качества v3, собран по Last Man on Earth). Новый ролик: `bash production/_kit/new_video.sh <slug>`, затем сцены в `src/scenes/index.tsx` из готовых компонентов: `Hero`, `Woman`, `Crowd`, `InBed`, `Sky`, `Road`, `Car`, `Buildings`, `Room`, `Bed`… Камера — в `src/camera.ts`, реплики — в `script.json`. Персонажей и окружение заново не рисовать — улучшать в `_kit/src/lib` (и переносить улучшения обратно в кит). Конвейер, команды и 8 правил качества — в `production/_kit/README.md`. Готовое видео пользователю — `out/video_720p.mp4`.
+
 Вход: сценарий из `viral-script-writer` или `wordless-parable` (`scripts/*.md`). Выход: папка `production/<slug>/` со всем нужным для ролика + аниматик `animatic.mp4`.
 
 ## 1. Библия стиля (один раз на канал — `production/style-bible.md`)
