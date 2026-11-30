@@ -158,11 +158,26 @@ const Tag: React.FC<{
 };
 
 /* ================================================================== S0 — night beach, the carcass */
+/* sea polygon and shoreline band for the beach plate (feathered SVG masks) */
+const svgMask = (inner: string, blur: number) =>
+  `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'><filter id='b'><feGaussianBlur stdDeviation='${blur}'/></filter><g filter='url(#b)'>${inner}</g></svg>`)}")`;
+const SHORE = "200,465 700,700 1100,850 1400,975 1920,945";
+const SEA_MASK = svgMask(`<polygon points='0,440 1920,440 1920,945 1400,975 1100,850 700,700 200,465 0,430' fill='white'/>`, 14);
+const WASH_MASK = svgMask(`<polyline points='${SHORE}' fill='none' stroke='white' stroke-width='150'/>`, 30);
 const NightSea: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+  const f = useCurrentFrame();
+  const wash = (1 - Math.cos((f / 30) * Math.PI * 2 * 0.16)) / 2; // ~6 s surge cycle, smooth
+  const maskStyle = (m: string): React.CSSProperties => ({ position: "absolute", inset: 0, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: "1920px 1080px", maskSize: "1920px 1080px" });
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#050b14" }}>
-      <Plate name="beach_night" drift={0.5} />
+      <Plate name="beach_night" drift={0.4} ripple={false} />
+      <div style={maskStyle(SEA_MASK)}>
+        <Plate name="beach_night" drift={0.4} ripple={{ amp: 9, y0: 440, y1: 1000, k: 0.05, speed: 0.8, grow: true }} />
+      </div>
       {children}
+      <div style={{ ...maskStyle(WASH_MASK), opacity: 0.55 + 0.35 * wash }}>
+        <Plate name="beach_night" drift={0.4} ripple={{ amp: 4, k: 0.06, speed: 0.6 }} shiftY={-10 + wash * 34} />
+      </div>
       <Vignette strength={0.5} />
     </AbsoluteFill>
   );
@@ -176,23 +191,23 @@ const S0 = () => {
   const beamX = interpolate(
     f,
     [0, back, tail, w],
-    [300, 560, 420, 985],
+    [260, 470, 330, 854],
     clamp,
   );
-  const beamY = interpolate(f, [0, back, tail, w], [760, 840, 880, 950], clamp);
+  const beamY = interpolate(f, [0, back, tail, w], [800, 860, 900, 1000], clamp);
   return (
     <Camera
       keys={[
         [0, 1.0, 960, 540],
-        [w - 30, 1.18, 860, 700],
-        [w + 6, 2.0, 985, 830],
-        [d, 2.15, 990, 830],
+        [w - 30, 1.18, 760, 700],
+        [w + 6, 2.0, 854, 830],
+        [d, 2.15, 860, 830],
       ]}
     >
       <NightSea>
         <Rig
-          x={760}
-          y={820}
+          x={640}
+          y={840}
           w={980}
           h={sharkH(980)}
           rot={4}
@@ -201,14 +216,14 @@ const S0 = () => {
           <Shark w={980} speed={0} cut scars />
         </Rig>
         {/* bury the lower body in the real sand of the plate */}
-        <div style={{ position: "absolute", inset: 0, WebkitMaskImage: "linear-gradient(180deg, transparent 0%, transparent 86%, #000 89%)", maskImage: "linear-gradient(180deg, transparent 0%, transparent 86%, #000 89%)" }}>
+        <div style={{ position: "absolute", inset: 0, WebkitMaskImage: "linear-gradient(180deg, transparent 0%, transparent 93%, #000 96%)", maskImage: "linear-gradient(180deg, transparent 0%, transparent 93%, #000 96%)" }}>
           <Plate name="beach_night" drift={0.5} />
         </div>
         <div
           style={{
             position: "absolute",
-            left: 760 - 520,
-            top: 975,
+            left: 640 - 520,
+            top: 1010,
             width: 1040,
             height: 50,
             borderRadius: "50%",
@@ -243,8 +258,8 @@ const S0 = () => {
           <div
             style={{
               position: "absolute",
-              left: 985,
-              top: 960,
+              left: 854,
+              top: 995,
               width: 190 * (1.4 - 0.4 * pop(f, w)),
               height: 110 * (1.4 - 0.4 * pop(f, w)),
               translate: "-50% -50%",
@@ -259,7 +274,7 @@ const S0 = () => {
           <div
             style={{
               position: "absolute",
-              left: 1090,
+              left: 960,
               top: 850,
               fontFamily: EPIC,
               fontSize: 40,
@@ -928,10 +943,10 @@ const S18 = () => {
             drift={[0.3, -0.5]}
           />
           <div style={{ position: "absolute", left: 0, top: 0 }}>
-            <Orca w={W} speed={0.9} fin="female" mouthOpen={7} />
+            <Orca w={W} speed={0.9} fin="female" mouthOpen={7} noGlide />
           </div>
           <In x={W * 1.0} y={W * 0.36} rot={82 + Math.sin(f / 3) * 9}>
-            <Shark w={440} speed={3.2} amp={0.06} scared />
+            <Shark w={440} speed={3.2} amp={0.06} scared noGlide />
           </In>
         </Rig>
         <Trail
@@ -1200,7 +1215,7 @@ const S28 = () => {
           />
         </Rig>
         <Rig x={ox} y={pecY - 120} w={760} h={orcaH(760)} rot={12}>
-          <Orca w={760} mask fin="starboard" mouthOpen={f > grab - 6 ? 6 : 0} />
+          <Orca noGlide w={760} mask fin="starboard" mouthOpen={f > grab - 6 ? 6 : 0} />
         </Rig>
         <Blood x={pecX - 30} y={pecY - 60} start={tear} size={300} count={16} />
         {f > tear && (
@@ -1319,7 +1334,7 @@ const S31 = () => {
       >
         <Ocean>
           <Rig x={960} y={540} w={820} h={sharkH(820)} rot={r}>
-            <Shark w={820} speed={f > trance ? 0.05 : 1.2} scars />
+            <Shark noGlide w={820} speed={f > trance ? 0.05 : 1.2} scars />
           </Rig>
           <Rig
             x={lerp(f, 0, flip, -200, 560)}
@@ -1328,7 +1343,7 @@ const S31 = () => {
             h={orcaH(600)}
             rot={-18}
           >
-            <Orca w={600} speed={1.2} />
+            <Orca noGlide w={600} speed={1.2} />
           </Rig>
           <Bubbles x={900} y={600} start={flip} count={30} spread={300} />
           {f > trance &&

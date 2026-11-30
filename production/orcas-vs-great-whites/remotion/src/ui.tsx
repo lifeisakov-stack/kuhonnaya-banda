@@ -16,15 +16,38 @@ export const pop = (f: number, start: number, dur = 12) =>
   interpolate(f, [start, start + dur], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.56, 0.64, 1) });
 
 /* ---------------- Backgrounds ---------------- */
-/** painted background plate with slow drift (Ken Burns) + parallax */
-export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: number; blur?: number; drift?: number; oy?: number }> = ({ name, px = 0, zoom = 1.08, dim = 0, blur = 0, drift = 1, oy = 0 }) => {
+/** painted background plate: slow drift + "living water" — the image is cut into thin horizontal
+ *  strips that sway on travelling waves (underwater wobble / rolling sea). */
+export type Ripple = { amp: number; y0?: number; y1?: number; k?: number; speed?: number; grow?: boolean };
+export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: number; blur?: number; drift?: number; oy?: number; ripple?: Ripple | false; clipY?: [number, number]; shiftY?: number }> = ({ name, px = 0, zoom = 1.08, dim = 0, blur = 0, drift = 1, oy = 0, ripple = { amp: 5 }, clipY, shiftY = 0 }) => {
   const f = useCurrentFrame();
   const s = zoom + f * 0.00012 * drift;
   const dx = Math.sin(f / 240) * 18 * drift - px * 0.15;
   const dy = Math.cos(f / 300) * 10 * drift + oy;
+  const src = staticFile(`gen/plates/${name}.jpg`);
+  const filter = `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})`;
+  const img = <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${dx}px, ${dy}px) scale(${s})`, filter }} />;
+  if (!ripple) return <AbsoluteFill style={{ overflow: "hidden" }}>{img}</AbsoluteFill>;
+  const N = 72, H = 1080 / N;
+  const { amp, y0 = 0, y1 = 1080, k = 0.035, speed = 1, grow } = ripple;
+  const t = (f / 30) * speed;
+  const [c0, c1] = clipY ?? [0, 1080];
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <Img src={staticFile(`gen/plates/${name}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${dx}px, ${dy}px) scale(${s})`, filter: `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})` }} />
+      {new Array(N).fill(0).map((_, i) => {
+        const y = i * H;
+        if (y + H < c0 || y > c1) return null;
+        const inZone = y >= y0 && y <= y1;
+        const g = grow ? Math.max(0, (y - y0) / Math.max(1, y1 - y0)) : 1;
+        const a = inZone ? amp * (0.35 + 0.65 * g) : amp * 0.15;
+        const sx = a * (Math.sin(y * k + t * 2.1) * 0.65 + Math.sin(y * k * 2.3 - t * 1.3 + 1) * 0.35);
+        const sy = inZone ? a * 0.25 * Math.sin(y * k * 0.7 + t * 1.7) + shiftY : shiftY;
+        return (
+          <div key={i} style={{ position: "absolute", left: 0, top: y, width: 1920, height: H + 1, overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: sx, top: -y + sy, width: 1920, height: 1080 }}>{img}</div>
+          </div>
+        );
+      })}
     </AbsoluteFill>
   );
 };

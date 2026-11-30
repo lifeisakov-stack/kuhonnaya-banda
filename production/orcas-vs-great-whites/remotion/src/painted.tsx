@@ -40,16 +40,28 @@ const Warp: React.FC<{ src: string; g: Geo; w: number; speed: number; phase: num
   );
 };
 
-type Common = { w?: number; speed?: number; phase?: number; amp?: number; style?: React.CSSProperties };
+/** body life: gentle pitch + bob synced to the tail beat, and a slow forward glide that eases in and settles */
+const useLife = (w: number, speed: number, phase: number, tmul = 1, glideOn = true) => {
+  const f = useCurrentFrame();
+  if (speed === 0) return "";
+  const beat = (-(f / 30) * Math.PI * 2 * 0.9 * speed * tmul + phase) * 0.5;
+  const pitch = Math.sin(beat) * 1.6;
+  const bob = Math.sin(beat + 1.2) * 0.012 * w;
+  const glide = glideOn ? 130 * (1 - Math.exp((-f * 0.0035 * w) / 130)) : 0;
+  return `translate(${glide.toFixed(1)}px, ${bob.toFixed(1)}px) rotate(${pitch.toFixed(2)}deg)`;
+};
+
+type Common = { noGlide?: boolean; w?: number; speed?: number; phase?: number; amp?: number; style?: React.CSSProperties };
 
 export const Shark: React.FC<Common & React.ComponentProps<typeof VShark>> = (p) => {
   const { w = 400, speed = 1, phase = 0, amp = 0.03, tint, xray, upside, style } = p;
   if (xray) return <VShark {...p} />;
   const g = GEO.shark;
+  const life = useLife(w, speed, phase, 1, !p.noGlide);
   const open = p.teeth || (p.mouthOpen ?? 0) > 0;
   const filt = tint ? "sepia(0.75) saturate(1.6) hue-rotate(-12deg) brightness(0.95)" : undefined;
   return (
-    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, transform: upside ? "scaleY(-1)" : undefined, ...style }}>
+    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, transform: `${upside ? "scaleY(-1) " : ""}${life}`, ...style }}>
       <Warp src={staticFile(`gen/${open ? "shark_open" : "shark"}.png`)} g={g} w={w} speed={speed} phase={phase} amp={amp} filter={filt} />
       {(p.cut || p.crown || p.scared) && <div style={{ position: "absolute", inset: 0 }}><VShark {...p} upside={false} style={undefined} bodyless /></div>}
     </div>
@@ -59,9 +71,10 @@ export const Shark: React.FC<Common & React.ComponentProps<typeof VShark>> = (p)
 export const Orca: React.FC<Common & React.ComponentProps<typeof VOrca>> = (p) => {
   const { w = 400, speed = 1, phase = 0, amp = 0.032, fin = "tall", mouthOpen = 0, style } = p;
   const g = GEO.orca;
+  const life = useLife(w, speed, phase, 1, !p.noGlide);
   const kind = mouthOpen > 0 ? (fin === "starboard" || fin === "port" ? "orca_open_starboard" : "orca_open_female") : `orca_${fin}`;
   return (
-    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, ...style }}>
+    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, transform: life, ...style }}>
       <Warp src={staticFile(`gen/${kind}.png`)} g={g} w={w} speed={speed} phase={phase} amp={amp} />
       {(p.mask || p.tie) && <div style={{ position: "absolute", inset: 0 }}><VOrca {...p} style={undefined} bodyless /></div>}
     </div>
@@ -71,8 +84,9 @@ export const Orca: React.FC<Common & React.ComponentProps<typeof VOrca>> = (p) =
 export const Seal: React.FC<Common & React.ComponentProps<typeof VSeal>> = (p) => {
   const { w = 160, speed = 1, phase = 0, style } = p;
   const g = GEO.seal;
+  const life = useLife(w * 0.5, speed, phase, 1.4);
   return (
-    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, ...style }}>
+    <div style={{ position: "relative", width: w, height: (w * g.vbH) / g.vbW, transform: life, ...style }}>
       <Warp src={staticFile("gen/seal.png")} g={g} w={w} speed={speed} phase={phase} amp={0.04} />
     </div>
   );

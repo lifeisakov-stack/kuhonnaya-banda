@@ -582,7 +582,7 @@ const CageOrbit: React.FC = () => {
         const sc = 0.78 + 0.28 * depth;
         return (
           <div key={i} style={{ position: "absolute", left: 960 + Math.cos(a) * 640, top: 600 + depth * 200, transform: `translate(-50%,-50%) scale(${(turn * sc).toFixed(3)}, ${sc.toFixed(3)}) rotate(${Math.cos(a) * 6 * Math.sign(dir)}deg)`, zIndex: depth > 0 ? 10 : 1, filter: depth < 0 ? `blur(${(-depth * 3).toFixed(1)}px) brightness(${(1 + depth * 0.35).toFixed(2)})` : undefined }}>
-            <Shark w={420 - i * 30} phase={i} speed={1.2} />
+            <Shark w={420 - i * 30} phase={i} speed={1.2} noGlide />
           </div>
         );
       })}
