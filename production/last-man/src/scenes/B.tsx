@@ -88,6 +88,7 @@ export const NineOfTen: React.FC<SceneProps> = ({ f, d }) => {
 // ---------------------------------------------------------------- s17 blackout / empty shelves
 export const EmptyShelves: React.FC<SceneProps> = ({ f, d }) => {
   const flick = (f % 37 < 3) ? 0.5 : 0;
+  const wx = interpolate(f, [0, d], [800, 900], clamp);
   return (
     <g>
       <rect width={W} height={H} fill="#4a5a5a" />
@@ -103,11 +104,17 @@ export const EmptyShelves: React.FC<SceneProps> = ({ f, d }) => {
         </g>
       ))}
       <Ground y={840} color="#7a8080" />
-      <Woman seed={14} x={900} y={950} frame={f} walk={1} arms="hold" eyes="wide" mouth="sad" />
-      <g transform="translate(1010 950)">
-        <rect x={0} y={-110} width={150} height={80} fill="none" stroke="#ccc" strokeWidth={6} />
-        <circle cx={20} cy={-10} r={12} fill="#333" />
-        <circle cx={130} cy={-10} r={12} fill="#333" />
+      {/* shopper actually pushes the cart: hand on the handle, both drift right together */}
+      <Woman seed={14} x={wx} y={950} frame={f} walk={1} arms="hold" eyes="wide" mouth="sad" />
+      <g transform={`translate(${wx} 950)`}>
+        <path d="M 58 -150 L 92 -150 L 110 -100" fill="none" stroke="#ccc" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 100 -110 L 270 -110 L 250 -40 L 118 -40 Z" fill="#ffffff10" stroke="#ccc" strokeWidth={6} strokeLinejoin="round" />
+        {[0, 1, 2].map((k) => <line key={k} x1={140 + k * 40} y1={-108} x2={136 + k * 38} y2={-42} stroke="#ccc" strokeWidth={3} />)}
+        <line x1={118} y1={-40} x2={124} y2={-12} stroke="#ccc" strokeWidth={5} />
+        <line x1={250} y1={-40} x2={244} y2={-12} stroke="#ccc" strokeWidth={5} />
+        <circle cx={128} cy={-10} r={11} fill="#333" />
+        <circle cx={240} cy={-10} r={11} fill="#333" />
+        <rect x={190} y={-150} width={34} height={40} fill="#e8673a" />
       </g>
       <rect width={W} height={H} fill="#000" opacity={0.25 + flick} />
       <Counter x={960} y={110} title="DAYS WITHOUT POWER" from={1} to={4} frame={f} start={10} dur={d * 0.6} />
@@ -328,11 +335,13 @@ export const Routine: React.FC<SceneProps> = ({ f, d }) => {
       </g>
       <Door x={1560} y={840} color="#6a7fa8" />
       <text x={1640} y={470} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill="#fff">PRIVATE</text>
-      {[700, 900, 1100].map((x, i) => (
-        <Woman key={i} seed={70 + i} x={x} y={1020} frame={f} coat holding="clipboard" arms="hold" scale={1.05} look={hx > x ? 1 : -1} mouth="flat" />
+      {/* doctors wait in a row by the back wall; the hero walks past them on the foreground floor line (drawn after = in front) */}
+      {[700, 960, 1220].map((x, i) => (
+        <Woman key={i} seed={70 + i} x={x} y={890} frame={f} coat holding="clipboard" arms="hold" scale={0.9} look={hx > x ? 1 : -1} mouth="flat" />
       ))}
-      <Hero x={hx} y={880} frame={f} walk={1} facing={back ? -1 : 1} arms="hold" holding="cup" eyes={back ? 'closed' : 'normal'} mouth="flat" scale={0.9} />
-      {back && <text x={hx} y={560} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill="#2a2638">...</text>}
+      <ellipse cx={hx} cy={1002} rx={70} ry={12} fill="#000" opacity={0.18} />
+      <Hero x={hx} y={1000} frame={f} walk={1} facing={back ? -1 : 1} arms="hold" holding="cup" eyes={back ? 'closed' : 'normal'} mouth="flat" scale={1} />
+      {back && <text x={hx} y={640} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill="#2a2638">...</text>}
     </LabBg>
   );
 };

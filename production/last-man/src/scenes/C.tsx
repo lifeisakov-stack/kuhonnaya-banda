@@ -46,9 +46,18 @@ export const CampOut: React.FC<SceneProps> = ({ f, d }) => {
     </g>
   );
 };
+// hero looks out of the lit window: clipped to the window frame so only head and shoulders show, sill in front
 const c1 = (f: number) => (
-  <g transform="translate(960 410)">
-    <Hero x={0} y={60} frame={f} scale={0.38} eyes="wide" mouth="o" look={0} />
+  <g>
+    <defs>
+      <clipPath id="campWin">
+        <rect x={900} y={320} width={120} height={120} />
+      </clipPath>
+    </defs>
+    <g clipPath="url(#campWin)">
+      <Hero x={960} y={498} frame={f} scale={0.48} eyes="wide" mouth="o" look={0} arms="wave" />
+    </g>
+    <rect x={890} y={436} width={140} height={12} rx={3} fill="#e9e2d4" />
   </g>
 );
 
@@ -200,6 +209,12 @@ const Dino: React.FC<{ x: number; y: number; f: number; headOff?: number; dance?
   return (
     <g transform={`translate(${x} ${y + b})`}>
       <path d="M -60 -40 Q -170 -20 -220 -70 Q -150 0 -60 10 Z" fill="#5fb36b" />
+      {/* the hero is INSIDE the costume: drawn before the body so only his head pokes out of the neck hole */}
+      {headOff > 0 && (
+        <g transform="translate(0 -48)">
+          <Hero x={0} y={0} frame={f} scale={0.95} eyes="wide" mouth="o" look={0} arms="down" />
+        </g>
+      )}
       <ellipse cx={0} cy={-120} rx={90} ry={120} fill="#5fb36b" />
       <ellipse cx={10} cy={-100} rx={50} ry={80} fill="#bfe6a8" />
       <rect x={-50} y={-20} width={30} height={30} rx={10} fill="#4c9a58" />
@@ -216,11 +231,7 @@ const Dino: React.FC<{ x: number; y: number; f: number; headOff?: number; dance?
           <path d="M 60 -232 l 10 12 l 10 -12 l 10 12 l 10 -12" stroke="#fff" strokeWidth={4} fill="none" />
         </g>
       ) : null}
-      {headOff > 0 && (
-        <g transform="translate(0 -40)">
-          <Hero x={0} y={0} frame={f} scale={0.95} eyes="wide" mouth="o" look={0} arms="down" opacity={1} />
-        </g>
-      )}
+      {headOff > 0 && <ellipse cx={0} cy={-234} rx={54} ry={13} fill="#3f8a4a" />}
     </g>
   );
 };
@@ -351,15 +362,20 @@ export const YearsLater: React.FC<SceneProps> = ({ f, d }) => {
 // ---------------------------------------------------------------- s41 nursery
 const Baby: React.FC<{ x: number; y: number; boy: boolean; f: number; i: number }> = ({ x, y, boy, f, i }) => (
   <g transform={`translate(${x} ${y})`}>
-    <rect x={-60} y={-20} width={120} height={60} rx={10} fill="#e9e2d4" />
-    <rect x={-60} y={-60} width={8} height={100} fill="#c9b8a0" />
-    <rect x={52} y={-60} width={8} height={100} fill="#c9b8a0" />
-    <rect x={-40} y={-30} width={90} height={30} rx={14} fill={boy ? '#7fb6e6' : '#f2a0b8'} />
-    <circle cx={-34} cy={-30} r={22} fill="#15131c" />
-    {boy && <polygon points="-56,-40 -60,-62 -46,-48 -40,-68 -32,-50 -20,-62 -16,-40" fill="#15131c" />}
-    {!boy && <circle cx={-34} cy={-56} r={8} fill="#15131c" />}
-    <circle cx={-40} cy={-32} r={4} fill="#fff" />
-    <circle cx={-28} cy={-32} r={4} fill="#fff" opacity={(f + i * 9) % 70 < 4 ? 0 : 1} />
+    {/* back rail, mattress, pillow */}
+    <rect x={-60} y={-46} width={120} height={8} rx={3} fill="#c9b8a0" />
+    <rect x={-56} y={-20} width={112} height={60} rx={10} fill="#e9e2d4" />
+    <rect x={-50} y={-34} width={34} height={16} rx={8} fill="#fff" />
+    {/* baby lies on the pillow, fully inside the crib */}
+    <circle cx={-30} cy={-34} r={17} fill="#15131c" />
+    {boy && <polygon points="-46,-44 -48,-60 -38,-50 -32,-64 -26,-50 -16,-58 -14,-44" fill="#15131c" />}
+    {!boy && <circle cx={-30} cy={-55} r={7} fill="#15131c" />}
+    <circle cx={-35} cy={-36} r={3.5} fill="#fff" />
+    <circle cx={-25} cy={-36} r={3.5} fill="#fff" opacity={(f + i * 9) % 70 < 4 ? 0 : 1} />
+    <rect x={-18} y={-36} width={68} height={22} rx={11} fill={boy ? '#7fb6e6' : '#f2a0b8'} />
+    {/* posts in front so the baby reads as being in the crib */}
+    <rect x={-62} y={-60} width={8} height={100} rx={2} fill="#c9b8a0" />
+    <rect x={54} y={-60} width={8} height={100} rx={2} fill="#c9b8a0" />
   </g>
 );
 
