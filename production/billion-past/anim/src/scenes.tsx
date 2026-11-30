@@ -129,7 +129,7 @@ const DesertSet: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, chi
     {[...Array(10)].map((_, k) => <path key={k} d={`M${rnd(k) * W} ${880 + rnd(k + 1) * 160} l30 6 l20 -8 l26 10`} stroke="#a85a36" strokeWidth={3} fill="none" />)}
     {children}
     <Particles kind="sand" f={f} n={50} wind={8} area={[0, 600, W, 480]} />
-    <Fog y={860} f={f} opacity={0.35} h={140} speed={3} color="#f2c9a0" />
+    <Fog y={700} f={f} opacity={0.18} h={120} speed={3} color="#f2c9a0" />
     <g opacity={0.08}>{[...Array(5)].map((_, k) => <path key={k} d={`M0 ${760 + k * 12 + osc(f, 30, 3, k * 10)} Q480 ${750 + k * 12 - osc(f, 25, 4, k * 7)} 960 ${760 + k * 12} T1920 ${760 + k * 12}`} stroke="#fff" strokeWidth={3} fill="none" />)}</g>
     <Flare x={960} y={200} f={f} opacity={0.4} />
     <Grade top="#ff8a4a" bottom="#ffd8a0" opacity={0.3} id="gDes" />
@@ -363,7 +363,7 @@ export const SC: Record<string, Sc> = {
     <Shockwave cx={820} cy={520} t={lin(f, hit, hit + 45)} r={1200} />
     {f >= hit && [...Array(24)].map((_, k) => { const a = rnd(k) * Math.PI * 2, v = 200 + rnd(k + 3) * 500, t = lin(f, hit, hit + 60); return <circle key={k} cx={820 + Math.cos(a) * v * t} cy={520 + Math.sin(a) * v * t} r={4 + rnd(k) * 6} fill="#ffcf8a" opacity={1 - t} />; })}
     <Flash f={f} at={hit} dur={14} color="#fff6d8" /></Stage><Pill text={labs(lab)[0]} x={960} y={140} at={hit + 14} color={C.red} size={34} /></>); },
-  run: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[900, 640, 1.2, 760, 640, 1.25]}><JungleSet f={f} dark={0.25}><Pod x={560} y={920} s={0.75} f={f} open={ease(f, d * 0.4, d * 0.7)} /><Hero x={lerp(1150, 600, ease(f, 0, d * 0.8))} y={950} f={f} run walk={1} face={-1} emo="shock" /><Robot x={lerp(1300, 640, ease(f, 0, d * 0.7))} y={640} f={f} beep={0} /></JungleSet>
+  run: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[900, 640, 1.2, 760, 640, 1.25]}><JungleSet f={f} dark={0.25}><Pod x={560} y={920} s={0.75} f={f} open={ease(f, d * 0.4, d * 0.7)} /><Hero x={lerp(1150, 600, ease(f, 0, d * 0.8))} y={950} f={f} run walk={1} face={-1} emo="shock" /><Robot x={lerp(1300, 640, ease(f, 0, d * 0.7)) - 160} y={560} f={f} beep={0} /></JungleSet>
     <circle cx={1300} cy={220} r={60} fill="#fff" /><circle cx={1300} cy={220} r={160} fill="#fff6c8" opacity={0.3} /><Flare x={1300} y={220} f={f} opacity={0.8} /><rect width={W} height={H} fill="#ff8a3c" opacity={0.08 + 0.05 * Math.sin(f * 0.5)} /></Stage>); },
   map_today: ({ d }) => { return (<Stage d={d}><WorldMap t={0} /></Stage>); },
   pangaea: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[960, 540, 1.0, 900, 500, 1.15]}><WorldMap t={ease(f, 0, d * 0.7)} hi /></Stage>); },
