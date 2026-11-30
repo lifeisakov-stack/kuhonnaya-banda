@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing, delayRender, continueRender } from 'remotion';
 import timings from './timings.json';
+import { MONTSERRAT } from './fontData';
 import { W, H, CamCtx, GlobalDefs } from './lib/World';
 import { rnd } from './lib/Person';
 import { camAt, TRANS, SHAKE, LETTERBOX, GRADE, cutTimes } from './camera';
@@ -10,7 +11,7 @@ import * as C from './scenes/C';
 import type { SceneProps } from './scenes/A';
 
 const fontHandle = delayRender('Montserrat', { timeoutInMilliseconds: 180000 });
-const face = new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat.ttf')})`, { weight: '100 900' });
+const face = new FontFace('Montserrat', `url(${MONTSERRAT})`, { weight: '100 900' });
 face
   .load()
   .then(() => {
