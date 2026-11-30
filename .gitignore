@@ -10,3 +10,11 @@ production/*/audio/
 production/*/remotion/node_modules/
 production/*/*/anim/node_modules/
 production/*/*/anim/out/
+__pycache__/
+production/*/video/
+production/*/video_gotovoe/
+# образцы голосов для клонирования (нужны workflow «Озвучка Qwen»)
+!production/kuhonnaya-banda/*.mp3
+!production/kuhonnaya-banda/golosa_obrazcy/*.wav
+# готовые ролики (720p, до ~50 МБ — лимит GitHub 100 МБ на файл)
+!видео/*/*.mp4
