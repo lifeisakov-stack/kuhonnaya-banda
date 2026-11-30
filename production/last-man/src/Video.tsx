@@ -11,14 +11,23 @@ import * as C from './scenes/C';
 import type { SceneProps } from './scenes/A';
 
 const fontHandle = delayRender('Montserrat', { timeoutInMilliseconds: 180000 });
+let fontDone = false;
+const finishFont = () => {
+  if (!fontDone) {
+    fontDone = true;
+    continueRender(fontHandle);
+  }
+};
+// safety net: never let a stuck font load hang the render
+setTimeout(finishFont, 5000);
 const face = new FontFace('Montserrat', `url(${MONTSERRAT})`, { weight: '100 900' });
 face
   .load()
   .then(() => {
     document.fonts.add(face);
-    continueRender(fontHandle);
+    finishFont();
   })
-  .catch(() => continueRender(fontHandle));
+  .catch(finishFont);
 
 export const FPS = 30;
 export const XF = 8; // transition overlap frames
