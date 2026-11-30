@@ -5,6 +5,7 @@ import { At, Card, Cam, Counter, Dark, Label, Mark, Ocean, Paper, Punch, Title, 
 import { Boat, Car, Fish, Heli, Orca, Penguin, Seal, Shark, Stick } from "./animals";
 import { BrainIcon, Bolt, Cage, Drop, FamilyTree, GeoMap, Jaw, LiverIcon, Menu, Num, Pyramid, Rock, Splash, Star, Stopwatch, Throne, TopOrca, TopShark, Viewfinder } from "./props";
 import { useAt, useDur } from "./words";
+import { EPIC } from "./fonts";
 
 const useD = () => {
   const f = useCurrentFrame();
@@ -56,7 +57,7 @@ const ChapterCard: React.FC<{ n: string; t: string }> = ({ n, t }) => {
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 10, color: C.red, opacity: p }}>{n}</div>
         <div style={{ width: 600 * p, height: 4, background: C.red, margin: "24px 0" }} />
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 110, letterSpacing: 6, color: C.white, opacity: p, translate: `0 ${(1 - p) * 30}px` }}>{t}</div>
+        <div style={{ fontFamily: EPIC, fontSize: 150, letterSpacing: 6, color: C.white, opacity: p, translate: `0 ${(1 - p) * 30}px`, textShadow: "0 0 40px rgba(127,211,234,0.35)" }}>{t}</div>
       </div>
     </Dark>
   );
@@ -493,7 +494,7 @@ const S21 = () => {
       </div>
       {[0, 1, 2].map((i) => (
         <At key={i} x={420 + i * 540} y={220 + (i % 2) * 40} scale={pop(f, tag + i * 6)}>
-          <div style={{ position: "relative" }}><Shark w={260} phase={i} /><div style={{ position: "absolute", left: 120, top: 18, width: 18, height: 18, borderRadius: 9, background: C.yellow, boxShadow: `0 0 ${10 + 10 * Math.abs(Math.sin(f / 6))}px ${C.yellow}` }} /></div>
+          <div style={{ position: "relative" }}><Shark w={380} phase={i} /><div style={{ position: "absolute", left: 180, top: 40, width: 18, height: 18, borderRadius: 9, background: C.yellow, boxShadow: `0 0 ${10 + 10 * Math.abs(Math.sin(f / 6))}px ${C.yellow}` }} /></div>
         </At>
       ))}
       <Label x={960} y={1000} center at={at("jorgensen", 0.3)} size={34} bg="rgba(0,0,0,0.65)">Jorgensen et al. · Scientific Reports · 2019</Label>
@@ -777,7 +778,7 @@ const S35 = () => {
 const MenuScene: React.FC<{ sel: number; crossed: number[]; win?: number; art: React.ReactNode; markAt?: number }> = ({ sel, crossed, win, art }) => (
   <Ocean>
     <Menu sel={sel} crossed={crossed} win={win} />
-    <div style={{ position: "absolute", left: 860, top: 140, width: 1000, height: 800, overflow: "hidden" }}>{art}</div>
+    <div style={{ position: "absolute", left: 860, top: 140, width: 1000, height: 800, transform: "scale(1.3)", transformOrigin: "40% 50%" }}>{art}</div>
   </Ocean>
 );
 

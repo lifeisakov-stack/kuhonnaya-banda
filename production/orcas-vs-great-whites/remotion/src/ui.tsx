@@ -1,6 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { C, FONT, MONO } from "./theme";
+import { Caustics, Rays, School, Seabed, Snow, SurfaceBelow, Vignette } from "./fx";
+import { EPIC } from "./fonts";
 import { useDur } from "./words";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -13,34 +15,33 @@ export const pop = (f: number, start: number, dur = 12) =>
   interpolate(f, [start, start + dur], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.56, 0.64, 1) });
 
 /* ---------------- Backgrounds ---------------- */
-export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string }> = ({ dark = 0, children, tint }) => {
-  const f = useCurrentFrame();
-  const rays = [0, 1, 2, 3, 4, 5, 6];
-  const motes = new Array(46).fill(0).map((_, i) => i);
+export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string; surface?: number | false; floor?: number | false; school?: boolean; rays?: number; px?: number }> = ({ dark = 0, children, tint, surface = false, floor = false, school = true, rays = 1, px = 0 }) => {
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${tint ?? C.ocean1} 0%, ${C.ocean2} 55%, ${C.ocean3} 100%)` }}>
-      {rays.map((i) => {
-        const x = 120 + i * 290 + Math.sin(f / 70 + i) * 30;
-        return (
-          <div key={i} style={{ position: "absolute", left: x, top: -200, width: 160 + (i % 3) * 60, height: 1500, background: `linear-gradient(180deg, ${C.ray}, rgba(0,0,0,0) 80%)`, rotate: `${18 + (i % 2) * 6}deg`, transformOrigin: "top center", opacity: 0.6 + 0.4 * Math.sin(f / 50 + i * 2) }} />
-        );
-      })}
-      {motes.map((i) => {
-        const x = random(`x${i}`) * 1920;
-        const y0 = random(`y${i}`) * 1080;
-        const s = 2 + random(`s${i}`) * 4;
-        const y = (y0 - f * (0.15 + random(`v${i}`) * 0.4) + 1080 * 4) % 1080;
-        return <div key={i} style={{ position: "absolute", left: x + Math.sin(f / 40 + i) * 8, top: y, width: s, height: s, borderRadius: s, background: "rgba(200,235,245,0.18)" }} />;
-      })}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${tint ?? "#1d6f88"} 0%, #0f4459 28%, #072a39 62%, #02121a 100%)`, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 700, top: -520, width: 1300, height: 900, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(170,240,255,0.35) 0%, rgba(120,210,235,0.12) 40%, transparent 70%)" }} />
+      {rays > 0 && <Rays strength={rays} x={1250 - px * 0.1} />}
+      <Caustics opacity={surface !== false ? 0.3 : 0.14} y={surface !== false ? surface : -60} />
+      {school && <School x={-300} y={360} n={46} scale={0.8} opacity={0.22} speed={0.6} />}
+      <Snow layer="far" px={px} />
+      {surface !== false && <SurfaceBelow y={surface} />}
+      {floor !== false && <Seabed y={floor} px={px} />}
+      <Snow layer="mid" px={px} />
       {children}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
+      <Snow layer="near" px={px} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,8,14,0.45) 100%)" }} />
+      <Vignette strength={0.65} />
       {dark > 0 && <AbsoluteFill style={{ background: `rgba(2,8,12,${dark})` }} />}
     </AbsoluteFill>
   );
 };
 
 export const Dark: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, #10232c 0%, #050c10 75%)" }}>{children}</AbsoluteFill>
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #16323d 0%, #08151b 55%, #02070a 100%)" }}>
+    <Rays strength={0.35} x={960} spread={50} count={6} />
+    <Snow layer="far" count={40} />
+    {children}
+    <Vignette strength={0.55} />
+  </AbsoluteFill>
 );
 
 export const Paper: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
@@ -60,7 +61,7 @@ export const Title: React.FC<{ children: React.ReactNode; at?: number; y?: numbe
   const f = useCurrentFrame();
   const p = prog(f, at, at + 14);
   return (
-    <div style={{ position: "absolute", top: y, left: x ?? 0, right: x === undefined ? 0 : undefined, textAlign: align, fontFamily: FONT, fontWeight: 900, fontSize: size, color, letterSpacing: 2, textTransform: "uppercase", opacity: p, translate: `0px ${(1 - p) * 24}px`, textShadow: "0 4px 18px rgba(0,0,0,0.5)" }}>
+    <div style={{ position: "absolute", top: y, left: x ?? 0, right: x === undefined ? 0 : undefined, textAlign: align, fontFamily: EPIC, fontWeight: 400, fontSize: size * 1.08, color, letterSpacing: 3, textTransform: "uppercase", opacity: p, translate: `0px ${(1 - p) * 24}px`, textShadow: "0 4px 24px rgba(0,0,0,0.7), 0 0 2px rgba(0,0,0,0.8)" }}>
       {children}
     </div>
   );
@@ -78,12 +79,16 @@ export const Label: React.FC<{ children: React.ReactNode; x: number; y: number; 
   );
 };
 
-/** Big punch word in the middle, like a kinetic caption */
+/** Big punch word: slams in with chromatic split + glow */
 export const Punch: React.FC<{ children: React.ReactNode; at?: number; color?: string; size?: number; y?: number }> = ({ children, at = 0, color = C.white, size = 120, y = 540 }) => {
   const f = useCurrentFrame();
-  const p = pop(f, at, 10);
+  const k = f - at;
+  if (k < 0) return null;
+  const p = pop(f, at, 9);
+  const ca = Math.max(0, 1 - k / 10) * 14;
+  const jit = k < 8 ? Math.sin(k * 3) * (8 - k) : 0;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: y, translate: "0 -50%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, color, letterSpacing: 3, textTransform: "uppercase", opacity: Math.min(1, p * 2), scale: `${1.4 - 0.4 * p}`, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, translate: `${jit}px -50%`, textAlign: "center", fontFamily: EPIC, fontWeight: 400, fontSize: size * 1.1, color, letterSpacing: 2, textTransform: "uppercase", opacity: Math.min(1, p * 2), scale: `${1.6 - 0.6 * p}`, textShadow: `${ca}px 0 rgba(255,40,60,0.7), ${-ca}px 0 rgba(40,220,255,0.7), 0 0 40px rgba(0,0,0,0.65), 0 8px 0 rgba(0,0,0,0.35)`, WebkitTextStroke: "2px rgba(0,0,0,0.35)" }}>
       {children}
     </div>
   );
