@@ -4,7 +4,7 @@ import tl from "./timeline.json";
 import { N, SK } from "./scenes";
 import { Counter } from "./overlays";
 
-type Beat = { kind: "n" | "s"; i?: number; scene?: string; frames: number; lines?: { who: string; text: string; from: number; to: number }[]; counter: [string, string][]; prev: [string, string][] };
+type Beat = { kind: "n" | "s"; i?: number; scene?: string; frames: number; lines?: { who: string; text: string; from: number; to: number; amp?: number[] }[]; counter: [string, string][]; prev: [string, string][] };
 const beats = tl.beats as unknown as Beat[];
 
 const BeatView: React.FC<{ b: Beat }> = ({ b }) => {

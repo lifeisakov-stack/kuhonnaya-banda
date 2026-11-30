@@ -29,6 +29,13 @@ def load(p):
         idx = np.arange(0, len(a), sr / SR); a = np.interp(idx, np.arange(len(a)), a).astype(np.float32)
     return a
 
+def mouth_env(p):
+    """per-frame mouth openness 0..1 from the voice loudness (lip sync for skits)"""
+    a = load(p); hop = SR // FPS; n = len(a) // hop
+    r = np.sqrt((a[: n * hop].reshape(n, hop) ** 2).mean(1)) if n else np.zeros(1)
+    r = r / max(1e-6, np.percentile(r, 95)); r = np.clip((r - 0.08) / 0.92, 0, 1)
+    return [round(float(v), 2) for v in r]
+
 beats, voice_events, t = [], [], 0.0
 prev = []
 for i, r in enumerate(narr):
@@ -40,7 +47,7 @@ for i, r in enumerate(narr):
     if i in by_after:
         si, s = by_after[i]; lines, off = [], 0.25
         for l in s["lines"]:
-            lines.append({"who": l["who"], "text": l["text"], "from": round(off * FPS), "to": round((off + l["duration"]) * FPS)})
+            lines.append({"who": l["who"], "text": l["text"], "from": round(off * FPS), "to": round((off + l["duration"]) * FPS), "amp": mouth_env(l["wav"])})
             voice_events.append((t + off, l["wav"])); off += l["duration"] + 0.35
         fr = math.ceil((off + 0.3) * FPS)
         beats.append({"kind": "s", "scene": s["scene"], "frames": fr, "lines": lines, "counter": prev, "prev": prev})
