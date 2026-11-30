@@ -3,125 +3,172 @@ import { C, blink, osc } from "./lib";
 
 export type Emo = "neutral" | "worried" | "happy" | "shock" | "gasp" | "cold" | "awe";
 
-/** The explorer: stick figure, round black head, big eyes, red hoodie, backpack, khaki cap.
- *  Origin = between the feet. Height ≈ 400 * s. */
+/** The explorer (reference style): big round black head with brass goggles on top, boxy red hoodie with short sleeves,
+ *  thin black stick arms and very long thin stick legs. Origin = between the feet. Height ≈ 480 * s. */
 export const Hero: React.FC<{ x: number; y: number; s?: number; f: number; face?: 1 | -1; walk?: number; emo?: Emo; look?: [number, number]; wave?: number; armsUp?: number; run?: boolean; seed?: number }> = ({ x, y, s = 1, f, face = 1, walk = 0, emo = "neutral", look = [0, 0], wave = 0, armsUp = 0, run, seed = 0 }) => {
   const sp = run ? 5 : 9;
   const ph = (f / sp) * Math.PI;
-  const sw = walk ? Math.sin(ph) * (run ? 30 : 20) : 0;
-  const bob = walk ? Math.abs(Math.sin(ph)) * -8 : osc(f, 70, 2.5, seed * 11);
+  const sw = walk ? Math.sin(ph) * (run ? 26 : 16) : 0;
+  const bob = walk ? Math.abs(Math.sin(ph)) * -7 : osc(f, 70, 2, seed * 11);
   const shiver = emo === "cold" ? Math.sin(f * 2.4) * 2.5 : 0;
   const op = blink(f, 110, seed);
-  const eyeR = emo === "shock" || emo === "gasp" || emo === "awe" ? 26 : 22;
-  const pr = emo === "shock" || emo === "gasp" ? 7 : 9;
+  const big = emo === "shock" || emo === "gasp" || emo === "awe";
   const lx = look[0] * 7, ly = look[1] * 6;
-  const legL = sw, legR = -sw;
+  const HIP = -262, LEG = 262;
   const leg = (dx: number, a: number) => {
     const r = (a * Math.PI) / 180;
-    const hx = dx, hy = -150, fx = dx + Math.sin(r) * 150, footY = -(150 - Math.cos(r) * 150);
+    const fx = dx + Math.sin(r) * LEG, fy = -(LEG - Math.cos(r) * LEG);
     return (<g>
-      <line x1={hx} y1={hy} x2={fx} y2={footY} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
-      <ellipse cx={fx + 10} cy={footY - 4} rx={24} ry={13} fill={C.ink} />
+      <line x1={dx} y1={HIP} x2={fx} y2={fy} stroke="#e9d6c4" strokeOpacity={0.35} strokeWidth={10} strokeLinecap="round" />
+      <line x1={dx} y1={HIP} x2={fx} y2={fy} stroke={C.ink} strokeWidth={6.5} strokeLinecap="round" />
+      <path d={`M${fx - 9} ${fy} Q${fx - 8} ${fy - 13} ${fx + 6} ${fy - 12} Q${fx + 22} ${fy - 10} ${fx + 22} ${fy} Z`} fill={C.ink} />
     </g>);
   };
   const arm = (side: 1 | -1, swing: number, up = 0) => {
-    const sx = side * 40, sy = -258;
-    const ang = (side * 12 + swing * side * -1) * (1 - up) + up * side * 150;
-    const r = (ang * Math.PI) / 180, len = 108;
+    const sx = side * 74, sy = -346;
+    const ang = (side * 2 + swing * side * -1) * (1 - up) + up * side * 160;
+    const r = (ang * Math.PI) / 180, len = 82;
     const hx = sx + Math.sin(r) * len, hy = sy + Math.cos(r) * len;
-    return (<g><line x1={sx} y1={sy} x2={hx} y2={hy} stroke={C.ink} strokeWidth={9} strokeLinecap="round" /><circle cx={hx} cy={hy} r={13} fill={C.ink} /></g>);
+    return (<g><line x1={sx} y1={sy} x2={hx} y2={hy} stroke={C.ink} strokeWidth={6} strokeLinecap="round" /><circle cx={hx} cy={hy} r={11} fill={C.ink} /><circle cx={hx - 3} cy={hy - 3} r={3} fill="#fff" opacity={0.12} /></g>);
   };
-  const waveA = wave ? 130 + Math.sin(f * 0.5) * 25 : 0;
+  const waveA = wave ? 150 + Math.sin(f * 0.5) * 22 : 0;
+  const lid = emo === "neutral" ? 0 : 0; // reserved
   return (
-    <g transform={`translate(${x + shiver} ${y + bob}) scale(${s * face} ${s})`}>
-      <ellipse cx={0} cy={6 - bob} rx={70} ry={12} fill="#000" opacity={0.18} />
-      {leg(-16, legL)}{leg(16, legR)}
-      {/* backpack (behind) */}
-      <rect x={-62} y={-262} width={40} height={96} rx={12} fill={C.pack} stroke="#5e3b20" strokeWidth={4} />
-      {arm(-1, -sw * 0.9, armsUp)}
-      {/* hoodie */}
-      <path d="M-46 -270 Q0 -292 46 -270 L50 -150 Q0 -138 -50 -150 Z" fill={C.red} />
-      <path d="M-50 -170 Q0 -160 50 -170 L50 -150 Q0 -138 -50 -150 Z" fill={C.red2} />
-      <path d="M-24 -205 L24 -205 L20 -178 L-20 -178 Z" fill={C.red2} opacity={0.7} />
-      <path d="M-30 -276 Q0 -250 30 -276" stroke={C.red2} strokeWidth={8} fill="none" />
-      <line x1={-30} y1={-268} x2={-34} y2={-170} stroke="#5e3b20" strokeWidth={6} />
-      {wave ? (() => { const r = (waveA * Math.PI) / 180; const hx = 40 + Math.sin(r) * 108, hy = -258 + Math.cos(r) * 108; return <g><line x1={40} y1={-258} x2={hx} y2={hy} stroke={C.ink} strokeWidth={9} strokeLinecap="round" /><circle cx={hx} cy={hy} r={13} fill={C.ink} /></g>; })() : arm(1, sw * 0.9, armsUp)}
+    <g transform={`translate(${x + shiver} ${y + bob}) scale(${s * face * 0.92} ${s * 0.92})`}>
+      <ellipse cx={0} cy={4 - bob} rx={62} ry={10} fill="#000" opacity={0.22} />
+      {leg(-20, sw)}{leg(20, -sw)}
+      {/* backpack peeking behind */}
+      <rect x={-84} y={-410} width={30} height={118} rx={12} fill={C.pack} />
+      <rect x={-84} y={-372} width={30} height={10} fill="#5e3b20" />
+      {armsUp > 0.5 || wave ? null : arm(-1, -sw * 0.8, armsUp)}
+      {armsUp > 0.5 && arm(-1, 0, armsUp)}
+      {/* hood behind neck */}
+      <path d="M-48 -418 Q0 -440 48 -418 L40 -398 Q0 -410 -40 -398 Z" fill={C.red2} />
+      {/* sleeves */}
+      <path d="M-62 -412 L-86 -400 Q-92 -372 -86 -344 L-62 -344 Z" fill={C.red} stroke="#9c241a" strokeWidth={2} />
+      <path d="M62 -412 L86 -400 Q92 -372 86 -344 L62 -344 Z" fill={C.red} stroke="#9c241a" strokeWidth={2} />
+      {/* boxy hoodie */}
+      <path d="M-62 -414 Q-66 -416 -66 -404 L-66 -262 Q0 -256 66 -262 L66 -404 Q66 -416 62 -414 Q0 -424 -62 -414 Z" fill={C.red} stroke="#9c241a" strokeWidth={2.5} />
+      <path d="M-66 -276 Q0 -270 66 -276 L66 -262 Q0 -256 -66 -262 Z" fill={C.red2} />
+      <path d="M-34 -322 L34 -322 L40 -282 L-40 -282 Z" fill="#c53022" />
+      <path d="M-34 -322 L34 -322" stroke="#9c241a" strokeWidth={2} />
+      <path d="M-58 -404 Q-60 -330 -56 -270" stroke="#fff" strokeOpacity={0.08} strokeWidth={10} fill="none" />
+      {/* straps */}
+      <path d="M-46 -416 L-50 -360" stroke="#6b4426" strokeWidth={7} strokeLinecap="round" /><path d="M46 -416 L50 -360" stroke="#6b4426" strokeWidth={7} strokeLinecap="round" />
+      {wave ? (() => { const r = (waveA * Math.PI) / 180; const hx = 74 + Math.sin(r) * 92, hy = -346 + Math.cos(r) * 92; return <g><line x1={74} y1={-346} x2={hx} y2={hy} stroke={C.ink} strokeWidth={6} strokeLinecap="round" /><circle cx={hx} cy={hy} r={11} fill={C.ink} /></g>; })() : arm(1, sw * 0.8, armsUp)}
       {/* head */}
-      <g transform={`translate(0 ${-338})`}>
-        <circle r={64} fill={C.ink} />
-        {/* cap */}
-        <path d="M-58 -26 Q-54 -72 0 -74 Q54 -72 58 -26 Z" fill={C.cap} />
-        <path d="M-58 -26 Q0 -40 58 -26 L84 -20 Q60 -12 -58 -18 Z" fill={C.cap2} />
-        <circle cx={0} cy={-73} r={6} fill={C.cap2} />
+      <g transform="translate(0 -478)">
+        <circle r={66} fill="#e9d6c4" opacity={0.25} />
+        <circle r={64} fill="#161616" />
+        <ellipse cx={-24} cy={-30} rx={22} ry={12} fill="#fff" opacity={0.05} />
+        {/* goggles strap + lenses on top of head */}
+        <path d="M-63 -14 Q0 -46 63 -14" stroke="#3a2a1a" strokeWidth={9} fill="none" />
+        {[-20, 20].map((gx, k) => (<g key={k} transform={`translate(${gx} -48)`}>
+          <circle r={17} fill={C.brass2} /><circle r={13} fill={C.brass} /><circle r={9} fill="#3c5a5e" /><circle cx={-3} cy={-3} r={3} fill="#bfe3e6" opacity={0.7} />
+        </g>))}
+        <rect x={-4} y={-52} width={8} height={7} fill={C.brass2} />
         {/* eyes */}
-        {[-24, 24].map((ex, k) => (
-          <g key={k} transform={`translate(${ex + 6} ${2}) scale(1 ${op})`}>
-            <circle r={eyeR} fill="#fff" />
-            <circle cx={lx + 3} cy={ly} r={pr} fill="#111" />
-            <circle cx={lx + 6} cy={ly - 4} r={2.6} fill="#fff" />
+        {[-22, 22].map((ex, k) => (
+          <g key={k} transform={`translate(${ex + 4} ${4}) scale(1 ${op})`}>
+            <ellipse rx={big ? 21 : 19} ry={big ? 24 : 22} fill="#fff" />
+            <circle cx={lx + 2} cy={ly + 2} r={big ? 6.5 : 8} fill="#111" />
+            {lid ? null : null}
+            {(emo === "neutral" && (f + seed * 13) % 400 > 330) && <rect x={-22} y={-26} width={44} height={22} fill="#161616" />}
           </g>
         ))}
-        {emo === "worried" || emo === "cold" ? (<g stroke="#fff" strokeWidth={5} strokeLinecap="round">
-          <line x1={-40} y1={-30} x2={-14} y2={-38} /><line x1={14} y1={-38} x2={40} y2={-30} /></g>) : null}
-        {emo === "worried" && <path d="M-6 40 Q10 30 26 40" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />}
-        {emo === "cold" && <path d="M-8 40 l6 -5 l6 5 l6 -5 l6 5 l6 -5" stroke="#fff" strokeWidth={4} fill="none" />}
-        {emo === "happy" && <path d="M-8 32 Q10 50 28 32" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />}
-        {(emo === "shock" || emo === "awe") && <ellipse cx={10} cy={42} rx={9} ry={12} fill="#fff" />}
-        {emo === "gasp" && <ellipse cx={10} cy={42} rx={14} ry={9 + Math.abs(Math.sin(f * 0.6)) * 6} fill="#fff" />}
+        {emo === "worried" || emo === "cold" ? (<g stroke="#fff" strokeWidth={4.5} strokeLinecap="round">
+          <line x1={-40} y1={-22} x2={-16} y2={-32} /><line x1={16} y1={-32} x2={40} y2={-22} /></g>) : null}
+        {emo === "worried" && <path d="M-12 44 Q4 34 20 44" stroke="#fff" strokeWidth={4.5} fill="none" strokeLinecap="round" />}
+        {emo === "cold" && <path d="M-12 44 l6 -5 l6 5 l6 -5 l6 5 l6 -5" stroke="#fff" strokeWidth={4} fill="none" />}
+        {emo === "happy" && <path d="M-14 38 Q4 54 22 38" stroke="#fff" strokeWidth={4.5} fill="none" strokeLinecap="round" />}
+        {(emo === "shock" || emo === "awe") && <ellipse cx={4} cy={44} rx={8} ry={10} fill="#fff" />}
+        {emo === "gasp" && <ellipse cx={4} cy={44} rx={12} ry={8 + Math.abs(Math.sin(f * 0.6)) * 6} fill="#fff" />}
       </g>
     </g>
   );
 };
 
-/** Tiny companion: white drone-cube with one cyan eye and a spinning rotor. */
+/** Companion robot (reference style): white glossy orb, dark face plate with a glowing cyan eye, two antennae, side nubs, cyan hover glow. */
 export const Robot: React.FC<{ x: number; y: number; s?: number; f: number; beep?: number; flash?: number; dive?: number }> = ({ x, y, s = 1, f, beep, flash }) => {
   const fy = osc(f, 46, 7);
-  const rot = Math.sin(f * 1.7) * 18;
   const glow = beep !== undefined && f >= beep && f < beep + 14;
   return (
     <g transform={`translate(${x} ${y + fy}) scale(${s})`}>
-      <ellipse cx={0} cy={-34} rx={rot} ry={3.5} fill="#9aa4ad" />
-      <line x1={0} y1={-30} x2={0} y2={-22} stroke="#7d8790" strokeWidth={4} />
-      <rect x={-24} y={-22} width={48} height={42} rx={14} fill="#f4f6f7" stroke="#b9c2c9" strokeWidth={3} />
-      <rect x={-16} y={-12} width={32} height={18} rx={9} fill="#20262d" />
-      <circle cx={2} cy={-3} r={glow ? 8 : 6} fill={glow ? "#9ff3ff" : "#38d6f0"} />
-      <rect x={-27} y={-4} width={6} height={12} rx={3} fill="#c7cfd5" /><rect x={21} y={-4} width={6} height={12} rx={3} fill="#c7cfd5" />
+      <ellipse cx={0} cy={44 - fy * 0.3} rx={22} ry={6} fill="#5fe6ff" opacity={0.35} />
+      <path d="M-4 30 L4 30 L10 46 L-10 46 Z" fill="#5fe6ff" opacity={0.18} />
+      {[-12, 12].map((ax, k) => <g key={k}><line x1={ax * 0.6} y1={-24} x2={ax} y2={-40} stroke="#8a949c" strokeWidth={2.5} /><circle cx={ax} cy={-42} r={4} fill={k ? "#f2a541" : "#ffffff"} stroke="#8a949c" strokeWidth={1.5} /></g>)}
+      <ellipse cx={-31} cy={2} rx={8} ry={5} fill="#d9dee2" stroke="#9aa4ac" strokeWidth={1.5} /><ellipse cx={31} cy={2} rx={8} ry={5} fill="#d9dee2" stroke="#9aa4ac" strokeWidth={1.5} />
+      <circle r={28} fill="#f6f7f8" stroke="#a9b2ba" strokeWidth={2} />
+      <path d="M-26 8 Q0 30 26 8 Q24 26 0 28 Q-24 26 -26 8 Z" fill="#c9d0d6" opacity={0.7} />
+      <circle r={17} fill="#1e252c" />
+      <circle r={glow ? 12 : 10} fill="none" stroke={glow ? "#b8f7ff" : "#3fd8f5"} strokeWidth={4} />
+      <circle r={4} fill="#b8f7ff" />
+      <ellipse cx={-10} cy={-16} rx={8} ry={4} fill="#fff" opacity={0.9} />
       {flash !== undefined && f >= flash && f < flash + 8 && <circle r={90 - (f - flash) * 8} fill="#fff" opacity={0.85 - (f - flash) * 0.1} />}
-      {glow && <g transform="translate(14 -70)"><rect x={-8} y={-26} width={92} height={36} rx={8} fill="#1c1f27" stroke={C.gold} strokeWidth={2} />
-        <text x={38} y={-1} textAnchor="middle" fontFamily="Oswald" fontWeight={700} fontSize={22} fill={C.gold}>BEEP!</text></g>}
+      {glow && <g transform="translate(20 -78)"><rect x={-6} y={-24} width={30} height={20} rx={5} fill="#1c1f27" /><text x={9} y={-10} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={11} fill={C.gold}>PIP</text>
+        <text x={36} y={-6} fontFamily="Oswald" fontWeight={700} fontSize={30} fill={C.gold}>BEEP!</text></g>}
     </g>
   );
 };
 
-/** Brass time-machine pod with round amber door, gauge and chimney steam. Origin = bottom center. */
-export const Pod: React.FC<{ x: number; y: number; s?: number; f: number; open?: number; steam?: boolean }> = ({ x, y, s = 1, f, open = 0, steam = true }) => (
+/** Steampunk time machine (reference style): teal riveted capsule in brass frame, brass dome + chimney, open door with warm-lit
+ *  interior and seat, gauge panel, red-knob lever, curling pipe, stubby legs. Origin = bottom center. */
+export const Pod: React.FC<{ x: number; y: number; s?: number; f: number; open?: number; steam?: boolean }> = ({ x, y, s = 1, f, steam = true }) => {
+  const O = "#3b2a12";
+  return (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <ellipse cx={0} cy={4} rx={130} ry={16} fill="#000" opacity={0.2} />
-    {steam && [0, 1, 2].map((k) => { const t = ((f + k * 22) % 66) / 66; return <circle key={k} cx={58 + Math.sin(t * 6 + k) * 10} cy={-300 - t * 90} r={10 + t * 18} fill="#fff" opacity={0.55 * (1 - t)} />; })}
-    <rect x={48} y={-300} width={22} height={50} rx={4} fill={C.brass2} />
-    <rect x={44} y={-306} width={30} height={10} rx={3} fill={C.brass} />
-    <rect x={-90} y={-30} width={22} height={30} rx={4} fill={C.brass2} /><rect x={68} y={-30} width={22} height={30} rx={4} fill={C.brass2} />
-    <path d="M-110 -40 Q-118 -230 0 -262 Q118 -230 110 -40 Q110 -18 0 -18 Q-110 -18 -110 -40 Z" fill={C.brass} stroke={C.brass2} strokeWidth={6} />
-    <path d="M-84 -60 Q-92 -210 0 -238 Q-60 -200 -62 -60 Z" fill={C.brass3} opacity={0.45} />
-    <path d="M-110 -120 Q0 -100 110 -120" stroke={C.brass2} strokeWidth={5} fill="none" />
-    {[...Array(9)].map((_, k) => <circle key={k} cx={-100 + k * 25} cy={-112 + Math.abs(k - 4) * -2.2} r={3.5} fill={C.brass2} />)}
-    {/* side teal panel + gauge */}
-    <rect x={-104} y={-206} width={50} height={70} rx={8} fill={C.teal} stroke={C.brass2} strokeWidth={4} />
-    <circle cx={-79} cy={-180} r={14} fill="#f2ead2" stroke={C.brass2} strokeWidth={3} />
-    <line x1={-79} y1={-180} x2={-79 + Math.cos(f * 0.08) * 10} y2={-180 + Math.sin(f * 0.08) * 10} stroke={C.red} strokeWidth={3} />
-    <circle cx={-90} cy={-150} r={4} fill={C.red} /><circle cx={-70} cy={-150} r={4} fill="#7fe07f" />
-    {/* door */}
-    <circle cx={14} cy={-150} r={66} fill={C.brass2} />
-    <circle cx={14} cy={-150} r={56} fill={C.glow} />
-    <circle cx={14} cy={-150} r={56} fill="url(#podGlow)" />
-    <g transform={`translate(${14 - 56} -150) scale(${1 - open} 1) translate(${56} 0)`}>
-      <circle r={56} fill={C.glow} opacity={0.0} />
-      <circle r={56} fill="none" stroke={C.brass2} strokeWidth={8} />
-      <line x1={-56} y1={0} x2={56} y2={0} stroke={C.brass2} strokeWidth={6} opacity={0.6} />
-      <line x1={0} y1={-56} x2={0} y2={56} stroke={C.brass2} strokeWidth={6} opacity={0.6} />
-    </g>
-  </g>
-);
+    <ellipse cx={10} cy={4} rx={150} ry={16} fill="#000" opacity={0.22} />
+    {steam && [0, 1, 2].map((k) => { const t = ((f + k * 22) % 66) / 66; return <circle key={k} cx={58 + Math.sin(t * 6 + k) * 8} cy={-352 - t * 80} r={8 + t * 16} fill="#fff" opacity={0.6 * (1 - t)} />; })}
+    {/* legs */}
+    {[-70, 70].map((lx, k) => <g key={k}><path d={`M${lx - 12} -40 L${lx - 18} -6 L${lx + 18} -6 L${lx + 12} -40 Z`} fill={C.brass} stroke={O} strokeWidth={3} /><rect x={lx - 26} y={-10} width={52} height={10} rx={4} fill={C.brass2} stroke={O} strokeWidth={3} /></g>)}
+    {/* chimney */}
+    <rect x={50} y={-350} width={18} height={44} fill={C.brass2} stroke={O} strokeWidth={3} /><rect x={45} y={-356} width={28} height={9} rx={2} fill={C.brass} stroke={O} strokeWidth={3} />
+    {/* curling pipe on the left */}
+    <path d="M-60 -300 Q-112 -300 -112 -250 L-112 -120 Q-112 -96 -92 -96" stroke={O} strokeWidth={22} fill="none" />
+    <path d="M-60 -300 Q-112 -300 -112 -250 L-112 -120 Q-112 -96 -92 -96" stroke={C.brass} strokeWidth={15} fill="none" />
+    <path d="M-62 -304 Q-106 -304 -107 -256" stroke={C.brass3} strokeWidth={4} fill="none" opacity={0.7} />
+    {[-262, -200, -140].map((py, k) => <rect key={k} x={-122} y={py} width={20} height={8} rx={2} fill={C.brass2} stroke={O} strokeWidth={2} />)}
+    {/* body */}
+    <path d="M-96 -60 L-96 -230 Q-96 -300 0 -304 Q96 -300 96 -230 L96 -60 Q96 -40 0 -38 Q-96 -40 -96 -60 Z" fill={C.teal} stroke={O} strokeWidth={4} />
+    <path d="M-86 -70 L-86 -228 Q-86 -284 -30 -292 Q-70 -270 -72 -220 L-72 -70 Z" fill="#4aa3a6" opacity={0.5} />
+    {/* brass frame bands */}
+    <path d="M-96 -232 Q0 -246 96 -232" stroke={O} strokeWidth={14} fill="none" /><path d="M-96 -232 Q0 -246 96 -232" stroke={C.brass} strokeWidth={9} fill="none" />
+    <path d="M-96 -62 Q0 -50 96 -62" stroke={O} strokeWidth={16} fill="none" /><path d="M-96 -62 Q0 -50 96 -62" stroke={C.brass} strokeWidth={11} fill="none" />
+    {[...Array(9)].map((_, k) => <circle key={k} cx={-84 + k * 21} cy={-238 + Math.abs(k - 4) * 1.4} r={2.6} fill={C.brass3} stroke={O} strokeWidth={1} />)}
+    {/* dome */}
+    <path d="M-50 -296 Q-48 -340 0 -342 Q48 -340 50 -296 Z" fill={C.brass} stroke={O} strokeWidth={4} />
+    <path d="M-38 -300 Q-36 -332 -6 -336" stroke={C.brass3} strokeWidth={5} fill="none" opacity={0.7} />
+    {[-30, -10, 10, 30].map((dx, k) => <line key={k} x1={dx} y1={-298} x2={dx * 0.8} y2={-336} stroke={O} strokeWidth={2} opacity={0.6} />)}
+    <rect x={-14} y={-356} width={28} height={16} rx={4} fill={C.brass2} stroke={O} strokeWidth={3} /><circle cx={0} cy={-362} r={7} fill={C.brass} stroke={O} strokeWidth={3} />
+    {/* gauge panel (left) */}
+    <rect x={-86} y={-206} width={64} height={78} rx={6} fill="#2a2016" stroke={C.brass} strokeWidth={5} />
+    <circle cx={-54} cy={-176} r={22} fill="#1d1a16" stroke={C.brass2} strokeWidth={3} />
+    {[...Array(10)].map((_, k) => <line key={k} x1={-54 + Math.cos(k * 0.63) * 15} y1={-176 + Math.sin(k * 0.63) * 15} x2={-54 + Math.cos(k * 0.63) * 19} y2={-176 + Math.sin(k * 0.63) * 19} stroke="#e8dcc0" strokeWidth={2} />)}
+    <line x1={-54} y1={-176} x2={-54 + Math.cos(f * 0.06 - 1) * 15} y2={-176 + Math.sin(f * 0.06 - 1) * 15} stroke="#f2ead2" strokeWidth={3} strokeLinecap="round" />
+    <rect x={-80} y={-146} width={52} height={12} rx={2} fill={C.brass2} />
+    {[0, 1, 2, 3].map((k) => <rect key={k} x={-77 + k * 12} y={-144} width={9} height={8} fill="#2a2016" />)}
+    {[-70, -48].map((bx, k) => <circle key={k} cx={bx} cy={-222} r={8} fill="#e9e1cc" stroke={O} strokeWidth={2.5} />)}
+    {/* oval brass lamp */}
+    <ellipse cx={-50} cy={-104} rx={10} ry={16} fill="#ffd36a" stroke={C.brass2} strokeWidth={4} />
+    {/* red-knob lever */}
+    <line x1={-104} y1={-96} x2={-122} y2={-152} stroke="#555" strokeWidth={7} strokeLinecap="round" /><circle cx={-124} cy={-160} r={11} fill="#d33b2b" stroke={O} strokeWidth={2.5} /><circle cx={-127} cy={-163} r={3.5} fill="#fff" opacity={0.5} />
+    {/* doorway with lit interior */}
+    <path d="M-6 -60 L-6 -222 Q-6 -264 38 -264 Q82 -264 82 -222 L82 -60 Z" fill={C.brass2} stroke={O} strokeWidth={4} />
+    <path d="M4 -66 L4 -218 Q4 -254 38 -254 Q72 -254 72 -218 L72 -66 Z" fill="#f6b440" />
+    <path d="M4 -66 L4 -218 Q4 -254 38 -254 Q72 -254 72 -218 L72 -66 Z" fill="url(#podGlow)" opacity={0.8} />
+    <path d="M18 -110 L18 -170 Q18 -186 38 -186 Q58 -186 58 -170 L58 -110 Z" fill="#a8641c" opacity={0.75} />
+    <rect x={14} y={-112} width={48} height={14} rx={4} fill="#8a4f16" opacity={0.85} />
+    <rect x={14} y={-98} width={8} height={30} fill="#8a4f16" opacity={0.7} /><rect x={54} y={-98} width={8} height={30} fill="#8a4f16" opacity={0.7} />
+    <line x1={10} y1={-240} x2={66} y2={-240} stroke="#ffe7a8" strokeWidth={3} opacity={0.8} />
+    {/* swung-open door */}
+    <path d="M84 -64 L84 -224 Q84 -262 112 -270 L124 -262 L124 -70 Z" fill={C.brass} stroke={O} strokeWidth={4} />
+    <path d="M90 -80 L90 -220 Q92 -250 112 -258" stroke={C.brass3} strokeWidth={4} fill="none" opacity={0.6} />
+    <ellipse cx={106} cy={-172} rx={10} ry={22} fill="#1d4a7a" stroke={C.brass2} strokeWidth={4} />
+    <ellipse cx={104} cy={-180} rx={3} ry={6} fill="#9fd0ff" opacity={0.7} />
+    {/* vent grille */}
+    {[0, 1, 2].map((k) => <line key={k} x1={-40} y1={-84 + k * 7} x2={-20} y2={-84 + k * 7} stroke={O} strokeWidth={3} />)}
+  </g>);
+};
 
 /** Ancient human (Neanderthal / Homo erectus): rounder, stockier, skin + hair, fur wrap. */
 export const Ancient: React.FC<{ x: number; y: number; s?: number; f: number; face?: 1 | -1; walk?: number; kind?: "neander" | "erectus"; torch?: boolean; seed?: number; peek?: number }> = ({ x, y, s = 1, f, face = 1, walk = 0, kind = "neander", torch, seed = 0 }) => {
