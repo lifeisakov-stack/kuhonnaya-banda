@@ -225,26 +225,28 @@ export const Bean: React.FC<BeanProps> = ({
     : acc === "bonnet" ? <path d="M40 70 Q40 0 85 0 Q130 0 130 70" fill="#efe6d3" stroke={ink} strokeWidth={5} />
     : null;
   const isDoc = acc === "doctor";
-  const glint = (Math.floor((f + seed * 20) / 70) % 2) ? osc(f, 70, 3) : -osc(f, 70, 3);
   /** plague doctor: leather hood, long bird-beak mask, round brass goggles, wide-brim hat */
+  /** plague doctor, cute & symmetric: leather face, two round goggles with moving pupils, short centred beak, wide hat */
   const doctorMask = isDoc && (<g>
-    <ellipse cx={85} cy={90} rx={41} ry={37} fill="#2e2824" stroke={ink} strokeWidth={5} />
-    <path d="M50 70 Q85 60 120 70" stroke="#4a403a" strokeWidth={3} fill="none" strokeDasharray="5 4" />
-    <path d="M100 88 C124 88 146 100 160 120 C140 116 122 114 100 114 Z" fill="#e8d9b4" stroke={ink} strokeWidth={4.5} strokeLinejoin="round" />
-    <path d="M104 101 C124 102 142 108 156 117" stroke="#b9a57a" strokeWidth={2.5} fill="none" />
-    <path d="M112 92 l3 5 M124 95 l3 5 M136 100 l3 5" stroke="#8a7650" strokeWidth={2.2} strokeLinecap="round" />
-    <circle cx={118} cy={104} r={2} fill={ink} />
-    <path d="M44 84 H60 M110 82 H124" stroke="#5a4a3a" strokeWidth={5} />
-    {[70, 98].map((ex, i) => <g key={ex}>
-      <circle cx={ex} cy={84 - i * 2} r={14} fill="#c9a24a" stroke={ink} strokeWidth={4} />
-      <circle cx={ex} cy={84 - i * 2} r={9} fill="#20302e" />
-      <circle cx={ex} cy={84 - i * 2} r={9} fill="#7ad0c0" opacity={0.15 + Math.abs(osc(f, 40, 0.12, i * 9))} />
-      <path d={`M${ex - 5 + glint} ${80 - i * 2} q3 -3 7 -2`} stroke="#fff" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+    <ellipse cx={85} cy={92} rx={39} ry={35} fill="#3a322c" stroke={ink} strokeWidth={5} />
+    <ellipse cx={85} cy={84} rx={28} ry={12} fill="#4a403a" opacity={0.6} />
+    <path d="M57 88 H113" stroke="#5a4a3a" strokeWidth={4} />
+    {[70, 100].map((ex) => <g key={ex}>
+      <circle cx={ex} cy={88} r={13} fill="#d4ad52" stroke={ink} strokeWidth={4} />
+      <circle cx={ex} cy={88} r={8.5} fill="#bfe8de" stroke={ink} strokeWidth={2} />
+      <ellipse cx={ex + px * 0.8} cy={89} rx={3.6} ry={4.2 * Math.max(0.15, eo)} fill={ink} />
+      <circle cx={ex - 3.5} cy={84.5} r={2.4} fill="#fff" />
+      <circle cx={ex + 3} cy={91} r={1.1} fill="#fff" opacity={0.8} />
     </g>)}
-    <ellipse cx={85} cy={54} rx={84} ry={15} fill="#161412" stroke={ink} strokeWidth={5} />
-    <path d="M50 54 Q46 2 85 0 Q124 2 120 54Z" fill="#161412" stroke={ink} strokeWidth={5} />
-    <rect x={49} y={38} width={72} height={10} fill="#5a2a1a" stroke={ink} strokeWidth={2.5} />
-    <path d="M60 16 Q70 8 84 8" stroke="#3a3632" strokeWidth={4} fill="none" strokeLinecap="round" />
+    <ellipse cx={59} cy={107} rx={6} ry={3.5} fill="#e8a08a" opacity={0.55} />
+    <ellipse cx={111} cy={107} rx={6} ry={3.5} fill="#e8a08a" opacity={0.55} />
+    <path d="M74 101 Q85 95 96 101 L88 129 Q85 134 82 129 Z" fill="#efe2c0" stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M85 99 V130" stroke="#c4ae80" strokeWidth={2} />
+    <circle cx={81} cy={107} r={1.6} fill={ink} /><circle cx={89} cy={107} r={1.6} fill={ink} />
+    <ellipse cx={85} cy={56} rx={80} ry={14} fill="#161412" stroke={ink} strokeWidth={5} />
+    <path d="M52 56 Q48 6 85 4 Q122 6 118 56Z" fill="#161412" stroke={ink} strokeWidth={5} />
+    <rect x={51} y={40} width={68} height={10} fill="#5a2a1a" stroke={ink} strokeWidth={2.5} />
+    <path d="M62 18 Q72 10 84 10" stroke="#3a3632" strokeWidth={4} fill="none" strokeLinecap="round" />
   </g>);
 
   /* ---------- arms ---------- */

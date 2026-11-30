@@ -160,7 +160,7 @@ export const Smoke: React.FC<{ x: number; y: number; dark?: boolean }> = ({ x, y
 /* ===================== wooden buildings ===================== */
 const LOG = ["#c0803f", "#a9682f"];
 /** buildings are drawn this much bigger so a house is clearly taller than a character */
-const BSC = 1.75;
+const BSC = 1.4;
 const Logs: React.FC<{ x0: number; x1: number; y0: number; rows: number; h?: number }> = ({ x0, x1, y0, rows, h = 17 }) => (<g>
   {Array.from({ length: rows }, (_, i) => { const yy = y0 - (i + 1) * h; return <g key={i}>
     <rect x={x0} y={yy} width={x1 - x0} height={h} rx={h / 2} fill={LOG[i % 2]} stroke={P.ink} strokeWidth={3} />
