@@ -6,7 +6,7 @@ import { Kid } from "./Kid";
 import { Badge, PanelView, Panel, Room, Subs, Subscribe, Year } from "./ui";
 import { W, H } from "./lib";
 
-type Line = { who: "Z" | "F"; sub: string; frames: number; audioFrames: number; mouth: number[] };
+type Line = { i: number; who: "Z" | "F"; sub: string; frames: number; audioFrames: number; mouth: number[] };
 const lines = (tl as unknown as { lines: Line[] }).lines;
 export const totalFrames = Math.max(30, lines.reduce((s, l) => s + l.frames, 0));
 
@@ -14,7 +14,7 @@ type Resolved = Required<Pick<Beat, "cam">> & { b: Beat; year: string | null; re
 const resolved: Resolved[] = [];
 {
   let year: string | null = null, red = false, panel: Panel = { t: "none" }, chart = 0, prevCam: Beat["cam"] = "W";
-  BEATS.forEach((b) => {
+  lines.map((l) => BEATS[l.i]).forEach((b) => {
     const ny = b.year !== undefined ? b.year : year;
     const nr = b.red !== undefined ? b.red : red;
     const np = b.panel ?? panel;

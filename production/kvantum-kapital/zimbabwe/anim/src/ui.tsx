@@ -182,8 +182,8 @@ export const PanelView: React.FC<{ p: Panel; dur: number; fresh: boolean }> = ({
       </div>
     </div>
   );
-  if (p.t === "note") return <Note f={f0} zeros={p.zeros} sub={p.sub} />;
-  if (p.t === "coffee") return <Coffee f={f0} dur={dur} />;
+  if (p.t === "note") return <Note f={fresh ? f0 : 9999} zeros={p.zeros} sub={p.sub} />;
+  if (p.t === "coffee") return <Coffee f={fresh ? f0 : 9999} dur={dur} />;
   return null;
 };
 
