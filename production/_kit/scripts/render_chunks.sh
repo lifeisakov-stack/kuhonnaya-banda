@@ -13,7 +13,7 @@ for ((s=0; s<TOTAL; s+=STEP)); do
     npx remotion render out/bundle ${COMP:-Main} $f --frames=$s-$e --browser-executable=/opt/pw-browsers/chromium --concurrency=${CONC:-4} --timeout=180000 --crf=18 --muted --log=error && break
     rm -f $f
   done
-  echo "chunk $s-$e done"
+  [ -s $f ] && echo "chunk $s-$e done" || { echo "chunk $s-$e FAILED"; exit 1; }
 done
 python3 scripts/mix_audio.py
 ffmpeg -loglevel error -y -f concat -safe 0 -i out/chunks/list.txt -i out/audio.wav -c:v copy -c:a aac -b:a 192k -shortest out/video_raw.mp4

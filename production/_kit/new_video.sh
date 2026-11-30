@@ -14,7 +14,7 @@ if [ "$MODE" = "--ink" ]; then
   # ink-doc format (cartoon-doc skill): round-head stick figures, inked sets, number captions, voice only
   rm -rf src/lib src/scenes src/Video.tsx src/CharSheet.tsx src/camera.ts
   cp -r "$KIT"/ink/src/ink src/ && cp "$KIT"/ink/src/Root.tsx src/Root.tsx && cp "$KIT"/ink/script.example.json script.json
-  python3 scripts/timings.py
+  python3 scripts/embed_capfont.py && python3 scripts/timings.py
   echo "ink-doc ready: COMP=Ink for stills_multi.mjs / render_chunks.sh"
 fi
 echo "ready: $DST  — next: write script.json, scenes in src/scenes/index.tsx, camera in src/camera.ts"

@@ -23,12 +23,18 @@ export const STARTS = SCENES.map((s) => { const st = acc; acc += s.frames; retur
 export const totalFrames = Math.max(1, acc);
 const HAS_AUDIO = SCENES.some((s) => s.audio);
 
-// caption font (Oswald Bold has Cyrillic). Loaded once; render waits for it.
-const fontHandle = delayRender('Oswald', { timeoutInMilliseconds: 60000 });
-let fontDone = false;
-const done = () => { if (!fontDone) { fontDone = true; continueRender(fontHandle); } };
-setTimeout(done, 8000);
-new FontFace('CapFont', `url(${staticFile('fonts/Oswald-Bold.ttf')})`).load().then((f) => { document.fonts.add(f); done(); }).catch(done);
+// caption font (Oswald Bold, Cyrillic), embedded as base64 so no tab ever waits on a network fetch
+import { CAP_FONT_B64 } from './capFont';
+const fontHandle = delayRender('CapFont', { timeoutInMilliseconds: 170000 });
+try {
+  const bin = atob(CAP_FONT_B64);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  const face = new FontFace('CapFont', buf.buffer);
+  face.load().then((f) => { document.fonts.add(f); continueRender(fontHandle); }).catch(() => continueRender(fontHandle));
+} catch {
+  continueRender(fontHandle);
+}
 
 // camera: [zoom0, zoom1, x0, x1, y0, y1] in design px offsets
 const CAMS: Record<string, [number, number, number, number, number, number]> = {

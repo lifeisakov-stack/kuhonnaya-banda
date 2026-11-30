@@ -4,7 +4,7 @@
 - **Формат:** cartoon-doc «Every X Explained» — повтор стиля Econ in a Nutshell («Every Money Laundering Technique Explained», 1,7 млн просмотров): круглоголовые человечки, фоны тушью, титры-цифры, жёсткие склейки. Текст свой, кейсы те же, источники в сценарии
 - **Сценарий:** `scripts/2026-11-30-otmyvanie-deneg.md` (script-critic 3.75 → 4.5)
 - **Проект:** `production/money-laundering/`; движок — `production/_kit/ink/`; скилл — `.claude/skills/cartoon-doc/`
-- **Пересобрать:** в `production/money-laundering/` → `python3 scripts/tts_narrator.py && python3 scripts/pace.py 1.2 && python3 scripts/timings.py` → `COMP=Ink bash scripts/render_chunks.sh` (1080p-мастер: `COMP=InkHD`)
+- **Пересобрать:** в `production/money-laundering/` → `python3 scripts/tts_narrator.py && python3 scripts/pace.py 1.2 && python3 scripts/timings.py` → `COMP=Ink bash scripts/render_chunks.sh` + громкость: `ffmpeg -i out/video_720p.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 ...` (1080p-мастер: `COMP=InkHD`)
 
 ## Упаковка
 **Название (варианты):**
