@@ -230,10 +230,10 @@ export const Bean: React.FC<BeanProps> = ({
   const doctorMask = isDoc && (<g>
     <ellipse cx={85} cy={90} rx={41} ry={37} fill="#2e2824" stroke={ink} strokeWidth={5} />
     <path d="M50 70 Q85 60 120 70" stroke="#4a403a" strokeWidth={3} fill="none" strokeDasharray="5 4" />
-    <path d="M98 80 C140 80 182 104 212 146 C178 132 140 126 98 120 Z" fill="#e8d9b4" stroke={ink} strokeWidth={5} strokeLinejoin="round" />
-    <path d="M104 100 C140 102 176 118 204 140" stroke="#b9a57a" strokeWidth={3} fill="none" />
-    <path d="M110 86 l4 6 M124 90 l4 6 M138 95 l4 6 M152 101 l4 6 M166 109 l4 6" stroke="#8a7650" strokeWidth={2.5} strokeLinecap="round" />
-    <circle cx={126} cy={104} r={2.6} fill={ink} /><circle cx={136} cy={107} r={2.6} fill={ink} />
+    <path d="M100 88 C124 88 146 100 160 120 C140 116 122 114 100 114 Z" fill="#e8d9b4" stroke={ink} strokeWidth={4.5} strokeLinejoin="round" />
+    <path d="M104 101 C124 102 142 108 156 117" stroke="#b9a57a" strokeWidth={2.5} fill="none" />
+    <path d="M112 92 l3 5 M124 95 l3 5 M136 100 l3 5" stroke="#8a7650" strokeWidth={2.2} strokeLinecap="round" />
+    <circle cx={118} cy={104} r={2} fill={ink} />
     <path d="M44 84 H60 M110 82 H124" stroke="#5a4a3a" strokeWidth={5} />
     {[70, 98].map((ex, i) => <g key={ex}>
       <circle cx={ex} cy={84 - i * 2} r={14} fill="#c9a24a" stroke={ink} strokeWidth={4} />

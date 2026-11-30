@@ -159,6 +159,8 @@ export const Smoke: React.FC<{ x: number; y: number; dark?: boolean }> = ({ x, y
 
 /* ===================== wooden buildings ===================== */
 const LOG = ["#c0803f", "#a9682f"];
+/** buildings are drawn this much bigger so a house is clearly taller than a character */
+const BSC = 1.75;
 const Logs: React.FC<{ x0: number; x1: number; y0: number; rows: number; h?: number }> = ({ x0, x1, y0, rows, h = 17 }) => (<g>
   {Array.from({ length: rows }, (_, i) => { const yy = y0 - (i + 1) * h; return <g key={i}>
     <rect x={x0} y={yy} width={x1 - x0} height={h} rx={h / 2} fill={LOG[i % 2]} stroke={P.ink} strokeWidth={3} />
@@ -199,7 +201,7 @@ const Roof: React.FC<{ w: number; y: number; h: number; col?: string }> = ({ w, 
 
 export const Hut: React.FC<{ x: number; y: number; s?: number; cross?: number; smoke?: boolean; glow?: number; shutter?: string }> = ({ x, y, s = 1, cross = 0, smoke = true, glow = 0, shutter }) => {
   const sh = shutter || ["#2f6fa8", "#b8352a", "#3f8a4a"][Math.abs(Math.round(x / 37)) % 3];
-  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+  return (<g transform={`translate(${x} ${y}) scale(${s * BSC})`}>
     <ellipse cx={0} cy={4} rx={130} ry={12} fill="#000" opacity={0.18} />
     {smoke && <Smoke x={48} y={-215} />}
     <rect x={36} y={-232} width={24} height={60} fill="#8a5a3a" stroke={P.ink} strokeWidth={4} />
@@ -217,7 +219,7 @@ export const Hut: React.FC<{ x: number; y: number; s?: number; cross?: number; s
 };
 export const Church: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
   const f = useCurrentFrame();
-  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+  return (<g transform={`translate(${x} ${y}) scale(${s * BSC})`}>
     <ellipse cx={0} cy={4} rx={120} ry={12} fill="#000" opacity={0.18} />
     <rect x={-80} y={-150} width={160} height={150} fill="#a9682f" />
     <Logs x0={-80} x1={80} y0={0} rows={8} h={19} />
@@ -235,7 +237,7 @@ export const Church: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s
   </g>);
 };
 export const Manor: React.FC<{ x: number; y: number; s?: number; hl?: boolean }> = ({ x, y, s = 1, hl }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <g transform={`translate(${x} ${y}) scale(${s * BSC})`}>
     <ellipse cx={0} cy={4} rx={230} ry={14} fill="#000" opacity={0.18} />
     <rect x={-190} y={-240} width={380} height={240} fill="#a9682f" />
     <Logs x0={-190} x1={190} y0={0} rows={12} h={20} />
@@ -252,7 +254,7 @@ export const Manor: React.FC<{ x: number; y: number; s?: number; hl?: boolean }>
 );
 export const Windmill: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
   const f = useCurrentFrame();
-  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
+  return (<g transform={`translate(${x} ${y}) scale(${s * BSC})`}>
     <path d="M-56 0 L-40 -190 L40 -190 L56 0Z" fill="#a9682f" stroke={P.ink} strokeWidth={5} />
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${-56 + i * 1.8} ${-i * 21} H${56 - i * 1.8}`} stroke={P.ink} strokeWidth={3} />)}
     <path d="M-52 -186 L0 -250 L52 -186Z" fill="#7a4a26" stroke={P.ink} strokeWidth={5} />
