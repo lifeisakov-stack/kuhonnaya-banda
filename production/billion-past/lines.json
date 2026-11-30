@@ -1,0 +1,621 @@
+[
+ {
+  "s": "intro",
+  "c": "",
+  "en": "What if you stepped into a time machine and traveled {one billion} years into the {past}?",
+  "ru": "Что если ты шагнёшь в машину времени и отправишься на {миллиард} лет в {прошлое}?"
+ },
+ {
+  "s": "timeline",
+  "en": "No way back. Only one direction: {backwards}.",
+  "ru": "Пути назад нет. Только одно направление — {вглубь} времени."
+ },
+ {
+  "s": "timeline_stops",
+  "en": "The machine can stop anywhere along the way.",
+  "ru": "Машина может остановиться где угодно по дороге.",
+  "lab": [
+   "STOP ANYWHERE",
+   "ОСТАНОВКА ГДЕ УГОДНО"
+  ]
+ },
+ {
+  "s": "earth_spin",
+  "c": "0",
+  "en": "Every time the door opens, the world outside is {older}, stranger, and less ready for you.",
+  "ru": "Каждый раз, когда открывается дверь, мир снаружи всё {древнее}, всё страннее и всё меньше готов к тебе."
+ },
+ {
+  "s": "earth_bare",
+  "en": "And at the last stop, there won't even be enough {air} for you to breathe.",
+  "ru": "А на последней остановке там даже не будет {воздуха}, которым ты сможешь дышать."
+ },
+ {
+  "s": "room_robot",
+  "c": "",
+  "en": "Your only company is a tiny {robot}.",
+  "ru": "Твой единственный спутник — крошечный {робот}."
+ },
+ {
+  "s": "room_beep",
+  "en": "It doesn't talk. It just {beeps}.",
+  "ru": "Он не разговаривает. Он только {пищит}."
+ },
+ {
+  "s": "cockpit_lever",
+  "en": "You climb in. You pull the {lever}.",
+  "ru": "Ты забираешься внутрь. Тянешь {рычаг}."
+ },
+ {
+  "s": "cockpit_fast",
+  "en": "Outside the window, the Sun starts racing {backwards} across the sky.",
+  "ru": "За окном Солнце начинает нестись по небу {задом наперёд}."
+ },
+ {
+  "s": "cockpit_blur",
+  "en": "Faster and faster, until the days blur into one gray {flicker}.",
+  "ru": "Быстрее и быстрее, пока дни не сливаются в одно серое {мерцание}."
+ },
+ {
+  "s": "chapter",
+  "c": "1,000",
+  "en": "The machine stops. {One thousand} years ago.",
+  "ru": "Машина останавливается. {Тысяча} лет назад.",
+  "lab": [
+   "1,000 YEARS",
+   "1 000 ЛЕТ"
+  ]
+ },
+ {
+  "s": "village",
+  "en": "The first thing you notice is the {smell}. Wood smoke, animals, wet earth.",
+  "ru": "Первое, что ты замечаешь, — {запах}. Дым от печей, скотина, сырая земля."
+ },
+ {
+  "s": "village_road",
+  "en": "Your city isn't here. Where your street should be, there's a muddy {road} and a few wooden houses.",
+  "ru": "Твоего города здесь нет. Там, где должна быть твоя улица, — грязная {дорога} и несколько деревянных домов.",
+  "lab": [
+   "NO CITY YET",
+   "ГОРОДА ЕЩЁ НЕТ"
+  ]
+ },
+ {
+  "s": "population",
+  "en": "The whole planet holds about {three hundred million} people. Fewer than live in the United States today.",
+  "ru": "На всей планете живёт примерно {триста миллионов} человек. Меньше, чем сегодня в одних только США.",
+  "lab": [
+   "~300,000,000 PEOPLE",
+   "~300 000 000 ЛЮДЕЙ"
+  ]
+ },
+ {
+  "s": "village_night",
+  "en": "At night, you look up, and freeze.",
+  "ru": "Ночью ты поднимаешь голову — и замираешь."
+ },
+ {
+  "s": "village_stars",
+  "en": "With no electric lights anywhere, the {Milky Way} stretches across the sky like a river of light.",
+  "ru": "Нигде нет электрического света, и {Млечный Путь} тянется через всё небо, как светящаяся река.",
+  "lab": [
+   "NO LIGHT POLLUTION",
+   "НИКАКОЙ ЗАСВЕТКИ"
+  ]
+ },
+ {
+  "s": "viking_map",
+  "en": "Far across the ocean, right now, {Vikings} have already sailed to North America.",
+  "ru": "А далеко за океаном прямо сейчас {викинги} уже доплыли до Северной Америки."
+ },
+ {
+  "s": "viking_map2",
+  "en": "Scientists dated the wood they cut there to the year {ten twenty-one}.",
+  "ru": "Учёные датировали дерево, которое они там срубили, — {тысяча двадцать первый} год.",
+  "lab": [
+   "L'ANSE AUX MEADOWS · 1021",
+   "Л'АНС-О-МЕДОУЗ · 1021"
+  ]
+ },
+ {
+  "s": "village_photo",
+  "en": "Your robot snaps a photo. {Beep.} But you've barely started.",
+  "ru": "Робот делает снимок. {Пик.} Но ты едва начал."
+ },
+ {
+  "s": "scale",
+  "en": "A thousand years is just a tiny sliver of this trip. You'll have to go {much} further.",
+  "ru": "Тысяча лет — крошечная щепка от этого путешествия. Придётся забраться {гораздо} дальше.",
+  "lab": [
+   "1,000 YEARS = 0.0001% OF THE TRIP",
+   "1 000 ЛЕТ = 0,0001% ПУТИ"
+  ]
+ },
+ {
+  "s": "chapter",
+  "c": "10,000",
+  "en": "Ten thousand years ago.",
+  "ru": "Десять тысяч лет назад.",
+  "lab": [
+   "10,000 YEARS",
+   "10 000 ЛЕТ"
+  ]
+ },
+ {
+  "s": "snow",
+  "en": "The door opens onto {snow}. The last Ice Age is only just letting go.",
+  "ru": "Дверь открывается в {снег}. Последний ледниковый период только-только отступает."
+ },
+ {
+  "s": "snow_mammoth",
+  "en": "And something huge walks past. A {woolly mammoth}.",
+  "ru": "И мимо проходит что-то огромное. {Шерстистый мамонт}."
+ },
+ {
+  "s": "wrangel",
+  "en": "Mammoths aren't close to extinct. A few will survive on an Arctic island until about {four thousand} years ago, after the pyramids were built.",
+  "ru": "Мамонтам до вымирания ещё далеко. Последние доживут на арктическом острове примерно до {четырёх тысяч} лет назад — уже после постройки пирамид.",
+  "lab": [
+   "WRANGEL ISLAND",
+   "ОСТРОВ ВРАНГЕЛЯ"
+  ]
+ },
+ {
+  "s": "doggerland",
+  "en": "The sea is lower, too. You could walk from {Britain} to Europe on dry land.",
+  "ru": "И море ниже. Из {Британии} в Европу можно дойти пешком по суше.",
+  "lab": [
+   "DOGGERLAND",
+   "ДОГГЕРЛЕНД"
+  ]
+ },
+ {
+  "s": "no_icons",
+  "en": "No cities. No writing. Almost no {farms}.",
+  "ru": "Ни городов. Ни письменности. Почти никаких {полей}.",
+  "lab": [
+   "NO CITIES|NO WRITING|NO FARMS",
+   "НЕТ ГОРОДОВ|НЕТ ПИСЬМА|НЕТ ПОЛЕЙ"
+  ]
+ },
+ {
+  "s": "campfire",
+  "en": "Just a few {million} people on the whole planet, hunting and gathering.",
+  "ru": "Всего несколько {миллионов} человек на всей планете. Охотятся и собирают."
+ },
+ {
+  "s": "gobekli",
+  "en": "And in what's now Turkey, they're raising giant carved stones: {Göbekli Tepe}.",
+  "ru": "А там, где сейчас Турция, они возводят огромные резные камни. {Гёбекли-Тепе}.",
+  "lab": [
+   "GÖBEKLI TEPE",
+   "ГЁБЕКЛИ-ТЕПЕ"
+  ]
+ },
+ {
+  "s": "compare",
+  "en": "It's older than Stonehenge. Older than the pyramids. Older than {writing} itself.",
+  "ru": "Он старше Стоунхенджа. Старше пирамид. Старше самой {письменности}.",
+  "lab": [
+   "GÖBEKLI TEPE|STONEHENGE|PYRAMIDS|WRITING",
+   "ГЁБЕКЛИ-ТЕПЕ|СТОУНХЕНДЖ|ПИРАМИДЫ|ПИСЬМЕННОСТЬ"
+  ]
+ },
+ {
+  "s": "snow_cold",
+  "en": "Your robot beeps happily. You are {freezing}. Back inside.",
+  "ru": "Робот радостно пищит. А ты {замерзаешь}. Обратно внутрь."
+ },
+ {
+  "s": "chapter",
+  "c": "50,000",
+  "en": "Fifty thousand years ago.",
+  "ru": "Пятьдесят тысяч лет назад.",
+  "lab": [
+   "50,000 YEARS",
+   "50 000 ЛЕТ"
+  ]
+ },
+ {
+  "s": "forest",
+  "en": "You step into a cold, open {forest}. And you're not alone.",
+  "ru": "Ты выходишь в холодный редкий {лес}. И ты здесь не один."
+ },
+ {
+  "s": "forest_peek",
+  "en": "Someone is watching you from the trees. Short, strong, with a wide nose and a heavy brow.",
+  "ru": "Кто-то смотрит на тебя из-за деревьев. Невысокий, крепкий, с широким носом и тяжёлыми надбровьями."
+ },
+ {
+  "s": "forest_meet",
+  "en": "A {Neanderthal}.",
+  "ru": "{Неандерталец}.",
+  "lab": [
+   "NEANDERTHAL",
+   "НЕАНДЕРТАЛЕЦ"
+  ]
+ },
+ {
+  "s": "species",
+  "en": "Right now, your species shares the planet with at least {two} other kinds of humans.",
+  "ru": "Прямо сейчас твой вид делит планету как минимум с {двумя} другими видами людей.",
+  "lab": [
+   "SAPIENS|NEANDERTHALS|DENISOVANS",
+   "САПИЕНС|НЕАНДЕРТАЛЬЦЫ|ДЕНИСОВЦЫ"
+  ]
+ },
+ {
+  "s": "dna",
+  "en": "And here's the strange part. If your family comes from outside Africa, about {one to two percent} of your DNA probably came from people like him.",
+  "ru": "И вот что странно. Если твои предки не из Африки, то примерно {один-два процента} твоей ДНК, скорее всего, достались тебе от таких, как он.",
+  "lab": [
+   "~1–2% NEANDERTHAL",
+   "~1–2% НЕАНДЕРТАЛЕЦ"
+  ]
+ },
+ {
+  "s": "forest_wave",
+  "en": "You wave. He doesn't wave back. He just {stares}, and disappears.",
+  "ru": "Ты машешь рукой. Он не машет в ответ. Он просто {смотрит} — и исчезает."
+ },
+ {
+  "s": "forest_empty",
+  "en": "In about ten thousand years, his kind will be {gone}. Would you have tried to talk to him? Tell me in the comments.",
+  "ru": "Примерно через десять тысяч лет его народа не {станет}. А ты бы попробовал с ним заговорить? Напиши в комментариях."
+ },
+ {
+  "s": "chapter",
+  "c": "1,000,000",
+  "en": "One million years ago.",
+  "ru": "Миллион лет назад.",
+  "lab": [
+   "1 MILLION YEARS",
+   "1 МИЛЛИОН ЛЕТ"
+  ]
+ },
+ {
+  "s": "savanna",
+  "en": "Hot grassland. Tall grass. Lonely trees.",
+  "ru": "Жаркая саванна. Высокая трава. Одинокие деревья."
+ },
+ {
+  "s": "savanna_group",
+  "en": "A group walks past. They look like people, but not like {you}.",
+  "ru": "Мимо идёт группа. Они похожи на людей — но не на {тебя}."
+ },
+ {
+  "s": "savanna_erectus",
+  "en": "They're {Homo erectus}. Your species won't appear for another seven hundred thousand years.",
+  "ru": "Это {человек прямоходящий}. Твой вид появится только через семьсот тысяч лет.",
+  "lab": [
+   "HOMO ERECTUS",
+   "HOMO ERECTUS"
+  ]
+ },
+ {
+  "s": "fire",
+  "en": "But look what they're carrying. {Fire.}",
+  "ru": "Но посмотри, что они несут. {Огонь.}"
+ },
+ {
+  "s": "cave",
+  "en": "In a cave in South Africa, scientists found burnt bones and ash about a {million} years old.",
+  "ru": "В пещере в Южной Африке учёные нашли обгоревшие кости и пепел возрастом около {миллиона} лет.",
+  "lab": [
+   "WONDERWERK CAVE",
+   "ПЕЩЕРА ВАНДЕРВЕРК"
+  ]
+ },
+ {
+  "s": "fire_why",
+  "en": "Warm nights. Cooked food. Fewer predators. It may be the most important {trick} your family ever learned.",
+  "ru": "Тёплые ночи. Приготовленная еда. Меньше хищников. Возможно, это самый важный {навык}, который освоила твоя родня."
+ },
+ {
+  "s": "savanna_selfie",
+  "en": "Your robot tries to take a {selfie} with them. They are not impressed.",
+  "ru": "Робот пытается сделать с ними {селфи}. Они не впечатлены."
+ },
+ {
+  "s": "chapter",
+  "c": "66,000,000",
+  "en": "Sixty-six million years ago.",
+  "ru": "Шестьдесят шесть миллионов лет назад.",
+  "lab": [
+   "66 MILLION YEARS",
+   "66 МИЛЛИОНОВ ЛЕТ"
+  ]
+ },
+ {
+  "s": "jungle",
+  "en": "Steaming air. Giant ferns. And a sound like a {truck}, breathing.",
+  "ru": "Влажный горячий воздух. Гигантские папоротники. И звук, будто дышит {грузовик}."
+ },
+ {
+  "s": "trex",
+  "en": "{Tyrannosaurus rex.}",
+  "ru": "{Тираннозавр.}",
+  "lab": [
+   "TYRANNOSAURUS REX",
+   "ТИРАННОЗАВР"
+  ]
+ },
+ {
+  "s": "trex_teeth",
+  "en": "You freeze. Its biggest teeth are as long as {bananas}.",
+  "ru": "Ты замираешь. Его самые большие зубы длиной с {банан}."
+ },
+ {
+  "s": "day_length",
+  "en": "Even the day is different. Earth spins a bit faster, so one day lasts about {twenty-three and a half} hours.",
+  "ru": "Даже сутки другие. Земля крутится чуть быстрее, и день длится около {двадцати трёх с половиной} часов.",
+  "lab": [
+   "1 DAY ≈ 23.5 HOURS",
+   "1 ДЕНЬ ≈ 23,5 ЧАСА"
+  ]
+ },
+ {
+  "s": "sky_star",
+  "en": "Then you notice a new star in the sky. Bright. And getting {brighter}.",
+  "ru": "И тут ты замечаешь на небе новую звезду. Яркую. И она становится всё {ярче}."
+ },
+ {
+  "s": "asteroid",
+  "en": "It's not a star. It's an {asteroid}, about ten kilometers wide.",
+  "ru": "Это не звезда. Это {астероид} шириной около десяти километров.",
+  "lab": [
+   "~10 KM",
+   "~10 КМ"
+  ]
+ },
+ {
+  "s": "impact",
+  "en": "When it hits Mexico, about three out of four species will vanish, including every {dinosaur} that can't fly.",
+  "ru": "Когда он ударит в Мексику, исчезнут примерно три вида из четырёх — в том числе все {динозавры}, которые не умеют летать.",
+  "lab": [
+   "~75% OF SPECIES",
+   "~75% ВИДОВ"
+  ]
+ },
+ {
+  "s": "run",
+  "en": "Your robot is beeping very, very {fast}. You run.",
+  "ru": "Робот пищит очень-очень {быстро}. Ты бежишь."
+ },
+ {
+  "s": "chapter",
+  "c": "250,000,000",
+  "en": "Two hundred and fifty million years ago.",
+  "ru": "Двести пятьдесят миллионов лет назад.",
+  "lab": [
+   "250 MILLION YEARS",
+   "250 МИЛЛИОНОВ ЛЕТ"
+  ]
+ },
+ {
+  "s": "map_today",
+  "en": "You check the map, and realize all of the {continents} are missing.",
+  "ru": "Ты смотришь на карту и понимаешь: все {континенты} куда-то пропали.",
+  "lab": [
+   "TODAY",
+   "СЕГОДНЯ"
+  ]
+ },
+ {
+  "s": "pangaea",
+  "en": "They're all squeezed together into one giant supercontinent. {Pangaea}.",
+  "ru": "Они все сжаты в один гигантский суперконтинент. {Пангея}.",
+  "lab": [
+   "PANGAEA",
+   "ПАНГЕЯ"
+  ]
+ },
+ {
+  "s": "desert",
+  "en": "Outside, it's a hot, dry {desert}. Almost nothing moves.",
+  "ru": "Снаружи — жаркая сухая {пустыня}. Почти ничто не движется."
+ },
+ {
+  "s": "volcano",
+  "en": "You've arrived just after the worst disaster in Earth's history: the {Great Dying}.",
+  "ru": "Ты прибыл сразу после худшей катастрофы в истории Земли — {Великого вымирания}.",
+  "lab": [
+   "THE GREAT DYING",
+   "ВЕЛИКОЕ ВЫМИРАНИЕ"
+  ]
+ },
+ {
+  "s": "volcano2",
+  "en": "Giant volcanoes in Siberia poured out lava and gas for hundreds of thousands of years. About nine in ten sea species {vanished}.",
+  "ru": "Гигантские вулканы в Сибири сотни тысяч лет изливали лаву и газ. Примерно девять из десяти видов в море {исчезли}.",
+  "lab": [
+   "~90% OF SEA SPECIES",
+   "~90% МОРСКИХ ВИДОВ"
+  ]
+ },
+ {
+  "s": "lystro",
+  "en": "But one survivor waddles by. A pig-sized animal with two tusks: {Lystrosaurus}.",
+  "ru": "Но мимо, переваливаясь, проходит выживший. Зверь размером со свинью, с двумя клыками. {Листрозавр}.",
+  "lab": [
+   "LYSTROSAURUS",
+   "ЛИСТРОЗАВР"
+  ]
+ },
+ {
+  "s": "lystro2",
+  "en": "It's not a dinosaur. It's a distant cousin of the {mammals}. Your side of the family.",
+  "ru": "Это не динозавр. Это дальний родственник {млекопитающих}. Твоя ветка семьи.",
+  "lab": [
+   "YOUR DISTANT COUSIN",
+   "ТВОЙ ДАЛЬНИЙ РОДСТВЕННИК"
+  ]
+ },
+ {
+  "s": "desert_pause",
+  "en": "Life almost ended here. It {didn't}.",
+  "ru": "Жизнь здесь почти закончилась. Но {не закончилась}."
+ },
+ {
+  "s": "chapter",
+  "c": "500,000,000",
+  "en": "Five hundred million years ago.",
+  "ru": "Пятьсот миллионов лет назад.",
+  "lab": [
+   "500 MILLION YEARS",
+   "500 МИЛЛИОНОВ ЛЕТ"
+  ]
+ },
+ {
+  "s": "bare",
+  "en": "You step out, and something is very wrong. There's nothing {green}.",
+  "ru": "Ты выходишь — и что-то совсем не так. Нигде нет ничего {зелёного}."
+ },
+ {
+  "s": "bare_icons",
+  "en": "No grass. No trees. Not even moss. Plants haven't reached the {land} yet.",
+  "ru": "Ни травы. Ни деревьев. Даже мха нет. Растения ещё не вышли на {сушу}.",
+  "lab": [
+   "NO GRASS|NO TREES|NO MOSS",
+   "НЕТ ТРАВЫ|НЕТ ДЕРЕВЬЕВ|НЕТ МХА"
+  ]
+ },
+ {
+  "s": "bare_wind",
+  "en": "Just rock, wind, and {silence}.",
+  "ru": "Только камень, ветер и {тишина}."
+ },
+ {
+  "s": "sea",
+  "en": "All of life is in the {ocean}. Your robot dives in.",
+  "ru": "Вся жизнь — в {океане}. Робот ныряет."
+ },
+ {
+  "s": "trilobites",
+  "en": "The seafloor is crawling with {trilobites}.",
+  "ru": "Дно кишит {трилобитами}.",
+  "lab": [
+   "TRILOBITES",
+   "ТРИЛОБИТЫ"
+  ]
+ },
+ {
+  "s": "anomalo",
+  "en": "The top hunter is {Anomalocaris}, a swimmer with grabbing claws, about as long as your forearm.",
+  "ru": "Главный хищник — {аномалокарис}. Пловец с цепкими клешнями длиной примерно с твоё предплечье.",
+  "lab": [
+   "ANOMALOCARIS",
+   "АНОМАЛОКАРИС"
+  ]
+ },
+ {
+  "s": "tinyfish",
+  "en": "And darting between the rocks, a little swimmer smaller than your finger. Creatures like this are where your {backbone} began.",
+  "ru": "А между камнями снуёт крошечное существо меньше твоего пальца. Именно с таких созданий начался твой {позвоночник}.",
+  "lab": [
+   "EARLY CHORDATE · ~3 CM",
+   "РАННЕЕ ХОРДОВОЕ · ~3 СМ"
+  ]
+ },
+ {
+  "s": "cockpit_last",
+  "c": "1,000,000,000",
+  "en": "The dial reads: last stop. {One billion} years.",
+  "ru": "На циферблате: последняя остановка. {Миллиард} лет.",
+  "lab": [
+   "LAST STOP",
+   "ПОСЛЕДНЯЯ ОСТАНОВКА"
+  ]
+ },
+ {
+  "s": "ancient",
+  "en": "The door opens. The Sun looks a little {dimmer}. It gives off less light than today.",
+  "ru": "Дверь открывается. Солнце кажется чуть {тусклее}. Оно светит слабее, чем сегодня."
+ },
+ {
+  "s": "ancient_moon",
+  "en": "The Moon is {closer}, so it looks bigger in the sky.",
+  "ru": "Луна {ближе}, поэтому на небе она кажется больше."
+ },
+ {
+  "s": "ancient_day",
+  "en": "And the days are short. Sunrise to sunrise takes only about {nineteen} hours.",
+  "ru": "И дни короткие. От рассвета до рассвета — всего около {девятнадцати} часов.",
+  "lab": [
+   "1 DAY ≈ 19 HOURS",
+   "1 ДЕНЬ ≈ 19 ЧАСОВ"
+  ]
+ },
+ {
+  "s": "mats",
+  "en": "There are no animals. Not one. Just slimy {microbes} coating the rocks in the shallows.",
+  "ru": "Животных нет. Ни одного. Только скользкие {микробы}, покрывающие камни на мелководье.",
+  "lab": [
+   "MICROBIAL MATS",
+   "МИКРОБНЫЕ МАТЫ"
+  ]
+ },
+ {
+  "s": "gasp",
+  "en": "You take a breath, and {can't}. The air holds far too little oxygen for you.",
+  "ru": "Ты делаешь вдох — и {не можешь}. В воздухе слишком мало кислорода для тебя.",
+  "lab": [
+   "TOO LITTLE OXYGEN",
+   "СЛИШКОМ МАЛО КИСЛОРОДА"
+  ]
+ },
+ {
+  "s": "inside_quiet",
+  "en": "You scramble back in. The door shuts. And for the first time, the robot is {quiet}.",
+  "ru": "Ты забираешься обратно. Дверь захлопывается. И впервые робот {молчит}."
+ },
+ {
+  "s": "gallery",
+  "c": "",
+  "en": "Then it shows you every photo from the trip.",
+  "ru": "А потом он показывает тебе все снимки из путешествия."
+ },
+ {
+  "s": "gallery_full",
+  "en": "The Viking village. The mammoth. The Neanderthal. The asteroid. The empty {rocks}.",
+  "ru": "Деревня викингов. Мамонт. Неандерталец. Астероид. Пустые {камни}."
+ },
+ {
+  "s": "clock",
+  "en": "Squeeze Earth's whole history into one {day}, and people like you show up about {six seconds} before midnight.",
+  "ru": "Сожми всю историю Земли в одни {сутки} — и люди вроде тебя появятся примерно за {шесть секунд} до полуночи.",
+  "lab": [
+   "23:59:54",
+   "23:59:54"
+  ]
+ },
+ {
+  "s": "clock2",
+  "en": "Every city, every song, every war you've ever heard of fits inside those six {seconds}.",
+  "ru": "Каждый город, каждая песня, каждая война, о которой ты слышал, — всё помещается в эти шесть {секунд}."
+ },
+ {
+  "s": "chain",
+  "en": "But here's the part that hits hardest. Every living thing in your family line, from that slime on the rocks, to the little fish, to your grandparents...",
+  "ru": "Но вот что бьёт сильнее всего. Каждое живое существо в твоей родословной — от той слизи на камнях до маленькой рыбки и до твоих бабушки с дедушкой..."
+ },
+ {
+  "s": "chain2",
+  "en": "...survived long enough to pass life on. Not one of them broke the {chain}.",
+  "ru": "...прожило достаточно долго, чтобы передать жизнь дальше. Ни одно из них не прервало {цепочку}."
+ },
+ {
+  "s": "final",
+  "en": "A billion years of survivors. And the newest one in line... is {you}.",
+  "ru": "Миллиард лет выживших. И самый новый в этой очереди... это {ты}."
+ },
+ {
+  "s": "outro",
+  "en": "So, which stop would you get off at? Tell me in the comments.",
+  "ru": "Так на какой остановке ты бы вышел? Напиши в комментариях.",
+  "lab": [
+   "WHICH STOP WOULD YOU CHOOSE?",
+   "НА КАКОЙ ОСТАНОВКЕ ТЫ БЫ ВЫШЕЛ?"
+  ]
+ }
+]
