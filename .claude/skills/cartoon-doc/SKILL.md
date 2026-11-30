@@ -42,7 +42,8 @@ nohup python3 scripts/tts_narrator.py > tts.log 2>&1 &     # VoiceDesign-эта�
 # 3) QA-кадры всех сцен, пока идёт озвучка (замедляет её, но ждать дольше):
 SCALE=0.375 CHROME=/opt/pw-browsers/chromium COMP=Ink node scripts/stills_multi.mjs 0.6
 # 4) после озвучки:
-python3 scripts/verify_asr.py; python3 scripts/timings.py
+python3 scripts/pace.py 1.2; python3 scripts/timings.py      # темп как в референсе (~150 слов/мин)
+ASR_LANG=ru python3 scripts/verify_asr.py s001 s050 s100      # выборочно; полный прогон — не параллельно с рендером
 COMP=Ink nohup bash scripts/render_chunks.sh > render.log 2>&1 &   # → out/video_720p.mp4
 ```
 TTS в новой сессии: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts soundfile faster-whisper && pip install --force-reinstall --no-deps torchaudio --index-url https://download.pytorch.org/whl/cpu`. Голос: env `VOICE` (описание), `REF_TEXT`, `SEED`, `LANG_TTS` (Russian/English). Эталон лежит в `tts_out/ref.wav` — для серии копируй один и тот же эталон во все выпуски.
@@ -75,3 +76,7 @@ TTS в новой сессии: `pip install torch --index-url https://download.
 ## Уроки прогонов
 - 2026-11-30, «Отмывание денег» (первый прогон): YouTube из облака не отдаёт видео (bot-check), но отдаёт info.json, **автосубтитры json3** (прямой URL из `automatic_captions`) и раскадровку `sb0` — этого хватает для полного разбора текста и стиля. Кредитов ElevenLabs (free, 10k) на 150 картинок нет → стиль сделан SVG-движком; лучше заранее рассчитывать на код, а не на генерацию.
 - Озвучка — самый долгий этап (~35 с CPU на реплику): запускать сразу после утверждения текста, всё остальное делать параллельно. Если правишь текст реплики после озвучки — удали её wav и перезапусти `tts_narrator.py` (он доозвучит недостающие).
+- Qwen3-TTS клон говорит медленно (~118 слов/мин против 165 у референса): после озвучки обязательно `scripts/pace.py 1.2` (обрезка тишины + atempo, оригиналы в `tts_out/raw/`). Итог 11:41 при 1540 словах — как у оригинала (11:11).
+- Рендер на 4 CPU: ~8 кадров/с при `CONC=4`, если больше ничего не запущено (11-минутный ролик ≈ 45 мин). Whisper-проверка параллельно с рендером роняет скорость до ~1 кадр/с, поэтому их нельзя запускать одновременно.
+- Главы ролика из `timings.json` совпали с главами референса с точностью ±6 с, значит ритм «одна фраза = один план» воспроизводится правильно.
+- Перебирать клиенты yt-dlp ради обхода проверки YouTube нельзя (действие блокируется); бери info.json, который уже сохранил `fetch.sh`.
