@@ -8,6 +8,14 @@ import json, os, re, sys, time
 import torch, soundfile as sf
 torch.set_num_threads(os.cpu_count() or 4)
 from qwen_tts import Qwen3TTSModel
+from huggingface_hub import snapshot_download
+
+def local(repo):
+    """resolve a model to a local folder (cache first: HF often answers 429 on repeated metadata requests)"""
+    try:
+        return snapshot_download(repo, local_files_only=True)
+    except Exception:
+        return snapshot_download(repo, max_workers=1)
 
 script, skits_path, out = sys.argv[1:4]
 os.makedirs(out, exist_ok=True)
@@ -27,7 +35,7 @@ def done(p):
     return os.path.exists(p)
 
 # skits first (fast, small model)
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", dtype=torch.float32, device_map="cpu")
+m = Qwen3TTSModel.from_pretrained(local("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"), dtype=torch.float32, device_map="cpu")
 for si, s in enumerate(sk["skits"]):
     for li, l in enumerate(s["lines"]):
         p = os.path.join(out, f"S{si:02d}_{li}.wav")
@@ -39,7 +47,7 @@ for si, s in enumerate(sk["skits"]):
         print("skit", si, li, l["duration"], flush=True)
 del m
 
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", dtype=torch.float32, device_map="cpu")
+m = Qwen3TTSModel.from_pretrained(local("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"), dtype=torch.float32, device_map="cpu")
 t0 = time.time()
 for i, r in enumerate(rows):
     p = os.path.join(out, f"N{i:03d}.wav")
