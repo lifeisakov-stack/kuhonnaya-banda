@@ -26,7 +26,7 @@ export type BeanProps = {
   facing?: 1 | -1;
   walk?: boolean;
   seed?: number;
-  prop?: "none" | "sickle" | "stick" | "pitchfork" | "scroll" | "torch" | "spear" | "coinbag";
+  prop?: "none" | "sickle" | "stick" | "pitchfork" | "scroll" | "torch" | "spear" | "coinbag" | "cane";
   hourglass?: boolean;
   opacity?: number;
   lookX?: number; // pupils offset -1..1
@@ -55,7 +55,7 @@ function track<T>(list: [number, T][] | undefined, f: number, base: T): { v: T; 
 /* ----- hand poses: [Lx, Ly, Rx, Ry] in local coords (R = side the character faces) ----- */
 const GRIP: Record<string, [number, number, number]> = { // grip offset x,y and base rotation for props held in R hand
   sickle: [-3.5, -40, 20], stick: [-3, -50, 25], pitchfork: [-3.5, -110, 8], scroll: [-23, -30, 0],
-  torch: [-4, -70, 0], spear: [-3.5, -160, 0], coinbag: [-22, 2, 0],
+  torch: [-4, -70, 0], spear: [-3.5, -160, 0], coinbag: [-22, 2, 0], cane: [-3.5, -10, 6],
 };
 function pose(g: Gesture, f: number, seed: number, walk: boolean, shake: number): number[] {
   const sw = walk ? osc(f, 28, 16, seed) : osc(f, 70, 3, seed);
@@ -168,11 +168,15 @@ export const Bean: React.FC<BeanProps> = ({
       <path d="M64 92 H80 M90 92 H106" stroke={ink} strokeWidth={4} strokeLinecap="round" />
     </>);
   } else {
-    const ry = (cur === "angry" ? 5 : cur === "sad" ? 6 : 7) * Math.max(eo, 0.12);
+    const ry = (cur === "angry" ? 7 : cur === "sad" ? 8 : 9.5) * Math.max(eo, 0.1);
+    const pr = eo > 0.35;
     eyes = (<>
-      <ellipse cx={72 + px} cy={93 + py} rx={5} ry={ry} fill={ink} />
-      <ellipse cx={98 + px} cy={93 + py} rx={5} ry={ry} fill={ink} />
-      {eo > 0.6 && (<><circle cx={70 + px} cy={90 + py} r={1.8} fill="#fff" /><circle cx={96 + px} cy={90 + py} r={1.8} fill="#fff" /></>)}
+      {[72, 98].map((ex) => <g key={ex}>
+        <ellipse cx={ex} cy={93} rx={8} ry={ry} fill="#fff" stroke={ink} strokeWidth={3.5} />
+        {pr && <ellipse cx={ex + px * 0.9} cy={94 + py * 0.8} rx={4.6} ry={Math.min(5.6, ry - 1)} fill={ink} />}
+        {pr && <circle cx={ex + px * 0.9 - 1.6} cy={91.5 + py * 0.8} r={1.7} fill="#fff" />}
+        {cur === "sad" && pr && <path d={`M${ex - 8} ${88} Q${ex} ${85} ${ex + 8} ${88}`} stroke={ink} strokeWidth={3} fill={P.skin} />}
+      </g>)}
     </>);
   }
   const bl = -mo * 3; // brows lift while talking
@@ -220,12 +224,27 @@ export const Bean: React.FC<BeanProps> = ({
     : acc === "headband" ? <path d="M36 62 Q85 46 134 62" stroke={P.red} strokeWidth={10} fill="none" />
     : acc === "bonnet" ? <path d="M40 70 Q40 0 85 0 Q130 0 130 70" fill="#efe6d3" stroke={ink} strokeWidth={5} />
     : null;
-  const doctorMask = acc === "doctor" && (<g>
-    <path d="M30 70 Q30 0 85 0 Q140 0 140 70 Z" fill="#111" stroke={ink} strokeWidth={4} />
-    <path d="M100 95 L190 130 L100 125 Z" fill="#1a1a1a" stroke="#000" strokeWidth={4} />
-    <circle cx={92} cy={92} r={11} fill={P.red} stroke="#000" strokeWidth={3} />
-    <circle cx={92} cy={92} r={4 + Math.abs(osc(f, 24, 2))} fill="#ff9a8a" opacity={0.7} />
-    <ellipse cx={85} cy={-2} rx={68} ry={12} fill="#111" /><path d="M55 -2 Q55 -60 85 -60 Q115 -60 115 -2Z" fill="#111" />
+  const isDoc = acc === "doctor";
+  const glint = (Math.floor((f + seed * 20) / 70) % 2) ? osc(f, 70, 3) : -osc(f, 70, 3);
+  /** plague doctor: leather hood, long bird-beak mask, round brass goggles, wide-brim hat */
+  const doctorMask = isDoc && (<g>
+    <ellipse cx={85} cy={90} rx={41} ry={37} fill="#2e2824" stroke={ink} strokeWidth={5} />
+    <path d="M50 70 Q85 60 120 70" stroke="#4a403a" strokeWidth={3} fill="none" strokeDasharray="5 4" />
+    <path d="M98 80 C140 80 182 104 212 146 C178 132 140 126 98 120 Z" fill="#e8d9b4" stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M104 100 C140 102 176 118 204 140" stroke="#b9a57a" strokeWidth={3} fill="none" />
+    <path d="M110 86 l4 6 M124 90 l4 6 M138 95 l4 6 M152 101 l4 6 M166 109 l4 6" stroke="#8a7650" strokeWidth={2.5} strokeLinecap="round" />
+    <circle cx={126} cy={104} r={2.6} fill={ink} /><circle cx={136} cy={107} r={2.6} fill={ink} />
+    <path d="M44 84 H60 M110 82 H124" stroke="#5a4a3a" strokeWidth={5} />
+    {[70, 98].map((ex, i) => <g key={ex}>
+      <circle cx={ex} cy={84 - i * 2} r={14} fill="#c9a24a" stroke={ink} strokeWidth={4} />
+      <circle cx={ex} cy={84 - i * 2} r={9} fill="#20302e" />
+      <circle cx={ex} cy={84 - i * 2} r={9} fill="#7ad0c0" opacity={0.15 + Math.abs(osc(f, 40, 0.12, i * 9))} />
+      <path d={`M${ex - 5 + glint} ${80 - i * 2} q3 -3 7 -2`} stroke="#fff" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+    </g>)}
+    <ellipse cx={85} cy={54} rx={84} ry={15} fill="#161412" stroke={ink} strokeWidth={5} />
+    <path d="M50 54 Q46 2 85 0 Q124 2 120 54Z" fill="#161412" stroke={ink} strokeWidth={5} />
+    <rect x={49} y={38} width={72} height={10} fill="#5a2a1a" stroke={ink} strokeWidth={2.5} />
+    <path d="M60 16 Q70 8 84 8" stroke="#3a3632" strokeWidth={4} fill="none" strokeLinecap="round" />
   </g>);
 
   /* ---------- arms ---------- */
@@ -240,7 +259,7 @@ export const Bean: React.FC<BeanProps> = ({
     if (bt < 1) { const p0 = pose(prevG, f, seed, walk, shakeAmt); hands = p0.map((v, i) => lerp(v, p1[i], bt)); }
   }
   // angry with prop: brandish it
-  if (prop !== "none" && (cur === "angry")) { hands = [...hands]; hands[2] = 150; hands[3] = 108 - Math.abs(osc(f, 9, 16, seed)); }
+  if (prop !== "none" && prop !== "cane" && (cur === "angry")) { hands = [...hands]; hands[2] = 150; hands[3] = 108 - Math.abs(osc(f, 9, 16, seed)); }
   const [lx, ly, rhx, rhy] = hands;
   const shL: [number, number] = [44, 128 - (gNow === "shrug" ? 8 : 0)], shR: [number, number] = [126, 128 - (gNow === "shrug" ? 8 : 0)];
   const arm = (sh: [number, number], hx: number, hy: number, side: number) => {
@@ -259,7 +278,7 @@ export const Bean: React.FC<BeanProps> = ({
   const hand = (hx: number, hy: number, pointing = false) => (<g>
     {pointing && <path d={`M${hx} ${hy} L${hx + 18} ${hy - 2}`} stroke={ink} strokeWidth={9} strokeLinecap="round" />}
     {pointing && <path d={`M${hx} ${hy} L${hx + 18} ${hy - 2}`} stroke={P.skin} strokeWidth={4} strokeLinecap="round" />}
-    <circle cx={hx} cy={hy} r={11} fill={P.skin} stroke={ink} strokeWidth={4} />
+    <circle cx={hx} cy={hy} r={11} fill={isDoc ? "#4a3626" : P.skin} stroke={ink} strokeWidth={4} />
   </g>);
 
   const grip = GRIP[prop];
@@ -270,6 +289,7 @@ export const Bean: React.FC<BeanProps> = ({
     : prop === "pitchfork" ? <g><rect x={0} y={0} width={7} height={170} fill="#6b4a2a" stroke={ink} strokeWidth={3} /><path d="M-18 0 V-40 M3 0 V-46 M24 0 V-40 M-18 0 H24" stroke="#888" strokeWidth={6} fill="none" strokeLinecap="round" /></g>
     : prop === "scroll" ? <g><rect x={0} y={0} width={46} height={64} fill="#f3e6c6" stroke={ink} strokeWidth={4} /><rect x={-5} y={-6} width={56} height={12} rx={6} fill="#d9c08c" stroke={ink} strokeWidth={3} /><path d="M8 18 H38 M8 30 H34 M8 42 H38" stroke={ink} strokeWidth={2} /></g>
     : prop === "torch" ? <g><rect x={0} y={0} width={8} height={110} fill="#6b4a2a" stroke={ink} strokeWidth={3} /><path d={`M4 0 C-14 -20 -4 -40 ${4 + osc(f, 6, 5)} -62 C14 -40 24 -20 4 0Z`} fill={P.warm} stroke={ink} strokeWidth={3} /><path d={`M4 -4 C-4 -16 0 -28 ${4 + osc(f, 5, 3, 2)} -40 C10 -28 12 -16 4 -4Z`} fill="#ffe08a" /></g>
+    : prop === "cane" ? <g><rect x={0} y={0} width={7} height={96} rx={3} fill="#7a5232" stroke={ink} strokeWidth={3} /><circle cx={3.5} cy={-2} r={7} fill="#c9a24a" stroke={ink} strokeWidth={3} /></g>
     : prop === "spear" ? <g><rect x={0} y={0} width={7} height={240} fill="#6b4a2a" stroke={ink} strokeWidth={3} /><path d="M-8 0 L3.5 -40 L15 0Z" fill="#aaa" stroke={ink} strokeWidth={3} /></g>
     : <path d="M0 50 C-8 10 8 -6 22 -6 C36 -6 52 10 44 50Z" fill="#8a5a33" stroke={ink} strokeWidth={4} />}
   </g>);
@@ -281,30 +301,46 @@ export const Bean: React.FC<BeanProps> = ({
       <path d="M85 18 C40 18 28 70 30 105 C32 150 46 190 85 190 C124 190 138 150 140 105 C142 70 130 18 85 18Z" fill={hood} stroke={ink} strokeWidth={5} />
       {acc === "none" || acc === "headband" ? <path d={`M85 18 C70 4 58 ${2 + osc(f, 30, 2, seed)} 52 ${6 + osc(f, 30, 2, seed)} C62 10 70 16 74 24Z`} fill={hood} stroke={ink} strokeWidth={5} strokeLinejoin="round" /> : null}
     </>);
-  const lift = (ph: number) => walk ? Math.max(0, osc(f, 14, 8, seed + ph)) : 0;
-  const feet = !isBaby && (<g>
-    <ellipse cx={65} cy={190 - lift(0)} rx={16} ry={8} fill={P.ink} />
-    <ellipse cx={105} cy={190 - lift(7)} rx={16} ry={8} fill={P.ink} />
+  const lift = (ph: number) => walk ? Math.max(0, osc(f, 14, 10, seed + ph)) : 0;
+  const swing = (ph: number) => walk ? osc(f, 14, 14, seed + ph) : (cur === "scared" ? osc(f, 2.3, 2, ph) : 0);
+  const pants = isDoc ? "#1c1a18" : "#4a3a2c", boot = isDoc ? "#0e0d0c" : "#3a2414";
+  const leg = (hx: number, ph: number) => {
+    const fx = hx + swing(ph), fy = 210 - lift(ph);
+    return (<g key={ph}>
+      <path d={`M${hx} 176 L${fx} ${fy - 6}`} stroke={ink} strokeWidth={18} strokeLinecap="round" />
+      <path d={`M${hx} 176 L${fx} ${fy - 6}`} stroke={pants} strokeWidth={10} strokeLinecap="round" />
+      <path d={`M${fx - 12} ${fy} Q${fx - 12} ${fy - 14} ${fx + 2} ${fy - 14} Q${fx + 20} ${fy - 12} ${fx + 20} ${fy} Z`} fill={boot} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+      <path d={`M${fx - 6} ${fy - 9} Q${fx + 4} ${fy - 12} ${fx + 12} ${fy - 8}`} stroke="#6a4a30" strokeWidth={2} fill="none" opacity={isDoc ? 0 : 1} />
+    </g>);
+  };
+  const feet = !isBaby && (<g>{leg(66, 0)}{leg(104, 7)}</g>);
+  const belt = !isBaby && !isDoc && (<g>
+    <path d="M34 150 Q85 166 136 150" stroke={ink} strokeWidth={10} fill="none" strokeLinecap="round" />
+    <path d="M34 150 Q85 166 136 150" stroke="#d9b46a" strokeWidth={5} fill="none" strokeLinecap="round" />
+    <path d={`M96 160 q2 14 ${-4 + osc(f, 20, 3, seed)} 24 M100 160 q4 12 ${6 + osc(f, 20, 3, seed + 4)} 22`} stroke="#d9b46a" strokeWidth={4} fill="none" strokeLinecap="round" />
+    <path d="M48 176 Q85 188 122 176" stroke="#000" strokeOpacity={0.25} strokeWidth={4} fill="none" />
   </g>);
+  const cape = isDoc && (<path d={`M34 96 Q20 150 ${26 + osc(f, 30, 6)} 196 L144 196 Q150 150 136 96Z`} fill="#0f0e0d" stroke={ink} strokeWidth={5} opacity={0.9} />);
 
   const faceFx = acc !== "doctor";
   const landT = te < 30 ? te - 10 : cur === "shock" ? t - 12 : cur === "angry" ? t - 8 : cur === "happy" ? t - 12 : -1;
 
   return (
-    <g opacity={opacity} transform={`translate(${x + (rx + tremble) * facing} ${y - bounce - jump + fall}) scale(${facing * k * sx} ${k * sy * (1 + breathe)}) rotate(${tilt + rot}) translate(-85 -190)`}>
+    <g opacity={opacity} transform={`translate(${x + (rx + tremble) * facing} ${y - bounce - jump + fall}) scale(${facing * k * sx} ${k * sy * (1 + breathe)}) rotate(${tilt + rot}) translate(-85 -210)`}>
       <Dust t={landT} />
       {feet}
       {!isBaby && arm(shL, lx, ly, -1)}
-      {body}
+      {body}{belt}{cape}
       <g transform={`translate(${hdx} ${hdy}) rotate(${hr} 85 92)`}>
-        <ellipse cx={85} cy={isBaby ? 100 : 92} rx={38} ry={34} fill={P.skin} stroke={ink} strokeWidth={5} />
+        {!isDoc && <ellipse cx={85} cy={isBaby ? 100 : 92} rx={38} ry={34} fill={P.skin} stroke={ink} strokeWidth={5} />}
         {flush > 0 && faceFx && <ellipse cx={85} cy={isBaby ? 100 : 92} rx={34} ry={30} fill={P.red} opacity={flush} />}
-        <g transform={isBaby ? "translate(0 8)" : ""}>
+        {!isDoc && <g transform={isBaby ? "translate(0 8)" : ""}>
           {eyes}{brows}{mouth}{old}
+          <path d={`M${84 + px * 0.4} 98 Q${92 + px * 0.4} 101 ${86 + px * 0.4} 106`} stroke={ink} strokeWidth={3} fill="#eab894" strokeLinecap="round" strokeLinejoin="round" />
           <ellipse cx={62} cy={104} rx={6} ry={3.5} fill="#e8a08a" opacity={cur === "happy" || cur === "smug" ? 0.95 : 0.6} />
           <ellipse cx={108} cy={104} rx={6} ry={3.5} fill="#e8a08a" opacity={cur === "happy" || cur === "smug" ? 0.95 : 0.6} />
           {faceFx && cur === "sad" && <Tears f={f} seed={seed} amt={Math.min(1, Math.max(0, t) / 12)} />}
-        </g>
+        </g>}
         {accN}{doctorMask}
         {faceFx && cur === "scared" && <Sweat f={f} seed={seed} />}
         {faceFx && cur === "angry" && <Anger f={f} seed={seed} />}

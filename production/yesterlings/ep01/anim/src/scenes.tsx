@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { P, W, osc, lin, prog, springIn, rnd } from "./lib";
 import { Bean, BeanProps, Gesture, Mood } from "./Bean";
-import { Bg, Clouds, Ground, Hills, Hut, Church, Manor, Windmill, Wheat, Rain, Fire, Cradle, HutInterior, GBMap, Scroll, Coin, CoinArc, Ship, Pig, Cow, Pot, Smoke } from "./env";
+import { Bg, Clouds, Ground, Hills, Hut, Church, Manor, Windmill, Wheat, Rain, Fire, Cradle, HutInterior, GBMap, Scroll, Coin, CoinArc, Ship, Pig, Cow, Pot, Smoke, Spruce, Birch, Oak, Water, Goose } from "./env";
 import { Stage, Shots, Slam, TypeCard, Bubble, Label, CamStage } from "./overlays";
 import { Poof } from "./fx";
 
@@ -16,11 +16,13 @@ const Village: React.FC<{ grey?: boolean; crosses?: number; smoke?: boolean; dea
   <Bg v={grey ? "grey" : "sky"} /><Clouds n={6} dark={grey} />
   <Hills col={grey ? "#7d806a" : "#98a065"} />
   <Ground col={grey ? "#8a8a6a" : dead ? "#7a8450" : P.grass} y={760} />
+  {[60, 600, 1310, 1860].map((x, i) => i % 2 ? <Birch key={x} x={x} y={800} s={1.1} seed={i} /> : <Spruce key={x} x={x} y={800} s={1.2} seed={i} col={grey ? "#4d5a4c" : undefined} />)}
   {[0, 1, 2, 3, 4].map((i) => <Hut key={i} x={220 + i * 370} y={820 + (i % 2) * 50} s={1} cross={Math.max(0, Math.min(1, crosses * 5 - i))} smoke={smoke && !grey} />)}
 </>);
 const Fields: React.FC<{ dead?: boolean; grey?: boolean; children?: React.ReactNode }> = ({ dead, grey, children }) => (<>
   <Bg v={grey ? "grey" : "sky"} /><Clouds n={5} dark={grey} /><Hills col={grey ? "#7d806a" : "#a8a86a"} />
-  <rect x={0} y={700} width={W} height={380} fill={dead ? "#6f7a45" : "#c9a85a"} />
+  <Birch x={120} y={720} s={0.9} seed={2} /><Oak x={1800} y={720} s={0.8} seed={4} col={grey ? "#5f6a55" : undefined} />
+  <path d="M0 700 Q480 680 960 700 T1920 690 V1080 H0Z" fill={dead ? "#6f7a45" : "#c9a85a"} stroke={P.ink} strokeWidth={5} />
   <Wheat dead={dead} />{children}
 </>);
 
@@ -73,7 +75,7 @@ const Skit: React.FC<SceneProps & { bg: React.ReactNode; L: Who; R: Who; extra?:
 /* ---------------- narration beats ---------------- */
 export const N: Record<number, C> = {
   0: ({ d }) => { const f = useCurrentFrame(); const c = cuts(d, 3); return <Shots flash shots={[
-    [c[0], <Stage d={c[1]} cam={[1300, 600, 1.15, 900, 620, 1.25]}><Bg v="night" />{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(i) * 1920} cy={rnd(i + 3) * 420} r={2 + rnd(i + 5) * 2} fill="#f6efd4" opacity={0.5 + osc(f, 30, 0.4, i * 7)} />)}<circle cx={1600} cy={170} r={60} fill="#f6efd4" /><Hills col="#2c2a26" /><Ground col="#1f1c18" y={780} />{[0, 1, 2].map((i) => <g key={i}><Hut x={300 + i * 520} y={880} s={1.05} smoke={false} /><rect x={300 + i * 520 + 40} y={790} width={34} height={30} fill="#f2a541" opacity={0.8 + osc(f, 9, 0.2, i * 5)} /></g>)}<rect width={1920} height={1080} fill="#0a0d18" opacity={0.45} /><Bean x={1750 - lin(f, 0, c[1]) * 700} y={1000} s={1.1} acc="doctor" hood="#111" mood="angry" walk facing={-1} seed={4} /><Rain n={50} op={0.2} /></Stage>],
+    [c[0], <Stage d={c[1]} cam={[1300, 600, 1.15, 900, 620, 1.25]}><Bg v="night" />{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(i) * 1920} cy={rnd(i + 3) * 420} r={2 + rnd(i + 5) * 2} fill="#f6efd4" opacity={0.5 + osc(f, 30, 0.4, i * 7)} />)}<circle cx={1600} cy={170} r={60} fill="#f6efd4" /><Hills col="#2c2a26" /><Ground col="#1f1c18" y={780} />{[0, 1, 2].map((i) => <g key={i}><Hut x={300 + i * 520} y={880} s={1.05} smoke={false} glow={1} /></g>)}<rect width={1920} height={1080} fill="#0a0d18" opacity={0.45} /><Bean x={1750 - lin(f, 0, c[1]) * 700} y={1000} s={1.1} acc="doctor" hood="#111" mood="angry" walk facing={-1} seed={4} prop="cane" /><Rain n={50} op={0.2} /></Stage>],
     [c[1], <Stage d={c[2]} start={c[1]} cam={[960, 560, 1, 1180, 780, 1.9]}><HutInterior><Cradle x={1180} y={900} s={1.25} /></HutInterior></Stage>],
     [c[2], <Stage d={d} start={c[2]} cam={[1385, 380, 2.2, 1385, 400, 2.7]} shakeAt={c[2] + 4}><HutInterior doctor={1}><Cradle x={1180} y={900} s={1.25} mood="scared" /></HutInterior></Stage>]]} />; },
   1: ({ d }) => (<><Stage d={d} cam={[1180, 780, 1.9, 1180, 760, 2.2]}><HutInterior><Cradle x={1180} y={900} s={1.25} mood="scared" /></HutInterior></Stage><Slam text="It's being a {baby}." at={Math.round(d * 0.55)} y={110} /></>),
@@ -81,7 +83,7 @@ export const N: Record<number, C> = {
     <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Fraunces, serif", fontStyle: "italic", fontWeight: 900, fontSize: 72, color: P.ink, opacity: lin(f, 4, 14) }}>Once upon a time… there was</div>
     <div style={{ position: "absolute", top: 220, width: "100%", textAlign: "center", fontFamily: "Fraunces, serif", fontWeight: 900, fontSize: 140, color: P.red, scale: String(springIn(f, Math.round(d * 0.5), 14)) }}>you.</div></AbsoluteFill>); },
   3: ({ d }) => { const c = cuts(d, 2); return (<><Shots shots={[
-    [0, <Stage d={c[1]} cam={[500, 560, 1.15, 1400, 560, 1.15]}><Bg v="sky" /><Clouds n={6} /><Hills /><rect x={0} y={700} width={W} height={380} fill="#c9a85a" /><Wheat /><Church x={560} y={760} s={0.9} /><Manor x={1300} y={780} hl /><Windmill x={1760} y={760} s={0.9} /><Hut x={180} y={900} s={0.8} /><Hut x={900} y={960} s={0.8} /></Stage>],
+    [0, <Stage d={c[1]} cam={[500, 560, 1.15, 1400, 560, 1.15]}><Bg v="sky" /><Clouds n={6} /><Hills /><rect x={0} y={700} width={W} height={380} fill="#c9a85a" /><Water y={705} h={60} /><Wheat y={780} n={50} /><Spruce x={360} y={770} s={0.9} seed={1} /><Birch x={1050} y={780} s={0.9} seed={3} /><Church x={560} y={760} s={0.9} /><Manor x={1300} y={780} hl /><Windmill x={1760} y={760} s={0.9} /><Hut x={180} y={900} s={0.8} /><Hut x={900} y={960} s={0.8} /></Stage>],
     [c[1], <Stage d={d} start={c[1]} cam={[1300, 600, 1.6, 1300, 600, 1.8]}><Bg v="sky" /><Clouds n={6} /><Hills /><rect x={0} y={700} width={W} height={380} fill="#c9a85a" /><Manor x={1300} y={780} hl /><Bean x={1300} y={980} s={0.7} acc="hat" hood="#5a2a4a" mood="smug" /></Stage>]]} />
     <Label text="THE LORD OF THE MANOR" x={960} y={120} at={c[1] + 4} /></>); },
   4: ({ d }) => { const f = useCurrentFrame(); const links = Math.floor(lin(f, 4, d * 0.5) * 14); return (<Stage d={d} cam={[960, 640, 1, 960, 600, 1.08]}><Bg v="parch" /><Ground col="#c7b07a" y={860} /><Hut x={330} y={900} s={1.1} smoke={false} /><Manor x={1560} y={900} s={0.9} />
@@ -98,7 +100,7 @@ export const N: Record<number, C> = {
       <Bean x={360 + Math.min(2, t) * 600} y={560} s={0.35} walk seed={2} /></Stage>); },
   7: ({ d }) => { const f = useCurrentFrame(); const x = 200 + lin(f, 0, d) * 900; return (<Stage d={d} cam={[x + 300, 700, 1.3, x + 300, 700, 1.3]}><Bg v="sky" /><Clouds /><Hills /><Ground y={760} />
     <Bean x={x} y={940} s={0.9} age="kid" walk prop="stick" seed={4} />
-    {[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${x + 260 + i * 150} ${900 + (i % 2) * 40 - Math.abs(osc(f, 10, 8, i * 5))})`}><ellipse rx={56} ry={36} fill="#fff" stroke={P.ink} strokeWidth={5} /><path d={`M40 -12 Q70 -70 ${62 + osc(f, 10, 6, i)} -86`} stroke={P.ink} strokeWidth={14} fill="none" strokeLinecap="round" /><path d="M62 -86 L86 -82" stroke="#e2a03c" strokeWidth={10} strokeLinecap="round" /></g>)}</Stage>); },
+    {[0, 1, 2, 3].map((i) => <Goose key={i} x={x + 260 + i * 150} y={880 + (i % 2) * 40} s={0.9} seed={i} />)}<Water y={1000} h={90} /><Spruce x={1700} y={780} s={1} seed={2} /><Birch x={150} y={790} seed={5} /></Stage>); },
   8: ({ d }) => { const c = cuts(d, 3); const f = useCurrentFrame(); return <Shots flash shots={[
     [c[0], <Stage d={c[1]} cam={[900, 700, 1.4, 960, 700, 1.5]}><Fields /><Bean x={800} y={980} s={0.9} age="kid" mood="angry" prop="stick" />{[0, 1, 2].map((i) => <path key={i} d={`M${1000 + i * 90 + f * 6} ${400 - i * 40 - f * 2} q20 -16 40 0 q20 -16 40 0`} stroke={P.ink} strokeWidth={6} fill="none" />)}</Stage>],
     [c[1], <Stage d={c[2]} start={c[1]} cam={[600, 700, 1.3, 1300, 700, 1.3]}><Bg v="sky" /><Clouds /><Ground y={780} /><Bean x={500 + (f - c[1]) * 9} y={960} s={0.9} age="kid" walk mood="sad" seed={5} /><g transform={`translate(${620 + (f - c[1]) * 9} ${850})`}><path d="M0 0 H70 L58 70 H12Z" fill="#8a5a33" stroke={P.ink} strokeWidth={6} /></g></Stage>],
@@ -113,7 +115,7 @@ export const N: Record<number, C> = {
     <Slam text="The church takes {1/10}" at={8} y={110} /></>); },
   11: ({ d }) => <TypeCard text="What do you {eat?}" d={d} />,
   12: ({ d }) => { const f = useCurrentFrame(); return (<><Stage d={d} cam={[960, 640, 1, 960, 600, 1.12]}><Bg v="warm" /><Pot x={960} y={720} drop={lin(f, 0, d * 0.7)} /></Stage><Label text="OATS · PEAS · BEANS · CABBAGE" x={960} y={140} color="#f3e6c6" /></>); },
-  13: ({ d }) => (<Stage d={d} cam={[900, 660, 1.1, 1000, 660, 1.25]}><Bg v="sky" /><Clouds /><Hills /><Ground y={780} /><Pig x={1060} y={880} s={0.9} /><g transform="translate(1420 560)"><rect x={-120} y={-56} width={240} height={96} fill="#d9c08c" stroke={P.ink} strokeWidth={7} /><rect x={-7} y={40} width={14} height={140} fill="#6b4a2a" /><text x={0} y={14} fontSize={58} textAnchor="middle" fill={P.ink} style={{ fontFamily: "Fraunces, serif", fontWeight: 900 }}>Agnes</text></g><Bean x={560} y={980} s={0.85} age="kid" mood="happy" seed={8} gestures={[[20, "present"]]} /></Stage>),
+  13: ({ d }) => (<Stage d={d} cam={[900, 660, 1.1, 1000, 660, 1.25]}><Bg v="sky" /><Clouds /><Hills /><Ground y={780} /><Oak x={200} y={790} s={0.9} seed={1} /><Spruce x={1750} y={790} s={1} seed={3} /><Pig x={1060} y={880} s={0.9} /><g transform="translate(1420 560)"><rect x={-120} y={-56} width={240} height={96} fill="#d9c08c" stroke={P.ink} strokeWidth={7} /><rect x={-7} y={40} width={14} height={140} fill="#6b4a2a" /><text x={0} y={14} fontSize={58} textAnchor="middle" fill={P.ink} style={{ fontFamily: "Fraunces, serif", fontWeight: 900 }}>Agnes</text></g><Bean x={560} y={980} s={0.85} age="kid" mood="happy" seed={8} gestures={[[20, "present"]]} /></Stage>),
   14: ({ d }) => { const f = useCurrentFrame(); const c = cuts(d, 2); return (<><Shots flash shots={[
     [0, <Stage d={c[1]} cam={[960, 600, 1.1, 960, 600, 1.2]}><rect width={W} height={1080} fill={["#a9c2c6", "#d8c38a", "#c48a4a", "#9aa8b0"][Math.min(3, Math.floor(lin(f, 0, c[1]) * 4))]} /><Clouds /><Hills /><rect x={0} y={700} width={W} height={380} fill={["#c9a85a", "#d6b45e", "#a8743a", "#c8ccc8"][Math.min(3, Math.floor(lin(f, 0, c[1]) * 4))]} /><Wheat /></Stage>],
     [c[1], <Stage d={d} start={c[1]} cam={[1100, 620, 1.1, 1300, 680, 1.35]}><Bg v="grey" /><Clouds dark /><rect y={680} width={W} height={400} fill="#5d7a86" /><Ship x={700} rats={lin(f, c[1] + 10, d)} /></Stage>]]} />
@@ -162,7 +164,7 @@ export const N: Record<number, C> = {
   47: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[1385, 400, 2.2, 1300, 500, 1.6]}><HutInterior doctor={1 - lin(f, 0, d * 0.8)}><Cradle x={1180} y={900} /></HutInterior></Stage>); },
   48: ({ d }) => (<Stage d={d} cam={[960, 700, 1.15, 1000, 700, 1.25]}><HutInterior><Bean x={1180} y={990} s={1.15} age="old" mood="sleep" react={false} /></HutInterior></Stage>),
   49: ({ d }) => (<><Stage d={d} cam={[960, 640, 1, 960, 660, 1.1]}><Bg v="warm" /><g transform="translate(960 680) scale(3)"><ellipse cx={0} cy={40} rx={80} ry={30} fill="#8a5a33" stroke={P.ink} strokeWidth={3} /><ellipse cx={-62} cy={30} rx={30} ry={22} fill={P.skin} stroke={P.ink} strokeWidth={3} /><ellipse cx={62} cy={30} rx={30} ry={22} fill={P.skin} stroke={P.ink} strokeWidth={3} /><path d="M-80 24 q10 -6 22 0 M-78 36 q10 -6 24 0 M54 24 q10 -6 22 0 M52 36 q10 -6 24 0" stroke="#b8907a" strokeWidth={2} fill="none" /></g></Stage><Slam text="{40} harvests" at={Math.round(d * 0.4)} y={120} size={140} /></>),
-  50: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[960, 640, 1.05, 1100, 640, 1.12]}><Bg v="sky" /><Clouds /><Ground y={800} /><Hut x={260} y={900} s={0.9} /><Manor x={1640} y={900} s={0.85} /><Cow x={700 + lin(f, 0, d) * 400} y={880} s={0.8} /><Bean x={1130 + lin(f, 0, d) * 400} y={1000} s={0.85} acc="hat" hood="#5a5a7a" walk mood="smug" seed={3} /><Scroll x={960} y={360} w={760} h={300} title="HERIOT" sub="the lord takes your best beast" seal={false} open={prog(f, d * 0.4, d * 0.6)} /></Stage>); },
+  50: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[960, 640, 1.05, 1100, 640, 1.12]}><Bg v="sky" /><Clouds /><Ground y={800} /><Hut x={260} y={900} s={0.9} /><Manor x={1640} y={900} s={0.85} /><Cow x={700 + lin(f, 0, d) * 400} y={880} s={0.8} walk /><Bean x={1130 + lin(f, 0, d) * 400} y={1000} s={0.85} acc="hat" hood="#5a5a7a" walk mood="smug" seed={3} /><Scroll x={960} y={360} w={760} h={300} title="HERIOT" sub="the lord takes your best beast" seal={false} open={prog(f, d * 0.4, d * 0.6)} /></Stage>); },
   51: ({ d }) => (<Stage d={d} cam={[960, 560, 1, 1180, 760, 1.6]}><HutInterior win="dawn"><Cradle x={1180} y={900} mood="sleep" /></HutInterior></Stage>),
   52: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[960, 600, 1.15, 980, 600, 1.25]}><HutInterior win="dawn"><Cradle x={1180} y={900} /><g opacity={lin(f, 4, 20)}>{Array.from({ length: 5 }, (_, i) => <rect key={i} x={560 + i * 120} y={300 - osc(f, 40, 6, i * 9)} width={100} height={150} fill="#d8bd7a" stroke={P.ink} strokeWidth={5} />)}<Coin x={480} y={380} /><Coin x={1200} y={380} spin={9} /></g></HutInterior></Stage>); },
   53: ({ d }) => (<Stage d={d} cam={[960, 640, 1.2, 960, 640, 1.1]}><HutInterior win="dawn" fireX={760}><Cradle x={1240} y={900} /></HutInterior></Stage>),
@@ -203,6 +205,6 @@ export const SK: Record<string, C> = {
   skitMarch: (p) => <Skit {...p} bg={<><Bg v="dusk" /><Hills col="#6a5a4a" /><Ground col="#5a4a3a" y={850} /></>} L={{ id: "neighbor", x: 600, y: 1010, s: 1.25, hood: "#4a6a5a", mood: "angry", prop: "torch" }} R={you(1300, { mood: "sad" })}
     act={[["angry", "hold", "scared", "cover"], ["sad", "present", "sad"]]} end={["L", "sad"]}
     extra={<><Bean x={1580} y={1000} s={0.5} age="kid" mood="scared" seed={2} react={false} /><Bean x={1700} y={1000} s={0.5} age="kid" seed={3} mood="sad" react={false} /></>} />,
-  skitHeriot: (p) => <Skit {...p} bg={<><Bg v="grey" /><Ground col="#8a8a6a" y={850} /><Cow x={1450} y={900} s={0.7} /></>} L={{ id: "steward", x: 700, y: 1010, s: 1.3, acc: "hat", hood: "#5a5a7a", mood: "sad" }} R={{ id: "nobody", x: 2600, y: 1010 }}
+  skitHeriot: (p) => <Skit {...p} bg={<><Bg v="grey" /><Ground col="#8a8a6a" y={850} /><Cow x={1450} y={900} s={0.7} walk={false} /></>} L={{ id: "steward", x: 700, y: 1010, s: 1.3, acc: "hat", hood: "#5a5a7a", mood: "sad" }} R={{ id: "nobody", x: 2600, y: 1010 }}
     act={[["sad", "cover"], ["smug", "point"]]} />,
 };

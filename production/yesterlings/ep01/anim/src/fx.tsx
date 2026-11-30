@@ -103,7 +103,7 @@ export const Dust: React.FC<{ t: number }> = ({ t }) => {
   const k = t / 16;
   return (<g opacity={1 - k}>
     {[-1, 1].map((side) => [0, 1, 2].map((j) => (
-      <circle key={`${side}${j}`} cx={85 + side * (40 + k * (50 + j * 22))} cy={188 - j * 8 - k * 14} r={(10 - j * 2) * (0.6 + k)} fill="#efe4cf" stroke={P.ink} strokeWidth={2.5} />
+      <circle key={`${side}${j}`} cx={85 + side * (40 + k * (50 + j * 22))} cy={208 - j * 8 - k * 14} r={(10 - j * 2) * (0.6 + k)} fill="#efe4cf" stroke={P.ink} strokeWidth={2.5} />
     )))}
   </g>);
 };
