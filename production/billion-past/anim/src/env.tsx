@@ -1,8 +1,10 @@
 import React from "react";
 import { C, W, H, osc, rnd } from "./lib";
+import { FxDefs } from "./fx";
 
 export const Defs: React.FC = () => (
   <defs>
+    <FxDefs />
     <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#000" stopOpacity={0.35} /></radialGradient>
     <radialGradient id="podGlow" cx="40%" cy="40%" r="70%"><stop offset="0%" stopColor="#fff6c8" /><stop offset="100%" stopColor="#f0a020" stopOpacity={0.6} /></radialGradient>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={C.sky1} /><stop offset="100%" stopColor={C.sky2} /></linearGradient>
@@ -54,20 +56,22 @@ export const Hills: React.FC<{ y: number; color: string; amp?: number; seed?: nu
 };
 export const Mountains: React.FC<{ y: number; color: string; snow?: boolean; seed?: number; h?: number }> = ({ y, color, snow, seed = 0, h = 260 }) => (
   <g>{[...Array(9)].map((_, k) => { const x = k * 250 - 100 + rnd(k + seed) * 80, hh = h * (0.6 + rnd(k + seed + 2) * 0.6), w = 220 + rnd(k) * 120; return (<g key={k}>
-    <path d={`M${x - w} ${y} L${x} ${y - hh} L${x + w} ${y} Z`} fill={color} />
+    <path d={`M${x - w} ${y} L${x} ${y - hh} L${x + w} ${y} Z`} fill={color} /><path d={`M${x} ${y - hh} L${x + w} ${y} L${x + w * 0.15} ${y} Z`} fill="#000" opacity={0.14} /><path d={`M${x} ${y - hh} L${x - w * 0.35} ${y - hh * 0.45} L${x - w * 0.1} ${y - hh * 0.55} Z`} fill="#fff" opacity={0.1} />
     {snow && <path d={`M${x - w * 0.28} ${y - hh * 0.72} L${x} ${y - hh} L${x + w * 0.28} ${y - hh * 0.72} L${x + 20} ${y - hh * 0.66} L${x - 18} ${y - hh * 0.74} Z`} fill="#f4f7fa" />}
   </g>); })}</g>
 );
 export const Tree: React.FC<{ x: number; y: number; s?: number; c?: string; f?: number }> = ({ x, y, s = 1, c = "#6fb24a", f = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${osc(f, 120, 1.2, x)})`}>
     <rect x={-6} y={-150} width={12} height={150} fill="#6b4a32" />
-    <circle cx={0} cy={-170} r={60} fill={c} /><circle cx={-30} cy={-150} r={36} fill={c} opacity={0.9} />
+    <circle cx={6} cy={-160} r={62} fill="#000" opacity={0.12} />
+    <circle cx={0} cy={-170} r={60} fill={c} /><circle cx={-38} cy={-150} r={38} fill={c} /><circle cx={36} cy={-146} r={34} fill={c} />
+    <circle cx={-14} cy={-196} r={30} fill="#fff" opacity={0.12} /><circle cx={24} cy={-140} r={26} fill="#000" opacity={0.1} />
   </g>
 );
 export const Pine: React.FC<{ x: number; y: number; s?: number; c?: string; snow?: boolean }> = ({ x, y, s = 1, c = "#3f6b4a", snow }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x={-8} y={-40} width={16} height={40} fill="#5a3e2a" />
-    {[0, 1, 2].map((k) => <path key={k} d={`M${-70 + k * 14} ${-30 - k * 60} L0 ${-130 - k * 60} L${70 - k * 14} ${-30 - k * 60} Z`} fill={c} />)}
+    {[0, 1, 2].map((k) => <g key={k}><path d={`M${-70 + k * 14} ${-30 - k * 60} L0 ${-130 - k * 60} L${70 - k * 14} ${-30 - k * 60} Z`} fill={c} /><path d={`M0 ${-130 - k * 60} L${70 - k * 14} ${-30 - k * 60} L${10} ${-30 - k * 60} Z`} fill="#000" opacity={0.15} /></g>)}
     {snow && [0, 1, 2].map((k) => <path key={k} d={`M${-30 + k * 6} ${-95 - k * 60} L0 ${-130 - k * 60} L${30 - k * 6} ${-95 - k * 60} Z`} fill="#f2f6f8" />)}
   </g>
 );

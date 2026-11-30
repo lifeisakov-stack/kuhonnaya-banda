@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { C, W, H, lin, pop, prog } from "./lib";
 import { Defs } from "./env";
+import { CamCtx } from "./fx";
 
 export type Lang = "en" | "ru";
 
@@ -18,7 +19,7 @@ export const Stage: React.FC<{ children: React.ReactNode; d: number; cam?: numbe
     <AbsoluteFill>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         <Defs />
-        <g transform={`translate(${W / 2 + sk.x} ${H / 2 + sk.y}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>
+        <g transform={`translate(${W / 2 + sk.x} ${H / 2 + sk.y}) scale(${z}) translate(${-cx} ${-cy})`}><CamCtx.Provider value={{ t }}>{children}</CamCtx.Provider></g>
         <rect width={W} height={H} fill="url(#vig)" />
         <rect width={W} height={H} filter="url(#grain)" />
       </svg>

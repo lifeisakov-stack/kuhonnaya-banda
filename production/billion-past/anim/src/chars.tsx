@@ -73,7 +73,7 @@ export const Hero: React.FC<{ x: number; y: number; s?: number; f: number; face?
             <ellipse rx={big ? 21 : 19} ry={big ? 24 : 22} fill="#fff" />
             <circle cx={lx + 2} cy={ly + 2} r={big ? 6.5 : 8} fill="#111" />
             {lid ? null : null}
-            {(emo === "neutral" && (f + seed * 13) % 400 > 330) && <rect x={-22} y={-26} width={44} height={22} fill="#161616" />}
+            {(emo === "neutral" && (f + seed * 13) % 600 > 585) && <rect x={-22} y={-26} width={44} height={22} fill="#161616" />}
           </g>
         ))}
         {emo === "worried" || emo === "cold" ? (<g stroke="#fff" strokeWidth={4.5} strokeLinecap="round">
