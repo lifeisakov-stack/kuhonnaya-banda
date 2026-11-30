@@ -1,0 +1,149 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
+import { C, FONT, MONO } from "./theme";
+import { useDur } from "./words";
+
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const ease = Easing.bezier(0.16, 1, 0.3, 1);
+
+/** 0→1 progress between two frames with ease-out */
+export const prog = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: ease });
+/** springy pop 0→1 */
+export const pop = (f: number, start: number, dur = 12) =>
+  interpolate(f, [start, start + dur], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.56, 0.64, 1) });
+
+/* ---------------- Backgrounds ---------------- */
+export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string }> = ({ dark = 0, children, tint }) => {
+  const f = useCurrentFrame();
+  const rays = [0, 1, 2, 3, 4, 5, 6];
+  const motes = new Array(46).fill(0).map((_, i) => i);
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${tint ?? C.ocean1} 0%, ${C.ocean2} 55%, ${C.ocean3} 100%)` }}>
+      {rays.map((i) => {
+        const x = 120 + i * 290 + Math.sin(f / 70 + i) * 30;
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: -200, width: 160 + (i % 3) * 60, height: 1500, background: `linear-gradient(180deg, ${C.ray}, rgba(0,0,0,0) 80%)`, rotate: `${18 + (i % 2) * 6}deg`, transformOrigin: "top center", opacity: 0.6 + 0.4 * Math.sin(f / 50 + i * 2) }} />
+        );
+      })}
+      {motes.map((i) => {
+        const x = random(`x${i}`) * 1920;
+        const y0 = random(`y${i}`) * 1080;
+        const s = 2 + random(`s${i}`) * 4;
+        const y = (y0 - f * (0.15 + random(`v${i}`) * 0.4) + 1080 * 4) % 1080;
+        return <div key={i} style={{ position: "absolute", left: x + Math.sin(f / 40 + i) * 8, top: y, width: s, height: s, borderRadius: s, background: "rgba(200,235,245,0.18)" }} />;
+      })}
+      {children}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
+      {dark > 0 && <AbsoluteFill style={{ background: `rgba(2,8,12,${dark})` }} />}
+    </AbsoluteFill>
+  );
+};
+
+export const Dark: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, #10232c 0%, #050c10 75%)" }}>{children}</AbsoluteFill>
+);
+
+export const Paper: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill style={{ background: C.paper }}>
+    {new Array(22).fill(0).map((_, i) => (
+      <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 120 + i * 46, height: 2, background: C.paperLine }} />
+    ))}
+    <div style={{ position: "absolute", left: 170, top: 0, bottom: 0, width: 3, background: "rgba(229,56,59,0.45)" }} />
+    {children}
+  </AbsoluteFill>
+);
+
+/* ---------------- Text ---------------- */
+export const Title: React.FC<{ children: React.ReactNode; at?: number; y?: number; size?: number; color?: string; x?: number; align?: "center" | "left" }> = ({
+  children, at = 0, y = 110, size = 64, color = C.white, x, align = "center",
+}) => {
+  const f = useCurrentFrame();
+  const p = prog(f, at, at + 14);
+  return (
+    <div style={{ position: "absolute", top: y, left: x ?? 0, right: x === undefined ? 0 : undefined, textAlign: align, fontFamily: FONT, fontWeight: 900, fontSize: size, color, letterSpacing: 2, textTransform: "uppercase", opacity: p, translate: `0px ${(1 - p) * 24}px`, textShadow: "0 4px 18px rgba(0,0,0,0.5)" }}>
+      {children}
+    </div>
+  );
+};
+
+export const Label: React.FC<{ children: React.ReactNode; x: number; y: number; at?: number; size?: number; color?: string; bg?: string; center?: boolean }> = ({
+  children, x, y, at = 0, size = 30, color = C.white, bg, center,
+}) => {
+  const f = useCurrentFrame();
+  const p = pop(f, at);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, translate: center ? "-50% -50%" : undefined, fontFamily: FONT, fontWeight: 800, fontSize: size, color, letterSpacing: 1.5, textTransform: "uppercase", opacity: Math.min(1, p * 1.5), scale: `${0.6 + 0.4 * p}`, background: bg, padding: bg ? "8px 18px" : 0, borderRadius: 8, whiteSpace: "nowrap", textShadow: bg ? undefined : "0 3px 12px rgba(0,0,0,0.6)" }}>
+      {children}
+    </div>
+  );
+};
+
+/** Big punch word in the middle, like a kinetic caption */
+export const Punch: React.FC<{ children: React.ReactNode; at?: number; color?: string; size?: number; y?: number }> = ({ children, at = 0, color = C.white, size = 120, y = 540 }) => {
+  const f = useCurrentFrame();
+  const p = pop(f, at, 10);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: y, translate: "0 -50%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, color, letterSpacing: 3, textTransform: "uppercase", opacity: Math.min(1, p * 2), scale: `${1.4 - 0.4 * p}`, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>
+      {children}
+    </div>
+  );
+};
+
+/* ---------------- Positioning helper ---------------- */
+export const At: React.FC<{ x: number; y: number; children: React.ReactNode; rot?: number; flip?: boolean; scale?: number; opacity?: number; z?: number }> = ({ x, y, children, rot = 0, flip, scale = 1, opacity = 1, z }) => (
+  <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", rotate: `${rot}deg`, scale: `${flip ? -scale : scale} ${scale}`, opacity, zIndex: z }}>{children}</div>
+);
+
+/* ---------------- Counter box (top-right) ---------------- */
+export const Counter: React.FC<{ label: string; value: string; at?: number; color?: string; x?: number; y?: number }> = ({ label, value, at = 0, color = C.yellow, x = 1480, y = 60 }) => {
+  const f = useCurrentFrame();
+  const p = pop(f, at);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, padding: "14px 26px", background: "rgba(5,15,20,0.82)", border: `2px solid ${color}55`, borderRadius: 10, opacity: Math.min(1, p * 2), scale: `${0.8 + 0.2 * p}`, minWidth: 300 }}>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 58, color, lineHeight: 1 }}>{value}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 20, color: C.dim, letterSpacing: 3, marginTop: 6 }}>{label}</div>
+    </div>
+  );
+};
+
+/** rolling number */
+export const roll = (f: number, a: number, b: number, from: number, to: number) => Math.round(interpolate(f, [a, b], [from, to], { ...clamp, easing: ease }));
+
+/* ---------------- Card ---------------- */
+export const Card: React.FC<{ x: number; y: number; w: number; h?: number; at?: number; children: React.ReactNode; bg?: string; rot?: number; border?: string }> = ({ x, y, w, h, at = 0, children, bg = "#f4f1ea", rot = 0, border }) => {
+  const f = useCurrentFrame();
+  const p = pop(f, at, 14);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, translate: "-50% -50%", background: bg, borderRadius: 14, boxShadow: "0 20px 60px rgba(0,0,0,0.45)", rotate: `${rot}deg`, opacity: Math.min(1, p * 2), scale: `${0.7 + 0.3 * p}`, border, color: C.ink, fontFamily: FONT, overflow: "hidden" }}>
+      {children}
+    </div>
+  );
+};
+
+/* ---------------- Check / cross marks ---------------- */
+export const Mark: React.FC<{ ok: boolean; size?: number; at?: number }> = ({ ok, size = 46, at = 0 }) => {
+  const f = useCurrentFrame();
+  const p = prog(f, at, at + 10);
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" style={{ verticalAlign: "middle" }}>
+      {ok ? (
+        <path d="M6 21 L16 31 L35 8" stroke={C.green} strokeWidth={6} fill="none" strokeLinecap="round" strokeDasharray={50} strokeDashoffset={50 * (1 - p)} />
+      ) : (
+        <path d="M8 8 L32 32 M32 8 L8 32" stroke={C.red} strokeWidth={6} fill="none" strokeLinecap="round" strokeDasharray={70} strokeDashoffset={70 * (1 - p)} />
+      )}
+    </svg>
+  );
+};
+
+/* ---------------- Camera (slow push) ---------------- */
+export const Cam: React.FC<{ children: React.ReactNode; from?: number; to?: number; ox?: number; oy?: number }> = ({ children, from = 1, to = 1.06, ox = 50, oy = 50 }) => {
+  const f = useCurrentFrame();
+  const durationInFrames = useDur();
+  return (
+    <AbsoluteFill style={{ scale: `${interpolate(f, [0, durationInFrames], [from, to], clamp)}`, transformOrigin: `${ox}% ${oy}%` }}>{children}</AbsoluteFill>
+  );
+};
+
+/** linear movement helper for swimming */
+export const lerp = (f: number, a: number, b: number, from: number, to: number, e = true) =>
+  interpolate(f, [a, b], [from, to], e ? { ...clamp, easing: Easing.inOut(Easing.cubic) } : clamp);
