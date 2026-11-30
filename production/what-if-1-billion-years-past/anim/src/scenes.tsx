@@ -237,9 +237,9 @@ export const SC: Record<string, Sc> = {
   intro: ({ d, lang }) => { const f = useCurrentFrame(); return (<>
     <Stage d={d} cam={[960, 600, 1.15, 960, 560, 1.0]}><Room f={f} /><path d="M1330 180 L1750 180 L1300 900 L700 900 Z" fill="#cfd6ff" opacity={0.06} /><Particles kind="motes" f={f} n={70} /><Pod x={1260} y={900} s={1.25} f={f} /><Hero x={820} y={905} f={f} s={1.05} look={[1, 0]} emo="awe" /><Robot x={1000} y={600} f={f} /></Stage>
     <Headline l1={T(lang, "WHAT IF YOU TRAVELED", "ЧТО ЕСЛИ ОТПРАВИТЬСЯ")} l2={T(lang, "ONE BILLION YEARS INTO THE PAST?", "НА МИЛЛИАРД ЛЕТ В ПРОШЛОЕ?")} at={8} /></>); },
-  timeline: ({ d }) => { const f = useCurrentFrame(); const t = prog(f, 4, d * 0.8); return (<Stage d={d}><rect width={W} height={H} fill="url(#space)" /><Nebula f={f} /><Stars f={f} />
+  timeline: ({ d, lang }) => { const f = useCurrentFrame(); const t = prog(f, 4, d * 0.8); return (<Stage d={d}><rect width={W} height={H} fill="url(#space)" /><Nebula f={f} /><Stars f={f} />
     <line x1={1700} y1={540} x2={1700 - 1480 * t} y2={540} stroke={C.gold} strokeWidth={6} strokeLinecap="round" />
-    <circle cx={1700} cy={540} r={14} fill="#fff" /><text x={1700} y={600} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={30} fill="#fff">NOW</text>
+    <circle cx={1700} cy={540} r={14} fill="#fff" /><text x={1700} y={600} textAnchor="middle" fontFamily="Oswald" fontWeight={600} fontSize={30} fill="#fff">{T(lang, "NOW", "СЕЙЧАС")}</text>
     <g transform={`translate(${1700 - 1480 * t} 540)`}><path d="M10 -22 L-26 0 L10 22 Z" fill={C.gold} /></g>
     <g transform={`translate(${1700 - 1480 * t} 470) scale(0.35)`}><Pod x={0} y={0} f={f} steam={false} /></g></Stage>); },
   timeline_stops: ({ d, lab }) => { const f = useCurrentFrame(); const stops = ["1K", "10K", "50K", "1M", "66M", "250M", "500M", "1B"]; return (<><Stage d={d}><rect width={W} height={H} fill="url(#space)" /><Nebula f={f} /><Stars f={f} />
@@ -264,7 +264,7 @@ export const SC: Record<string, Sc> = {
     <Pill text={labs(lab)[0]} x={960} y={140} at={14} size={34} /></>); },
   village_night: ({ d }) => { const f = useCurrentFrame(); return (<Stage d={d} cam={[900, 700, 1.3, 900, 700, 1.3]}><VillageSet f={f} night><Hero x={900} y={930} f={f} look={[0, -1]} emo={f > d * 0.6 ? "awe" : "neutral"} /><Robot x={1040} y={650} f={f} /></VillageSet></Stage>); },
   village_stars: ({ d, lab }) => { const f = useCurrentFrame(); return (<><Stage d={d} cam={[960, 700, 1.25, 960, 380, 1.0]}><VillageSet f={f} night><Hero x={900} y={930} f={f} look={[0, -1]} emo="awe" /><Robot x={1040} y={650} f={f} /></VillageSet></Stage><Pill text={labs(lab)[0]} x={960} y={150} at={Math.round(d * 0.4)} /></>); },
-  viking_map: ({ d }) => { const f = useCurrentFrame(); const t = ease(f, 10, d * 0.9); return (<Stage d={d}><rect width={W} height={H} fill="#2a5f93" />
+  viking_map: ({ d, lang }) => { const f = useCurrentFrame(); const t = ease(f, 10, d * 0.9); return (<Stage d={d}><rect width={W} height={H} fill="#2a5f93" />
     <path d="M0 120 L420 80 L560 220 L520 420 L380 600 L260 760 L0 820 Z" fill={C.land} stroke="#5d8f3f" strokeWidth={4} />
     <path d="M700 60 L960 40 L1000 160 L900 300 L780 280 L720 180 Z" fill="#e9f0f2" stroke="#b9c6cc" strokeWidth={4} />
     <path d="M1140 260 L1240 230 L1290 300 L1200 330 Z" fill={C.land} stroke="#5d8f3f" strokeWidth={4} />
@@ -273,8 +273,8 @@ export const SC: Record<string, Sc> = {
     <clipPath id="vk"><rect x={1560 - 1100 * t} y={0} width={1100 * t + 20} height={H} /></clipPath>
     <g transform={`translate(${1560 - 1040 * t} ${300 + 120 * t})`}><path d="M-40 0 Q0 26 40 0 Z" fill="#7a4e2d" /><line x1={0} y1={0} x2={0} y2={-50} stroke="#5a3a24" strokeWidth={4} /><path d="M0 -48 L28 -30 L0 -12 Z" fill="#e8d9b0" /></g>
     <circle cx={520} cy={420} r={12 + osc(f, 20, 4)} fill={C.red} opacity={t > 0.95 ? 1 : 0} />
-    <text x={240} y={300} fontFamily="Oswald" fontWeight={600} fontSize={34} fill="#fff" opacity={0.9}>N. AMERICA</text>
-    <text x={1620} y={420} fontFamily="Oswald" fontWeight={600} fontSize={34} fill="#fff" opacity={0.9}>EUROPE</text></Stage>); },
+    <text x={240} y={300} fontFamily="Oswald" fontWeight={600} fontSize={34} fill="#fff" opacity={0.9}>{T(lang, "N. AMERICA", "СЕВ. АМЕРИКА")}</text>
+    <text x={1620} y={420} fontFamily="Oswald" fontWeight={600} fontSize={34} fill="#fff" opacity={0.9}>{T(lang, "EUROPE", "ЕВРОПА")}</text></Stage>); },
   viking_map2: ({ d, lab }) => { const f = useCurrentFrame(); return (<><Stage d={d} cam={[520, 420, 1.6, 520, 420, 1.8]}><g>
     <rect width={W} height={H} fill="#2a5f93" /><path d="M0 120 L420 80 L560 220 L520 420 L380 600 L260 760 L0 820 Z" fill={C.land} stroke="#5d8f3f" strokeWidth={4} />
     <circle cx={520} cy={420} r={12 + osc(f, 20, 4)} fill={C.red} />

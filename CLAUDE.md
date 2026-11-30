@@ -10,6 +10,8 @@
 4. `packaging-title-thumbnail` — названия, обложки, описание, Shorts.
 5. `storyboard-and-production` — раскадровка, промпты картинок, озвучка, сборка аниматика `assemble.py`.
 
+6. `what-if-time-machine` — готовый конвейер ролика «What If» со стикменом и машиной времени (EN+RU, озвучка, эффекты, рендер). Эталон: `production/what-if-1-billion-years-past/` — «What If You Traveled One Billion Years Into the PAST?».
+
 ## Правила
 - Отвечать пользователю по-русски. Ролики могут быть на EN или RU.
 - Никаких выдуманных фактов, цифр и цитат о реальных людях; источники — в сценарии.
