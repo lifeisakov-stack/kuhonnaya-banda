@@ -1936,9 +1936,9 @@ const S53 = () => {
           <path d="M1060 840 C1100 700 1320 640 1500 690 C1640 720 1700 800 1720 860 Z" fill="#2a2230" />
           <path d="M260 900 C280 800 460 770 560 810 C620 840 640 880 650 910 Z" fill="#2a2230" />
         </svg>
-        <Rig x={1300} y={668} w={190} h={86} filter="brightness(0.6) sepia(0.3)"><Seal w={190} speed={0.15} /></Rig>
-        <Rig x={1480} y={688} w={160} h={72} flip filter="brightness(0.6) sepia(0.3)"><Seal w={160} speed={0.15} phase={1} /></Rig>
-        <Rig x={440} y={790} w={170} h={77} filter="brightness(0.6) sepia(0.3)"><Seal w={170} speed={0.15} phase={2} /></Rig>
+        <Rig x={1300} y={655} w={280} h={126} filter="brightness(0.6) sepia(0.3)"><Seal w={280} speed={0.15} /></Rig>
+        <Rig x={1500} y={680} w={240} h={108} flip filter="brightness(0.6) sepia(0.3)"><Seal w={240} speed={0.15} phase={1} /></Rig>
+        <Rig x={440} y={775} w={250} h={113} filter="brightness(0.6) sepia(0.3)"><Seal w={250} speed={0.15} phase={2} /></Rig>
         {f > fins && [0, 1].map((i) => <div key={i} style={{ opacity: pop(f, fins + i * 6) }}><Fin x={lerp(f, fins, d, 500 + i * 110, 820 + i * 110, false)} y={600} h={46 + i * 8} bend={i ? 14 : -14} color="#120d18" /></div>)}
       </SeaSky>
     </Camera>

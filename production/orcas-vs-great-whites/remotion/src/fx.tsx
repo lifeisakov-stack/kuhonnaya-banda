@@ -95,7 +95,7 @@ export const Trail: React.FC<{ pos: (fr: number) => [number, number]; a: number;
 };
 
 /* ------------------------------------------------------------ blood cloud */
-export const Blood: React.FC<{ x: number; y: number; start: number; size?: number; count?: number; drift?: [number, number]; seed?: string; max?: number }> = ({ x, y, start, size = 260, count = 14, drift = [0.6, -0.3], seed = "bl", max = 0.85 }) => {
+export const Blood: React.FC<{ x: number; y: number; start: number; size?: number; count?: number; drift?: [number, number]; seed?: string; max?: number }> = ({ x, y, start, size = 260, count = 14, drift = [0.6, -0.3], seed = "bl", max = 0.6 }) => {
   const f = useCurrentFrame();
   const k = f - start;
   if (k < 0) return null;
@@ -113,7 +113,7 @@ export const Blood: React.FC<{ x: number; y: number; start: number; size?: numbe
         const by = y + Math.sin(ang) * dist * 0.7 + drift[1] * t;
         const o = max * interpolate(t, [0, 8, 160], [0, 1, 0.35], clamp);
         return (
-          <div key={i} style={{ position: "absolute", left: bx - s / 2, top: by - s / 2, width: s, height: s, borderRadius: "50%", opacity: o, background: "radial-gradient(circle, rgba(185,22,34,0.85) 0%, rgba(160,16,30,0.5) 40%, rgba(130,10,25,0) 70%)" }} />
+          <div key={i} style={{ position: "absolute", left: bx - s / 2, top: by - s / 2, width: s, height: s, borderRadius: "50%", opacity: o, background: "radial-gradient(circle, rgba(170,18,30,0.55) 0%, rgba(150,14,28,0.28) 38%, rgba(130,10,25,0) 68%)" }} />
         );
       })}
     </>
