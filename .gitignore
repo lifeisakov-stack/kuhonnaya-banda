@@ -10,3 +10,4 @@ production/*/audio/
 production/*/remotion/node_modules/
 production/*/*/anim/node_modules/
 production/*/*/anim/out/
+production/*/*/anim/public/*.png
