@@ -4,7 +4,7 @@ import { Hero, Person, Woman, rnd } from '../lib/Person';
 import { Crowd } from '../lib/Crowd';
 import {
   W, H, P, FONT, clamp, ease, Sky, Moon, Buildings, Ground, StreetLamp, Room, Window, Bed, Lamp, TV, Badge, BigText, Counter,
-  Globe, Car, Plane, Spot, Table, Door, Plant,
+  Globe, Car, Plane, Spot, Table, Door, Plant, Road,
 } from '../lib/World';
 
 export type SceneProps = { f: number; d: number };
@@ -131,37 +131,50 @@ const Bedroom: React.FC<{ f: number; day?: boolean; children?: React.ReactNode }
   </g>
 );
 
-const InBed: React.FC<{ f: number; x: number; y: number; eyes?: 'closed' | 'normal' | 'wide'; snore?: boolean }> = ({ f, x, y, eyes = 'closed', snore }) => (
-  <g>
-    <Bed x={x} y={y} />
-    <g transform={`translate(${x + 90} ${y - 90})`}>
-      <polygon points="-30,-6 -50,-34 -12,-24 0,-50 12,-24 50,-34 30,-6" fill="#15131c" transform="rotate(-90) translate(-6 -38)" />
-      <circle r={40} fill="#15131c" />
-      {eyes === 'closed' ? (
-        <>
-          <path d="M 2 -16 q 8 6 16 0" stroke="#fff" strokeWidth={4} fill="none" />
-          <path d="M 2 12 q 8 6 16 0" stroke="#fff" strokeWidth={4} fill="none" />
-        </>
-      ) : (
-        <>
-          <ellipse cx={10} cy={-14} rx={10} ry={11} fill="#fff" />
-          <ellipse cx={10} cy={14} rx={10} ry={11} fill="#fff" />
-          <circle cx={14} cy={-14} r={4} fill="#15131c" />
-          <circle cx={14} cy={14} r={4} fill="#15131c" />
-        </>
-      )}
+// a real person lying in bed: the hero rig rotated onto the pillow, blanket shaped over the body and breathing
+const InBed: React.FC<{ f: number; x: number; y: number; eyes?: 'closed' | 'normal' | 'wide'; snore?: boolean }> = ({ f, x, y, eyes = 'closed', snore }) => {
+  const br = Math.sin(f / 22) * 3; // breathing
+  const awake = eyes !== 'closed';
+  const bx = x;
+  const by = y;
+  return (
+    <g>
+      <Bed x={bx} y={by} noBlanket />
+      {/* head resting on the pillow, slightly tilted, facing the viewer (body is under the blanket) */}
+      <defs>
+        <clipPath id={`bedHead${bx}`}>
+          <circle cx={bx + 100} cy={by - 116} r={64} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#bedHead${bx})`}>
+        <g transform={`translate(${bx + 100} ${by - 112}) rotate(-14)`}>
+          <Hero x={0} y={159} frame={awake ? f : 7} scale={0.62} eyes={eyes} mouth={awake ? (eyes === 'wide' ? 'o' : 'flat') : snore ? 'o' : 'flat'} look={0.3} bob={false} />
+        </g>
+      </g>
+      {/* blanket over the body: shoulder bump, hips, feet; folded hem at the chin; breathing */}
+      <path
+        d={`M ${bx + 132} ${by - 70} Q ${bx + 136} ${by - 112 - br} ${bx + 190} ${by - 112 - br} Q ${bx + 270} ${by - 110 - br * 0.6} ${bx + 320} ${by - 98} Q ${bx + 380} ${by - 90} ${bx + 420} ${by - 100} Q ${bx + 452} ${by - 104} ${bx + 470} ${by - 86} L ${bx + 476} ${by - 30} Q ${bx + 300} ${by - 22} ${bx + 126} ${by - 30} Z`}
+        fill="#3a7f8c"
+      />
+      <path d={`M ${bx + 132} ${by - 70} Q ${bx + 136} ${by - 112 - br} ${bx + 190} ${by - 112 - br} L ${bx + 192} ${by - 30} L ${bx + 126} ${by - 30} Z`} fill="#fff" opacity={0.22} />
+      <path d={`M ${bx + 190} ${by - 112 - br} L ${bx + 192} ${by - 30}`} stroke="#000" strokeOpacity={0.12} strokeWidth={3} />
+      <path d={`M ${bx + 270} ${by - 106} q 18 34 8 72 M ${bx + 390} ${by - 92} q 14 28 6 58`} stroke="#000" strokeOpacity={0.16} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path d={`M ${bx + 200} ${by - 108 - br} Q ${bx + 260} ${by - 114 - br} ${bx + 320} ${by - 100}`} stroke="#fff" strokeOpacity={0.15} strokeWidth={4} fill="none" />
+      {/* arm lying on top of the blanket */}
+      <path d={`M ${bx + 196} ${by - 98 - br} Q ${bx + 226} ${by - 104 - br} ${bx + 252} ${by - 104 - br * 0.8}`} stroke="#d9342a" strokeWidth={14} strokeLinecap="round" fill="none" />
+      <ellipse cx={bx + 262} cy={by - 104 - br * 0.8} rx={11} ry={8.5} fill="#15131c" />
+      {snore &&
+        [0, 1, 2].map((i) => {
+          const k = ((f + i * 20) % 60) / 60;
+          return (
+            <text key={i} x={bx + 130 + k * 120 + Math.sin(k * 6) * 10} y={by - 190 - k * 140} fontFamily={FONT} fontWeight={900} fontSize={40 + k * 30} fill="#fff" opacity={Math.sin(k * Math.PI)}>
+              Z
+            </text>
+          );
+        })}
     </g>
-    {snore &&
-      [0, 1, 2].map((i) => {
-        const k = ((f + i * 20) % 60) / 60;
-        return (
-          <text key={i} x={x + 120 + k * 120} y={y - 150 - k * 140} fontFamily={FONT} fontWeight={900} fontSize={40 + k * 30} fill="#fff" opacity={1 - k}>
-            Z
-          </text>
-        );
-      })}
-  </g>
-);
+  );
+};
 
 export const Wake: React.FC<SceneProps> = ({ f, d }) => {
   const up = f > d * 0.32;
@@ -268,14 +281,11 @@ export const Wedding: React.FC<SceneProps> = ({ f, d }) => {
 // ---------------------------------------------------------------- highway
 export const Highway: React.FC<SceneProps> = ({ f }) => (
   <g>
-    <Sky colors={P.dusk} id="hwSky" />
+    <Sky colors={P.dusk} id="hwSky" frame={f} />
     <circle cx={1500} cy={560} r={120} fill="#ffd39a" opacity={0.6} />
     <path d="M 0 640 Q 300 560 600 620 T 1200 600 T 1920 610 L 1920 700 L 0 700 Z" fill="#6a4a6e" />
     <Ground y={680} color="#b07a5a" />
-    <rect y={760} width={W} height={180} fill="#3c3446" />
-    {Array.from({ length: 12 }).map((_, i) => (
-      <rect key={i} x={((i * 220 - f * 14) % 2640 + 2640) % 2640 - 300} y={846} width={110} height={10} fill="#f2e3a8" />
-    ))}
+    <Road y={760} h={180} frame={f} speed={14} />
     <g transform="translate(1500 680)">
       <rect x={-6} y={-200} width={12} height={200} fill="#2a2638" />
       <rect x={-130} y={-320} width={260} height={130} rx={8} fill="#3f8a5a" stroke="#fff" strokeWidth={5} />

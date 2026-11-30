@@ -78,9 +78,12 @@ export const Governments: React.FC<SceneProps> = ({ f, d }) => {
         const angry = f > d * 0.6;
         return (
           <g key={i}>
-            <rect x={x - 2} y={500} width={6} height={200} fill="#aaa" />
-            <rect x={x + 4} y={500} width={90} height={60} fill={c} />
-            <rect x={x + 4} y={520} width={90} height={18} fill="#fff" opacity={0.6} />
+            {/* national flag on its own stand beside the delegate (not growing out of her head) */}
+            <rect x={x + 78} y={540} width={7} height={420} rx={3} fill="#b9b6c4" />
+            <circle cx={x + 81.5} cy={538} r={7} fill="#e2b453" />
+            <path d={`M ${x + 85} ${548} Q ${x + 130} ${540 + Math.sin(f / 8 + i) * 6} ${x + 175} ${552} L ${x + 175} ${612} Q ${x + 130} ${600 + Math.sin(f / 8 + i) * 6} ${x + 85} ${608} Z`} fill={c} />
+            <path d={`M ${x + 85} ${568} Q ${x + 130} ${560 + Math.sin(f / 8 + i) * 6} ${x + 175} ${572} L ${x + 175} ${588} Q ${x + 130} ${576 + Math.sin(f / 8 + i) * 6} ${x + 85} ${584} Z`} fill="#fff" opacity={0.55} />
+            <rect x={x + 66} y={954} width={31} height={10} rx={3} fill="#7a7788" />
             <Woman seed={110 + i} x={x} y={960} frame={f} shirt="#2a2a38" arms={angry ? 'point' : 'down'} facing={i < 2 ? 1 : -1} eyes={angry ? 'angry' : 'normal'} mouth={angry ? 'o' : 'flat'} />
           </g>
         );
@@ -95,7 +98,7 @@ export const Island: React.FC<SceneProps> = ({ f, d }) => {
   const chart = f > d * 0.55;
   return (
     <g>
-      <Sky colors={['#f2b880', '#e88a6a', '#9a5a7e']} id="islSky" />
+      <Sky colors={['#f2b880', '#e88a6a', '#9a5a7e']} id="islSky" frame={f} />
       <Sun x={1500} y={480} r={110} />
       <rect y={560} width={W} height={520} fill="#3a7fa0" />
       {Array.from({ length: 10 }).map((_, i) => (
@@ -129,7 +132,7 @@ export const Island: React.FC<SceneProps> = ({ f, d }) => {
 // ---------------------------------------------------------------- s34 golden cage
 export const GoldenCage: React.FC<SceneProps> = ({ f, d }) => (
   <g>
-    <Sky colors={['#7fb6c9', '#b7d7d6', '#f1dcc0']} id="cageSky" />
+    <Sky colors={['#7fb6c9', '#b7d7d6', '#f1dcc0']} id="cageSky" frame={f} />
     <Palm x={200} y={700} s={0.9} color="#3f6b4a" frame={f} />
     <Palm x={1750} y={700} s={0.8} color="#3f6b4a" frame={f} />
     <Ground y={700} color="#e9dcc0" />
@@ -344,7 +347,7 @@ export const YearsLater: React.FC<SceneProps> = ({ f, d }) => {
   const year = Math.round(interpolate(f, [6, d * 0.8], [2027, 2031], clamp));
   return (
     <g>
-      <Sky colors={P.day} id="ylSky" />
+      <Sky colors={P.day} id="ylSky" frame={f} />
       <Sun x={1500} y={260} r={80} />
       <rect y={620} width={W} height={460} fill="#4aa0c0" />
       <ellipse cx={960} cy={760} rx={700} ry={140} fill="#e9c98a" />
@@ -370,9 +373,25 @@ const Baby: React.FC<{ x: number; y: number; boy: boolean; f: number; i: number 
     <circle cx={-30} cy={-34} r={17} fill="#15131c" />
     {boy && <polygon points="-46,-44 -48,-60 -38,-50 -32,-64 -26,-50 -16,-58 -14,-44" fill="#15131c" />}
     {!boy && <circle cx={-30} cy={-55} r={7} fill="#15131c" />}
-    <circle cx={-35} cy={-36} r={3.5} fill="#fff" />
-    <circle cx={-25} cy={-36} r={3.5} fill="#fff" opacity={(f + i * 9) % 70 < 4 ? 0 : 1} />
-    <rect x={-18} y={-36} width={68} height={22} rx={11} fill={boy ? '#7fb6e6' : '#f2a0b8'} />
+    <circle cx={-30} cy={-34} r={17} fill="url(#headG)" />
+    {i % 3 === 0 ? (
+      <>
+        <path d="M -38 -36 q 3 3 6 0 M -28 -36 q 3 3 6 0" stroke="#fff" strokeWidth={2} fill="none" strokeLinecap="round" />
+        <circle cx={-30} cy={-26} r={2} fill="#ff8fa0" />
+      </>
+    ) : (
+      <>
+        <ellipse cx={-35} cy={-36} rx={3.6} ry={4.2 * ((f + i * 9) % 80 < 4 ? 0.15 : 1)} fill="#fff" />
+        <ellipse cx={-25} cy={-36} rx={3.6} ry={4.2 * ((f + i * 9) % 80 < 4 ? 0.15 : 1)} fill="#fff" />
+        <circle cx={-34} cy={-35} r={1.6} fill="#15131c" />
+        <circle cx={-24} cy={-35} r={1.6} fill="#15131c" />
+        <path d="M -33 -28 q 3 2.5 6 0" stroke="#fff" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      </>
+    )}
+    <ellipse cx={-40} cy={-30} rx={3} ry={1.8} fill="#ff6f8e" opacity={0.45} />
+    <ellipse cx={-20} cy={-30} rx={3} ry={1.8} fill="#ff6f8e" opacity={0.45} />
+    <rect x={-18} y={-36 - Math.sin(f / 18 + i) * 1.5} width={68} height={22 + Math.sin(f / 18 + i) * 1.5} rx={11} fill={boy ? '#7fb6e6' : '#f2a0b8'} />
+    <rect x={-18} y={-36 - Math.sin(f / 18 + i) * 1.5} width={14} height={22} rx={7} fill="#fff" opacity={0.3} />
     {/* posts in front so the baby reads as being in the crib */}
     <rect x={-62} y={-60} width={8} height={100} rx={2} fill="#c9b8a0" />
     <rect x={54} y={-60} width={8} height={100} rx={2} fill="#c9b8a0" />
@@ -520,7 +539,7 @@ export const Statue: React.FC<SceneProps> = ({ f, d }) => {
   const reveal = ease(f, d * 0.25, d * 0.5);
   return (
     <g>
-      <Sky colors={['#3a2f5c', '#c96a6e', '#f2b880']} id="stSky" />
+      <Sky colors={['#3a2f5c', '#c96a6e', '#f2b880']} id="stSky" frame={f} />
       <Buildings y={880} color="#4a3a6a" seed={60} lit={0.35} />
       <g transform={`translate(960 ${880 - 40 * (1 - reveal)})`} opacity={0.3 + 0.7 * reveal}>
         <rect x={-200} y={-120} width={400} height={120} fill="#8a7a6a" />

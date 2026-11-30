@@ -6,18 +6,19 @@ import {
   W, H, P, FONT, clamp, ease, Sky, Moon, Buildings, Ground, StreetLamp, Room, Window, Lamp, TV, Badge, BigText, Counter,
   Car, Spot, Table, Door, Plant, fmt,
 } from '../lib/World';
-import { Hud } from '../lib/World';
+import { Hud, Road } from '../lib/World';
 import type { SceneProps } from './A';
 
-const Worker: React.FC<{ x: number; y: number; s?: number; color?: string; op?: number; helmet?: string }> = ({ x, y, s = 1, color = '#d9d4c8', op = 1, helmet = '#f5b82e' }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={op}>
-    <rect x={-22} y={-90} width={44} height={60} rx={12} fill={color} />
-    <circle cx={0} cy={-115} r={26} fill="#15131c" />
-    <path d="M -30 -118 Q 0 -160 30 -118 Z" fill={helmet} />
-    <rect x={-16} y={-30} width={10} height={32} fill="#15131c" />
-    <rect x={6} y={-30} width={10} height={32} fill="#15131c" />
-  </g>
-);
+// worker = full character rig with a hard hat and vest stripe (was a flat icon)
+const Worker: React.FC<{ x: number; y: number; s?: number; color?: string; op?: number; helmet?: string; f?: number; seed?: number }> = ({ x, y, s = 1, color = '#d9d4c8', op = 1, helmet = '#f5b82e', f = 0, seed = 0 }) => {
+  const woman = color === '#e89a6a';
+  return (
+    <g opacity={op}>
+      <Person x={x} y={y} frame={f} scale={s * 0.42} shirt={color} pants={woman ? '#3a2f3f' : '#2f3a5a'} helmet={helmet} hair={woman ? 'pony' : 'none'} hairTint={woman ? '#5a3420' : undefined} phase={seed} blush={woman} mouth="smile" />
+      <rect x={x - 13 * s} y={y - 92 * s * 0.42 * 1.25 - 6 * s} width={26 * s} height={4 * s} rx={2} fill="#e9f06a" opacity={0.85} />
+    </g>
+  );
+};
 
 // ---------------------------------------------------------------- s14 workforce
 export const Workforce: React.FC<SceneProps> = ({ f, d }) => {
@@ -32,7 +33,7 @@ export const Workforce: React.FC<SceneProps> = ({ f, d }) => {
         const r = Math.floor(i / cols);
         const male = rnd(i * 7) < 0.6;
         const k = male ? 1 - ease(f, d * 0.35 + rnd(i) * d * 0.3, d * 0.35 + rnd(i) * d * 0.3 + 8) : 1;
-        return <Worker key={i} x={380 + c * 130} y={380 + r * 165} s={0.95} color={male ? '#7ea6d9' : '#e89a6a'} op={0.15 + 0.85 * k} helmet={male ? '#f5b82e' : '#f5b82e'} />;
+        return <Worker key={i} x={380 + c * 130} y={380 + r * 165} s={0.95} color={male ? '#7ea6d9' : '#e89a6a'} op={0.15 + 0.85 * k} helmet={male ? '#f5b82e' : '#f5b82e'} f={f} seed={i} />;
       })}
       <Counter x={960} y={120} title="WORKFORCE GONE" from={0} to={60} suffix="%" frame={f} start={d * 0.35} dur={d * 0.35} color="#e2453a" />
     </g>
@@ -45,7 +46,7 @@ export const PowerGrid: React.FC<SceneProps> = ({ f, d }) => {
   const flash = (f % 50 < 3 && f > d * 0.5) ? 1 : 0;
   return (
     <g>
-      <Sky colors={['#1a1a33', '#2a2a4a', '#3a3354']} id="pgSky" />
+      <Sky colors={['#1a1a33', '#2a2a4a', '#3a3354']} id="pgSky" frame={f} />
       {flash > 0 && <rect width={W} height={H} fill="#fff" opacity={0.25} />}
       {flash > 0 && <path d="M 1500 0 L 1440 200 L 1500 210 L 1420 420" stroke="#fff" strokeWidth={8} fill="none" />}
       <Buildings y={820} color="#262440" seed={12} lit={0.55 * (1 - off)} />
@@ -78,7 +79,7 @@ export const NineOfTen: React.FC<SceneProps> = ({ f, d }) => {
       <BigText x={960} y={230} text="9 OF 10" frame={f} start={2} size={160} color="#f5b82e" />
       {Array.from({ length: 10 }).map((_, i) => {
         const k = i < 9 ? 1 - ease(f, d * 0.3 + i * 4, d * 0.3 + i * 4 + 8) : 1;
-        return <Worker key={i} x={330 + i * 140} y={760} s={1.3} color={i < 9 ? '#7ea6d9' : '#e89a6a'} op={0.12 + 0.88 * k} />;
+        return <Worker key={i} x={330 + i * 140} y={760} s={1.3} color={i < 9 ? '#7ea6d9' : '#e89a6a'} op={0.12 + 0.88 * k} f={f} seed={i} />;
       })}
       <Badge x={960} y={900} title={labels[li]} frame={f} start={0} />
     </g>
@@ -147,10 +148,10 @@ export const Recovery: React.FC<SceneProps> = ({ f, d }) => {
   const on = ease(f, 6, d * 0.4);
   return (
     <g>
-      <Sky colors={P.dusk} id="recSky" />
+      <Sky colors={P.dusk} id="recSky" frame={f} />
       <Buildings y={760} color="#3b3157" seed={21} lit={0.6 * on} />
       <Ground y={760} color="#4a3f5e" />
-      <rect y={820} width={W} height={160} fill="#3c3446" />
+      <Road y={820} h={160} frame={f} speed={10} />
       <Car x={((f * 8) % 2600) - 400} y={920} truck color="#d9a441" />
       <Car x={((f * 11 + 1000) % 2600) - 400} y={960} color="#4fa3a5" />
       <Badge x={960} y={110} title="6 MONTHS LATER" frame={f} start={4} />
@@ -387,7 +388,7 @@ export const Fame: React.FC<SceneProps> = ({ f, d }) => {
   const cult = f > d * 0.62;
   return !cult ? (
     <g>
-      <Sky colors={P.nightSky} id="fameSky" />
+      <Sky colors={P.nightSky} id="fameSky" frame={f} />
       <Buildings y={880} color="#3b3157" seed={31} lit={0.5} />
       <Ground y={880} color="#4a3f5e" />
       <rect x={560} y={160} width={800} height={460} fill="#1c1a28" />
