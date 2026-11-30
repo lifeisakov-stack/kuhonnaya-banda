@@ -15,6 +15,6 @@ for ((s=0; s<TOTAL; s+=STEP)); do
   done
   echo "chunk $s-$e done"
 done
-npx remotion render out/bundle LastMan out/audio.wav --codec=wav --browser-executable=/opt/pw-browsers/chromium --log=error
+python3 scripts/mix_audio.py
 ffmpeg -loglevel error -y -f concat -safe 0 -i out/chunks/list.txt -i out/audio.wav -c:v copy -c:a aac -b:a 192k -shortest out/last_man_raw.mp4
 echo RENDER_OK
