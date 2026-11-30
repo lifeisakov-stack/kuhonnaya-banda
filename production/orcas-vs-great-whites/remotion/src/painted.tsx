@@ -10,7 +10,7 @@ const GEO: Record<string, Geo> = {
   orca: { x0: 92, x1: 394, waves: 0.55, head: 0.12, vbW: 400, vbH: 220, spriteH: 935, tmul: 1 },
   seal: { x0: 30, x1: 196, waves: 0.5, head: 0.12, vbW: 200, vbH: 90, spriteH: 765, tmul: 1.4 },
 };
-const SPR_W = 1700, CAN_W = 2048, CAN_H = 1152, STRIPS = 40;
+const SPR_W = 1700, CAN_W = 2048, CAN_H = 1152, STRIPS = 64;
 
 const Warp: React.FC<{ src: string; g: Geo; w: number; speed: number; phase: number; amp: number; filter?: string }> = ({ src, g, w, speed, phase, amp, filter }) => {
   const f = useCurrentFrame();

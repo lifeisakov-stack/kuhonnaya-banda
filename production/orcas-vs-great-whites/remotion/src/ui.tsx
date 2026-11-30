@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import { SceneIdx } from "./sceneCtx";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT, MONO } from "./theme";
 import { Caustics, Rays, School, Snow, Vignette } from "./fx";
@@ -16,11 +17,11 @@ export const pop = (f: number, start: number, dur = 12) =>
 
 /* ---------------- Backgrounds ---------------- */
 /** painted background plate with slow drift (Ken Burns) + parallax */
-export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: number; blur?: number; drift?: number }> = ({ name, px = 0, zoom = 1.08, dim = 0, blur = 0, drift = 1 }) => {
+export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: number; blur?: number; drift?: number; oy?: number }> = ({ name, px = 0, zoom = 1.08, dim = 0, blur = 0, drift = 1, oy = 0 }) => {
   const f = useCurrentFrame();
   const s = zoom + f * 0.00012 * drift;
   const dx = Math.sin(f / 240) * 18 * drift - px * 0.15;
-  const dy = Math.cos(f / 300) * 10 * drift;
+  const dy = Math.cos(f / 300) * 10 * drift + oy;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Img src={staticFile(`gen/plates/${name}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${dx}px, ${dy}px) scale(${s})`, filter: `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})` }} />
@@ -29,7 +30,9 @@ export const Plate: React.FC<{ name: string; px?: number; zoom?: number; dim?: n
 };
 
 export const Ocean: React.FC<{ dark?: number; children?: React.ReactNode; tint?: string; surface?: number | false; floor?: number | false; school?: boolean; rays?: number; px?: number; plate?: string }> = ({ dark = 0, children, surface = false, floor = false, school = true, rays = 1, px = 0, plate }) => {
-  const name = plate ?? (surface !== false ? "uw_surface" : floor !== false ? "uw_reef" : "uw_open");
+  const idx = useContext(SceneIdx);
+  const pool = ["uw_open", "uw_alt", "uw_reef", "uw_surface"];
+  const name = plate ?? (surface !== false ? "uw_surface" : floor !== false ? "uw_reef" : pool[(idx * 7) % pool.length]);
   return (
     <AbsoluteFill style={{ background: "#062433", overflow: "hidden" }}>
       <Plate name={name} px={px} />

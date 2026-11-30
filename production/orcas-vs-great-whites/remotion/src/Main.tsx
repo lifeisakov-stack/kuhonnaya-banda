@@ -8,6 +8,7 @@ import { WordsProvider, Word } from "./words";
 import { clamp } from "./ui";
 import { Grain, noise } from "./fx";
 import "./fonts";
+import { SceneIdx } from "./sceneCtx";
 
 export type Line = { i: number; start: number; dur: number; audio?: string; words: Word[] };
 export const TL = timeline as { fps: number; total: number; lines: Line[]; music?: string };
@@ -33,9 +34,9 @@ export const Main: React.FC = () => {
         const Scene = OVERRIDES[l.i] ?? SCENES[l.i];
         return (
           <Sequence key={l.i} from={l.start} durationInFrames={l.dur} name={`L${l.i}`}>
-            <WordsProvider words={l.words} dur={l.dur}>
+            <SceneIdx.Provider value={l.i}><WordsProvider words={l.words} dur={l.dur}>
               <FadeIn><Scene /></FadeIn>
-            </WordsProvider>
+            </WordsProvider></SceneIdx.Provider>
             {l.audio && <Audio src={staticFile(l.audio)} />}
           </Sequence>
         );

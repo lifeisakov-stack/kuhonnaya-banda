@@ -159,14 +159,6 @@ const Tag: React.FC<{
 
 /* ================================================================== S0 — night beach, the carcass */
 const NightSea: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
-  const f = useCurrentFrame();
-  const wash = (Math.sin(f / 50) + 1) / 2;
-  const edge = (y: number, amp: number, ph: number) => {
-    let d = `M-60 ${y}`;
-    for (let k = 0; k <= 32; k++) d += ` L${-60 + k * 64} ${(y + Math.sin(k * 0.9 + f / 18 + ph) * amp + Math.sin(k * 0.37 - f / 27) * amp * 1.6).toFixed(1)}`;
-    return d;
-  };
-  const yW = 770 + wash * 120;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#050b14" }}>
       <Plate name="beach_night" drift={0.5} />
@@ -1591,7 +1583,7 @@ const S35 = () => {
           <Shock x={1250} y={500} at={fin} />
         </Ocean>
       </Camera>
-      <Flash at={fin} max={0.8} />
+      <Flash at={fin} max={0.45} />
       <div
         style={{
           position: "absolute",
@@ -1741,12 +1733,12 @@ const S51 = () => {
 
 
 /* ================================================================== above-water set */
-const SeaSky: React.FC<{ mood?: "day" | "sunset"; horizon?: number; plate?: string; children?: React.ReactNode }> = ({ mood = "day", horizon = 520, plate, children }) => {
+const SeaSky: React.FC<{ mood?: "day" | "sunset"; horizon?: number; plate?: string; zoom?: number; oy?: number; children?: React.ReactNode }> = ({ mood = "day", horizon = 520, plate, zoom, oy, children }) => {
   const f = useCurrentFrame();
   const sunset = mood === "sunset";
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <Plate name={plate ?? (sunset ? "beach_sunset" : "sea_day")} drift={0.6} />
+      <Plate name={plate ?? (sunset ? "beach_sunset" : "sea_day")} drift={0.6} zoom={zoom} oy={oy} />
       {new Array(40).fill(0).map((_, i) => {
         const y = horizon + 20 + random(`wy${i}`) * (1080 - horizon - 40);
         const x = ((random(`wx${i}`) * 2100 + f * (0.4 + (y - horizon) / 900)) % 2100) - 90;
@@ -1771,9 +1763,9 @@ const S17 = () => {
   const { f, d } = useD();
   return (
     <Camera keys={[[0, 1.0, 960, 540], [d, 1.12, 1000, 520]]}>
-      <SeaSky horizon={690}>
-        <Rig x={lerp(f, 0, d, 700, 1000, false)} y={500 + Math.sin(f / 15) * 6} w={560} h={224} rot={Math.sin(f / 20) * 2}><Boat w={560} /></Rig>
-        {[0, 1].map((i) => <Fin key={i} x={lerp(f, 0, d, 1500 + i * 160, 1150 + i * 160, false)} y={640 + i * 40} h={70 + i * 20} />)}
+      <SeaSky horizon={700} plate="sea_coast">
+        <Rig x={lerp(f, 0, d, 700, 1000, false)} y={790 + Math.sin(f / 15) * 6} w={420} h={168} rot={Math.sin(f / 20) * 2}><Boat w={420} /></Rig>
+        {[0, 1].map((i) => <Fin key={i} x={lerp(f, 0, d, 1500 + i * 160, 1150 + i * 160, false)} y={900 + i * 60} h={60 + i * 20} />)}
       </SeaSky>
       <Viewfinder />
     </Camera>
@@ -1800,9 +1792,9 @@ const S53 = () => {
   return (
     <Camera keys={[[0, 1.1, 900, 600], [d, 1.0, 960, 540]]}>
       <SeaSky mood="sunset" horizon={560}>
-        <Rig x={1300} y={655} w={280} h={126} filter="brightness(0.6) sepia(0.3)"><Seal w={280} speed={0.15} /></Rig>
-        <Rig x={1500} y={680} w={240} h={108} flip filter="brightness(0.6) sepia(0.3)"><Seal w={240} speed={0.15} phase={1} /></Rig>
-        <Rig x={440} y={775} w={250} h={113} filter="brightness(0.6) sepia(0.3)"><Seal w={250} speed={0.15} phase={2} /></Rig>
+        <Rig x={1080} y={808} w={200} h={90} filter="brightness(0.8) sepia(0.35) saturate(0.9)"><Seal w={280} speed={0.15} /></Rig>
+        <Rig x={1700} y={582} w={240} h={108} flip filter="brightness(0.8) sepia(0.35) saturate(0.9)"><Seal w={240} speed={0.15} phase={1} /></Rig>
+        <Rig x={540} y={600} w={220} h={99} filter="brightness(0.8) sepia(0.35) saturate(0.9)"><Seal w={220} speed={0.15} phase={2} /></Rig>
         {f > fins && [0, 1].map((i) => <div key={i} style={{ opacity: pop(f, fins + i * 6) }}><Fin x={lerp(f, fins, d, 500 + i * 110, 820 + i * 110, false)} y={600} h={46 + i * 8} bend={i ? 14 : -14} color="#120d18" /></div>)}
       </SeaSky>
     </Camera>
