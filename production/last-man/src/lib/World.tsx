@@ -223,6 +223,21 @@ export const Palm: React.FC<{ x: number; y: number; s?: number; color?: string; 
   </g>
 );
 
+// ---------- camera context: HUD elements cancel the camera so they stay screen-fixed
+export type Cam = { cx: number; cy: number; z: number };
+export const CamCtx = React.createContext<Cam>({ cx: W / 2, cy: H / 2, z: 1 });
+export const Hud: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const c = React.useContext(CamCtx);
+  return <g transform={`translate(${c.cx} ${c.cy}) scale(${1 / c.z}) translate(${-W / 2} ${-H / 2})`}>{children}</g>;
+};
+
+// spring-ish slam: 0 -> overshoot -> 1
+export const slam = (f: number, start: number, dur = 14) => {
+  const k = interpolate(f, [start, start + dur], [0, 1], clamp);
+  if (k <= 0) return 0;
+  return 1 + Math.exp(-k * 6) * Math.cos(k * 11) * -0.35 * (k < 1 ? 1 : 0) + 0 * k;
+};
+
 // ---------- UI
 export const Badge: React.FC<{ x: number; y: number; title: string; value?: string; frame: number; start?: number; color?: string; scale?: number; anchor?: 'middle' | 'start' }> = ({
   x,
@@ -231,26 +246,41 @@ export const Badge: React.FC<{ x: number; y: number; title: string; value?: stri
   value,
   frame,
   start = 0,
-  color = '#e8673a',
+  color = '#ff6a3d',
   scale = 1,
 }) => {
-  const k = ease(frame, start, start + 12);
+  const k = ease(frame, start, start + 8);
   if (k <= 0) return null;
-  const w = Math.max(title.length * 15 + 60, (value?.length ?? 0) * 34 + 60);
-  const h = value ? 120 : 64;
+  const s = slam(frame, start, 16);
+  const w = Math.max(title.length * 17 + 80, (value?.length ?? 0) * 40 + 80);
+  const h = value ? 140 : 72;
+  const shine = interpolate(frame, [start + 6, start + 26], [-w, w * 1.5], clamp);
+  const id = `bc${Math.round(x)}${Math.round(y)}${title.length}`;
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale * (0.6 + 0.4 * k)})`} opacity={k}>
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="#1c1a28" opacity={0.92} />
-      <rect x={-w / 2} y={-h / 2} width={w} height={8} rx={4} fill={color} />
-      <text x={0} y={value ? -12 : 10} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={24} fill={value ? '#cfc8e0' : '#fff'} letterSpacing={2}>
-        {title}
-      </text>
-      {value && (
-        <text x={0} y={40} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill={color}>
-          {value}
+    <Hud>
+      <g transform={`translate(${x} ${y}) scale(${scale * (0.4 + 0.6 * s)}) rotate(${(1 - k) * -6})`} opacity={Math.min(1, k * 1.5)}>
+        <defs>
+          <clipPath id={id}>
+            <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} />
+          </clipPath>
+        </defs>
+        <rect x={-w / 2 + 6} y={-h / 2 + 10} width={w} height={h} rx={16} fill="#000" opacity={0.35} />
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill="#14121d" opacity={0.94} />
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill="none" stroke={color} strokeOpacity={0.55} strokeWidth={3} />
+        <g clipPath={`url(#${id})`}>
+          <rect x={-w / 2} y={-h / 2} width={w} height={9} fill={color} />
+          <rect x={shine} y={-h} width={60} height={h * 2} fill="#fff" opacity={0.12} transform="skewX(-20)" />
+        </g>
+        <text x={0} y={value ? -14 : 12} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={27} fill={value ? '#cfc8e0' : '#fff'} letterSpacing={3}>
+          {title}
         </text>
-      )}
-    </g>
+        {value && (
+          <text x={0} y={46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={62} fill={color} style={{ filter: `drop-shadow(0 0 12px ${color}88)` }}>
+            {value}
+          </text>
+        )}
+      </g>
+    </Hud>
   );
 };
 
@@ -262,28 +292,29 @@ export const BigText: React.FC<{ x: number; y: number; text: string; frame: numb
   start = 0,
   size = 110,
   color = '#fff',
-  stroke = true,
 }) => {
-  const k = ease(frame, start, start + 10);
+  const k = ease(frame, start, start + 6);
   if (k <= 0) return null;
+  const s = slam(frame, start, 14);
+  const big = 1.9 - 0.9 * Math.min(1, (frame - start) / 6);
+  const shake = frame - start < 10 ? Math.sin(frame * 3.3) * (10 - (frame - start)) * 1.2 : 0;
+  const common = { textAnchor: 'middle' as const, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: 3 };
   return (
-    <g transform={`translate(${x} ${y}) scale(${0.7 + 0.3 * k})`} opacity={k}>
-      <text
-        x={0}
-        y={0}
-        textAnchor="middle"
-        fontFamily={FONT}
-        fontWeight={900}
-        fontSize={size}
-        fill={color}
-        stroke={stroke ? '#1c1a28' : 'none'}
-        strokeWidth={stroke ? size * 0.12 : 0}
-        paintOrder="stroke"
-        letterSpacing={2}
-      >
-        {text}
-      </text>
-    </g>
+    <Hud>
+      <g transform={`translate(${x + shake} ${y}) scale(${Math.max(s, 0.01) * (frame - start < 6 ? big : 1)})`} opacity={k}>
+        {[10, 8, 6, 4, 2].map((o) => (
+          <text key={o} x={o * 0.6} y={o} {...common} fill="#0d0b14" opacity={0.9}>
+            {text}
+          </text>
+        ))}
+        <text x={0} y={0} {...common} fill={color} stroke="#0d0b14" strokeWidth={size * 0.06} paintOrder="stroke" style={{ filter: `drop-shadow(0 0 18px ${color}66)` }}>
+          {text}
+        </text>
+        <text x={0} y={-size * 0.04} {...common} fill="#fff" opacity={0.18} style={{ clipPath: 'inset(0 0 55% 0)' }}>
+          {text}
+        </text>
+      </g>
+    </Hud>
   );
 };
 
@@ -403,4 +434,37 @@ export const Plane: React.FC<{ x: number; y: number; s?: number; rot?: number }>
     ))}
     <path d="M 200 -22 Q 236 -16 242 0 L 200 0 Z" fill="#20314a" />
   </g>
+);
+
+// shared gradients used by characters and FX (identical in every scene svg)
+export const GlobalDefs: React.FC = () => (
+  <defs>
+    <radialGradient id="eyeG" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0.6" stopColor="#ffffff" />
+      <stop offset="1" stopColor="#d6dbe8" />
+    </radialGradient>
+    <linearGradient id="heartG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#ff8fb0" />
+      <stop offset="1" stopColor="#ff3d6e" />
+    </linearGradient>
+    <radialGradient id="headG" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stopColor="#4a4560" stopOpacity={0.45} />
+      <stop offset="0.55" stopColor="#15131c" stopOpacity={0} />
+      <stop offset="1" stopColor="#000" stopOpacity={0.5} />
+    </radialGradient>
+    <linearGradient id="shadeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#fff" stopOpacity={0.12} />
+      <stop offset="0.45" stopColor="#000" stopOpacity={0} />
+      <stop offset="1" stopColor="#000" stopOpacity={0.32} />
+    </linearGradient>
+    <radialGradient id="dustG">
+      <stop offset="0" stopColor="#c9b8e6" stopOpacity={0.6} />
+      <stop offset="1" stopColor="#c9b8e6" stopOpacity={0} />
+    </radialGradient>
+    <linearGradient id="rimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#000" stopOpacity={0.18} />
+      <stop offset="0.7" stopColor="#000" stopOpacity={0} />
+      <stop offset="1" stopColor="#ffe6c4" stopOpacity={0.28} />
+    </linearGradient>
+  </defs>
 );

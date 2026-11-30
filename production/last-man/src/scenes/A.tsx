@@ -35,6 +35,14 @@ export const Chase: React.FC<SceneProps & { turn?: boolean }> = ({ f, d, turn })
       {[0, 1, 2, 3].map((i) => (
         <StreetLamp key={i} x={((i * 620 - (running ? scroll : 0)) % 2480 + 2480) % 2480 - 300} y={800} />
       ))}
+      {running &&
+        Array.from({ length: 14 }).map((_, i) => {
+          const k = ((f * 2 + i * 23) % 50) / 50;
+          const cx = 900 - k * 900 + rnd(i) * 200;
+          const cy = 930 + rnd(i + 4) * 60;
+          const r = 30 + k * 70;
+          return <circle key={`dust${i}`} cx={cx} cy={cy} r={r} fill="url(#dustG)" opacity={(1 - k) * 0.5} />;
+        })}
       <Crowd
         frame={f}
         count={42}
@@ -60,6 +68,7 @@ export const Chase: React.FC<SceneProps & { turn?: boolean }> = ({ f, d, turn })
         run={running}
         walk={running ? 1 : 0}
         arms={running ? 'bat' : 'down'}
+        sweat
         eyes="wide"
         mouth="o"
         look={turn && !running ? -1 : 1}
@@ -70,6 +79,13 @@ export const Chase: React.FC<SceneProps & { turn?: boolean }> = ({ f, d, turn })
           <text x={1460} y={700} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={70} fill="#fff" opacity={turnK}>!</text>
         </>
       )}
+      {running &&
+        Array.from({ length: 22 }).map((_, i) => {
+          const y = 120 + rnd(i * 3) * 880;
+          const len = 160 + rnd(i + 8) * 340;
+          const x = W - (((f * 70 + rnd(i) * 3000) % (W + len * 2)) - len);
+          return <rect key={`sl${i}`} x={x} y={y} width={len} height={3 + rnd(i + 2) * 3} rx={3} fill="#fff" opacity={0.12 + rnd(i + 1) * 0.12} />;
+        })}
       <Badge x={960} y={130} title="STILL BEHIND YOU" value="2,000" frame={f} start={turn ? d * 0.4 : 6} />
     </g>
   );
@@ -171,7 +187,12 @@ export const GlobeVanish: React.FC<SceneProps> = ({ f, d }) => {
   return (
     <g>
       <Sky colors={['#0f1030', '#1b1d4a', '#2a2350']} id="space" stars frame={f} />
-      <Globe x={960} y={560} r={300} frame={f} id="gv" />
+      {[d * 0.15, d * 0.6].map((t0, j) => {
+        const k = (f - t0) / 40;
+        if (k < 0 || k > 1) return null;
+        return <circle key={`sw${j}`} cx={960} cy={560} r={300 + k * 900} fill="none" stroke="#bfe3ff" strokeWidth={30 * (1 - k)} opacity={(1 - k) * 0.7} />;
+      })}
+      <Globe x={960} y={560} r={300} frame={f} id="gv" lights={1 - ease(f, d * 0.2, d * 0.75) * 0.8} />
       {Array.from({ length: n }).map((_, i) => {
         const a = (i / n) * Math.PI * 2 + f / 200;
         const vanishAt = d * 0.15 + (i / n) * d * 0.55;
@@ -185,6 +206,17 @@ export const GlobeVanish: React.FC<SceneProps> = ({ f, d }) => {
           <g key={i} opacity={op} transform={`translate(${px} ${py}) rotate(${(a * 180) / Math.PI + 90})`}>
             <Person x={0} y={40} frame={f} scale={0.22} shirt={last ? '#d9452b' : '#d9d4c8'} hair={last ? 'spiky' : 'none'} phase={i} />
             {!last && k < 1 && <circle r={40 * (1 - k)} fill="#fff" opacity={k} />}
+            {!last && k < 1 && Array.from({ length: 8 }).map((_, j) => {
+              const aa = (j / 8) * Math.PI * 2;
+              const rr = (1 - k) * 90;
+              return <circle key={j} cx={Math.cos(aa) * rr} cy={Math.sin(aa) * rr - 30} r={4 * k + 1} fill="#dff3ff" opacity={k} />;
+            })}
+            {last && f > d * 0.72 && (
+              <g opacity={ease(f, d * 0.72, d * 0.8)}>
+                <circle cx={0} cy={-10} r={60 + Math.sin(f / 4) * 6} fill="none" stroke="#ff5a3d" strokeWidth={5} />
+                <text x={0} y={-90} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#ff5a3d" transform={`rotate(${-((a * 180) / Math.PI + 90)} 0 -90)`}>YOU</text>
+              </g>
+            )}
           </g>
         );
       })}

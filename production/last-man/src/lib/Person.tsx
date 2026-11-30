@@ -32,10 +32,14 @@ export type PersonProps = {
   scarf?: string;
   helmet?: string;
   skin?: string;
+  hoodie?: boolean;
+  hairTint?: string;
+  sweat?: boolean;
+  blush?: boolean;
 };
 
 const SKIN0 = '#15131c';
-const K = 1.2; // global character size
+const K = 1.25; // global character size
 
 export const Person: React.FC<PersonProps> = ({
   x,
@@ -64,6 +68,10 @@ export const Person: React.FC<PersonProps> = ({
   scarf,
   helmet,
   skin,
+  hoodie = false,
+  hairTint,
+  sweat = false,
+  blush,
 }) => {
   const SKIN = skin ?? SKIN0;
   const pantsC = pants ?? SKIN;
@@ -96,11 +104,11 @@ export const Person: React.FC<PersonProps> = ({
           points={`${k * 9},${hipY} ${kneeX + k * 9},${kneeY} ${footX + k * 9},${footY}`}
           fill="none"
           stroke={pantsC}
-          strokeWidth={9}
+          strokeWidth={12}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <ellipse cx={footX + k * 9 + facing * 6} cy={footY + 1} rx={10} ry={5} fill={SKIN} />
+        <path d={`M ${footX + k * 9 - 9} ${footY + 5} Q ${footX + k * 9 - 9} ${footY - 7} ${footX + k * 9 + facing * 4} ${footY - 6} Q ${footX + k * 9 + facing * 18} ${footY - 4} ${footX + k * 9 + facing * 18} ${footY + 5} Z`} fill={pants === undefined ? '#0d0c12' : '#1a1822'} />
       </g>
     );
   };
@@ -145,12 +153,12 @@ export const Person: React.FC<PersonProps> = ({
         <polyline
           points={`${sx},${shoulderY + 8} ${sx + ex},${shoulderY + 8 + ey} ${sx + hx},${shoulderY + 8 + hy}`}
           fill="none"
-          stroke={coat ? '#f2efe8' : SKIN}
-          strokeWidth={8}
+          stroke={coat ? '#f2efe8' : hoodie ? shirt : SKIN}
+          strokeWidth={hoodie || coat ? 13 : 10}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx={sx + hx} cy={shoulderY + 8 + hy} r={6.5} fill={SKIN} />
+        <circle cx={sx + hx} cy={shoulderY + 8 + hy} r={8.5} fill={SKIN} />
       </g>
     );
   };
@@ -164,43 +172,60 @@ export const Person: React.FC<PersonProps> = ({
     const cx = dx;
     const cy = headY - 4;
     if (eyes === 'closed' || eyes === 'sleep' || blinking) {
-      return <path key={dx} d={`M ${cx - 9} ${cy} Q ${cx} ${cy + 6} ${cx + 9} ${cy}`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />;
+      return <path key={dx} d={`M ${cx - 11} ${cy} Q ${cx} ${cy + 8} ${cx + 11} ${cy}`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />;
     }
     if (eyes === 'hearts') {
+      const pk = 1 + Math.abs(Math.sin(t / 5)) * 0.18;
       return (
-        <path
-          key={dx}
-          d={`M ${cx} ${cy + 9} C ${cx - 16} ${cy - 2}, ${cx - 8} ${cy - 14}, ${cx} ${cy - 5} C ${cx + 8} ${cy - 14}, ${cx + 16} ${cy - 2}, ${cx} ${cy + 9} Z`}
-          fill="#ff5f7a"
-        />
+        <g key={dx} transform={`translate(${cx} ${cy}) scale(${pk}) translate(${-cx} ${-cy})`}>
+          <path
+            d={`M ${cx} ${cy + 12} C ${cx - 20} ${cy - 2}, ${cx - 10} ${cy - 18}, ${cx} ${cy - 6} C ${cx + 10} ${cy - 18}, ${cx + 20} ${cy - 2}, ${cx} ${cy + 12} Z`}
+            fill="url(#heartG)"
+          />
+          <ellipse cx={cx - 6} cy={cy - 6} rx={3.5} ry={2.5} fill="#fff" opacity={0.8} />
+        </g>
       );
     }
-    const w = eyes === 'wide' ? 12 : 9.5;
-    const h = eyes === 'wide' ? 14 : 12;
+    const w = eyes === 'wide' ? 15 : 12.5;
+    const h = eyes === 'wide' ? 18 : 15.5;
+    const pr = eyes === 'wide' ? 4.5 : 6.5;
+    const px = cx + pupil * 5;
+    const py = cy + 2 + (eyes === 'angry' ? 2 : 0);
     return (
       <g key={dx}>
-        <ellipse cx={cx} cy={cy} rx={w} ry={h} fill="#fff" />
-        <circle cx={cx + pupil * 4} cy={cy + 1} r={eyes === 'wide' ? 4 : 5} fill={SKIN} />
-        {eyes === 'angry' && (
-          <path d={`M ${cx - 13} ${cy - 16} L ${cx + 11} ${cy - 8 * (dx < 0 ? -1 : 1) - 8}`} stroke={SKIN} strokeWidth={6} />
-        )}
-        {eyes === 'angry' && <rect x={cx - 13} y={cy - 16} width={26} height={9} fill={SKIN} transform={`rotate(${dx < 0 ? 18 : -18} ${cx} ${cy - 12})`} />}
+        <ellipse cx={cx} cy={cy} rx={w} ry={h} fill="url(#eyeG)" />
+        <circle cx={px} cy={py} r={pr} fill="#0b0a10" />
+        <circle cx={px - pr * 0.45} cy={py - pr * 0.5} r={pr * 0.42} fill="#fff" />
+        {eyes === 'angry' && <rect x={cx - 17} y={cy - 22} width={34} height={12} fill={SKIN} transform={`rotate(${dx < 0 ? 20 : -20} ${cx} ${cy - 14})`} />}
       </g>
     );
   };
 
+  const brows = () => {
+    if (eyes === 'hearts' || eyes === 'sleep') return null;
+    const worried = mouth === 'sad' || eyes === 'wide';
+    const lift = eyes === 'wide' ? -8 : 0;
+    return [-18, 18].map((dx) => {
+      const inner = dx < 0 ? dx + 9 : dx - 9;
+      const outer = dx < 0 ? dx - 11 : dx + 11;
+      const yIn = headY - 26 + lift + (eyes === 'angry' ? 9 : worried ? -5 : 0);
+      const yOut = headY - 26 + lift + (eyes === 'angry' ? -3 : worried ? 3 : -1);
+      return <path key={dx} d={`M ${outer} ${yOut} Q ${(inner + outer) / 2} ${Math.min(yIn, yOut) - 4} ${inner} ${yIn}`} stroke="#3a3648" strokeWidth={4} fill="none" strokeLinecap="round" />;
+    });
+  };
+
   const mouthEl = () => {
-    const my = headY + 20;
+    const my = headY + 24;
     const mx = pupil * 4;
     switch (mouth) {
       case 'o':
-        return <ellipse cx={mx} cy={my + 2} rx={7} ry={9} fill="#fff" />;
+        return <g><ellipse cx={mx} cy={my + 3} rx={8} ry={11} fill="#fff" /><ellipse cx={mx} cy={my + 7} rx={5} ry={5} fill="#ff6f7e" /></g>;
       case 'flat':
         return <line x1={mx - 9} y1={my} x2={mx + 9} y2={my} stroke="#fff" strokeWidth={4} strokeLinecap="round" />;
       case 'sad':
         return <path d={`M ${mx - 10} ${my + 5} Q ${mx} ${my - 5} ${mx + 10} ${my + 5}`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />;
       case 'grin':
-        return <path d={`M ${mx - 14} ${my - 3} Q ${mx} ${my + 16} ${mx + 14} ${my - 3} Z`} fill="#fff" />;
+        return <g><path d={`M ${mx - 16} ${my - 3} Q ${mx} ${my + 20} ${mx + 16} ${my - 3} Z`} fill="#fff" /><path d={`M ${mx - 7} ${my + 7} Q ${mx} ${my + 2} ${mx + 7} ${my + 7} Q ${mx} ${my + 13} ${mx - 7} ${my + 7} Z`} fill="#ff6f7e" /></g>;
       case 'none':
         return null;
       default:
@@ -208,7 +233,7 @@ export const Person: React.FC<PersonProps> = ({
     }
   };
 
-  const hairColor = old || hair === 'grey' ? '#d9d6d0' : SKIN;
+  const hairColor = old || hair === 'grey' ? '#d9d6d0' : hairTint ?? SKIN;
   const hairBack = () => {
     switch (hair) {
       case 'long':
@@ -252,10 +277,26 @@ export const Person: React.FC<PersonProps> = ({
     }
   };
 
-  const torso = dress ? (
-    <path d={`M -24 ${shoulderY - 6} L 24 ${shoulderY - 6} L 40 ${hipY + 26} L -40 ${hipY + 26} Z`} fill={shirt} />
+  const torsoShape = dress ? (
+    <path d={`M -26 ${shoulderY - 8} Q 0 ${shoulderY - 14} 26 ${shoulderY - 8} L 44 ${hipY + 28} Q 0 ${hipY + 36} -44 ${hipY + 28} Z`} />
   ) : (
-    <rect x={-28} y={shoulderY - 8} width={56} height={hipY - shoulderY + 16} rx={14} fill={shirt} />
+    <rect x={-31} y={shoulderY - 10} width={62} height={hipY - shoulderY + (hoodie ? 26 : 18)} rx={hoodie ? 20 : 16} />
+  );
+  const torso = (
+    <g>
+      <g fill={shirt}>{torsoShape}</g>
+      <g fill="url(#shadeV)">{torsoShape}</g>
+      <g fill="url(#rimL)" opacity={0.9}>{torsoShape}</g>
+      {hoodie && (
+        <g>
+          <path d={`M -20 ${hipY - 8} L 20 ${hipY - 8} L 24 ${hipY + 12} L -24 ${hipY + 12} Z`} fill="#000" opacity={0.14} />
+          <line x1={-9} y1={shoulderY} x2={-11} y2={shoulderY + 34} stroke="#f4efe6" strokeWidth={3} strokeLinecap="round" />
+          <line x1={9} y1={shoulderY} x2={11} y2={shoulderY + 34} stroke="#f4efe6" strokeWidth={3} strokeLinecap="round" />
+          <circle cx={-11} cy={shoulderY + 36} r={3} fill="#f4efe6" />
+          <circle cx={11} cy={shoulderY + 36} r={3} fill="#f4efe6" />
+        </g>
+      )}
+    </g>
   );
 
   const holdItem = () => {
@@ -293,7 +334,9 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   return (
-    <g transform={`translate(${x} ${y + bobY * scale * K}) scale(${scale * K} ${scale * K})`} opacity={opacity}>
+    <g opacity={opacity}>
+    <ellipse cx={x} cy={y + 4 * scale * K} rx={(walk ? 30 - Math.abs(bobY) : 34) * scale * K} ry={8 * scale * K} fill="#000" opacity={0.28} />
+    <g transform={`translate(${x} ${y + bobY * scale * K}) scale(${scale * K} ${scale * K})`}>
       <g transform={`rotate(${lean} 0 ${hipY})`}>
         <g>
           {/* back arm */}
@@ -304,11 +347,17 @@ export const Person: React.FC<PersonProps> = ({
           {coat && <path d={`M -32 ${shoulderY - 8} L 32 ${shoulderY - 8} L 38 ${hipY + 40} L -38 ${hipY + 40} Z`} fill="#f2efe8" />}
           {coat && <line x1={0} y1={shoulderY - 4} x2={0} y2={hipY + 40} stroke="#cfcac0" strokeWidth={3} />}
           {scarf && <rect x={-30} y={shoulderY - 14} width={60} height={18} rx={8} fill={scarf} />}
-          {hairBack()}
-          <circle cx={0} cy={headY} r={44} fill={SKIN} />
-          {hairFront()}
-          {eyeEl(-16)}
-          {eyeEl(16)}
+          <g transform={`translate(0 ${headY}) scale(1.14) translate(0 ${-headY})`}>{hairBack()}</g>
+          {hoodie && <path d={`M -46 ${shoulderY + 4} Q -58 ${headY - 10} 0 ${headY - 56} Q 58 ${headY - 10} 46 ${shoulderY + 4} Z`} fill={shirt} />}
+          {hoodie && <path d={`M -46 ${shoulderY + 4} Q -58 ${headY - 10} 0 ${headY - 56} Q 58 ${headY - 10} 46 ${shoulderY + 4} Z`} fill="url(#shadeV)" />}
+          <circle cx={0} cy={headY} r={50} fill={SKIN} />
+          {SKIN === SKIN0 && <circle cx={0} cy={headY} r={50} fill="url(#headG)" />}
+          <path d={`M ${facing * 22} ${headY - 45} A 50 50 0 0 ${facing > 0 ? 1 : 0} ${facing * 44} ${headY + 24}`} stroke="#ffe2b8" strokeOpacity={0.35} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <g transform={`translate(0 ${headY}) scale(1.14) translate(0 ${-headY})`}>{hairFront()}</g>
+          {eyeEl(-19)}
+          {eyeEl(19)}
+          {brows()}
+          {(blush ?? (dress || eyes === 'hearts')) && <><ellipse cx={-30} cy={headY + 14} rx={9} ry={5} fill="#ff6f8e" opacity={0.45} /><ellipse cx={30} cy={headY + 14} rx={9} ry={5} fill="#ff6f8e" opacity={0.45} /></>}
           {mouthEl()}
           {old && <path d={`M -16 ${headY + 34} Q 0 ${headY + 56} 16 ${headY + 34}`} fill="#d9d6d0" />}
           {cap && <path d={`M -42 ${headY - 14} Q 0 ${headY - 66} 42 ${headY - 14} Z M ${facing * 20} ${headY - 16} L ${facing * 62} ${headY - 10} L ${facing * 20} ${headY - 8} Z`} fill={cap} />}
@@ -319,11 +368,13 @@ export const Person: React.FC<PersonProps> = ({
               <circle cx={0} cy={8} r={5} fill="#e2453a" />
             </g>
           )}
+          {sweat && <path d={`M ${-facing * 44} ${headY - 30 + ((t * 1.5) % 30)} q -7 12 0 16 q 7 -4 0 -16 Z`} fill="#8fd4ff" opacity={1 - ((t * 1.5) % 30) / 40} />}
           {drawArm(facing, 'af')}
           {holdItem()}
           {batEl()}
         </g>
       </g>
+    </g>
     </g>
   );
 };
@@ -335,6 +386,7 @@ export const rnd = (i: number) => {
 };
 
 export const WOMAN_COLORS = ['#e8a33d', '#4fa3a5', '#c95f7d', '#7c6fd6', '#e07a4f', '#5fb36b', '#d9c25a', '#4f7fc9', '#b55fb3', '#f0eadf'];
+export const HAIR_TINTS = ['#5a3420', '#e2b25a', '#1c1a22', '#8a3b22', '#3a2418', '#c97a3a', '#1c1a22', '#6b2f4a'];
 export const WOMAN_HAIR: Hair[] = ['bun', 'pony', 'long', 'bob', 'curly', 'afro', 'long', 'pony'];
 
 export const Woman: React.FC<Omit<PersonProps, 'hair' | 'dress' | 'shirt'> & { seed: number; shirt?: string; hair?: Hair; dress?: boolean }> = ({ seed, shirt, hair, dress, ...p }) => (
@@ -343,8 +395,9 @@ export const Woman: React.FC<Omit<PersonProps, 'hair' | 'dress' | 'shirt'> & { s
     shirt={shirt ?? WOMAN_COLORS[Math.floor(rnd(seed) * WOMAN_COLORS.length)]}
     hair={hair ?? WOMAN_HAIR[Math.floor(rnd(seed + 3) * WOMAN_HAIR.length)]}
     dress={dress ?? rnd(seed + 7) > 0.45}
+    hairTint={HAIR_TINTS[Math.floor(rnd(seed + 13) * HAIR_TINTS.length)]}
     phase={seed}
   />
 );
 
-export const Hero: React.FC<Omit<PersonProps, 'hair' | 'shirt'> & { shirt?: string }> = (p) => <Person hair={p.old ? 'grey' : 'spiky'} shirt="#d9452b" {...p} />;
+export const Hero: React.FC<Omit<PersonProps, 'hair' | 'shirt'> & { shirt?: string }> = (p) => <Person hair={p.old ? 'grey' : 'spiky'} shirt="#e0342a" hoodie={!p.old} {...p} />;

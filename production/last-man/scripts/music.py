@@ -102,6 +102,18 @@ for b in range(nbars):
                 hh = hh - np.convolve(hh, np.ones(3) / 3, 'same')
                 add(music, hh, tt + h * beat, 0.05)
 
+    # epic layer: taiko hits + low brass stab in tense sections
+    if sid in tense:
+        for k, g in ((0, 0.5), (1.5, 0.3), (2, 0.45), (3, 0.3), (3.5, 0.35)):
+            n = int(0.6 * SR); t = np.arange(n) / SR
+            fq = 70 * np.exp(-t * 9) + 48
+            tk = np.sin(2 * np.pi * np.cumsum(fq) / SR) * np.exp(-t * 6) + rng.standard_normal(n) * np.exp(-t * 40) * 0.3
+            add(music, tk, t0 + k * beat, g * 0.5)
+        n = int(beat * 1.8 * SR); t = np.arange(n) / SR
+        for m in (ch[0] - 12, ch[0] - 5):
+            saw = sum(np.sin(2 * np.pi * midi(m) * h * t) / h for h in range(1, 9))
+            add(music, saw * np.minimum(1, t / 0.03) * np.exp(-t * 2.2), t0, 0.03)
+
 # simple reverb
 ir_n = int(1.6 * SR)
 ir = rng.standard_normal(ir_n) * np.exp(-np.arange(ir_n) / SR * 3.2)
@@ -129,9 +141,30 @@ def whoosh(dur=0.35):
         a = max(0, i - k[i]); out[i] = (cs[i + 1] - cs[a]) / (i + 1 - a)
     return out * np.sin(np.pi * t / dur) ** 2
 W = whoosh()
-for i, t in enumerate(T):
-    if i == 0: continue
-    add(sfx, W, starts[t['id']][0] - 0.2, 0.5)
+cuts = json.load(open('src/cuts.json'))
+def boom(dur=1.4):
+    n = int(dur * SR); t = np.arange(n) / SR
+    fq = 60 * np.exp(-t * 4) + 32
+    return np.sin(2 * np.pi * np.cumsum(fq) / SR) * np.exp(-t * 3.2) + rng.standard_normal(n) * np.exp(-t * 25) * 0.35
+def swell(dur=0.45):  # reverse whoosh into a zoom
+    n = int(dur * SR); x = rng.standard_normal(n)
+    for _ in range(3): x = np.convolve(x, np.ones(9) / 9, 'same')
+    return x * np.linspace(0, 1, n) ** 2.5
+def swish(dur=0.18):
+    n = int(dur * SR); x = rng.standard_normal(n); x = x - np.convolve(x, np.ones(4) / 4, 'same')
+    return x * np.sin(np.linspace(0, np.pi, n)) ** 2
+BOOM, SWELL, SWISH = boom(), swell(), swish()
+for t in T[1:]:
+    sid = t['id']; st, du = starts[sid]
+    tr = cuts.get(sid, {}).get('trans', 'whip')
+    if tr == 'whip': add(sfx, W, st - 0.25, 0.55)
+    elif tr == 'zoom': add(sfx, SWELL, st - 0.42, 0.7)
+    elif tr == 'flash':
+        add(sfx, SWELL, st - 0.42, 0.5); add(sfx, BOOM, st, 0.9)
+for sid, c in cuts.items():
+    st, du = starts[sid]
+    for k in c['cuts']: add(sfx, SWISH, st + k * du - 0.06, 0.35)
+    for k in c['shakes']: add(sfx, BOOM, st + k * du, 0.7)
 
 def knock():
     n = int(0.12 * SR); t = np.arange(n) / SR

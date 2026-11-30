@@ -6,6 +6,7 @@ import {
   W, H, P, FONT, clamp, ease, Sky, Moon, Buildings, Ground, StreetLamp, Room, Window, Lamp, TV, Badge, BigText, Counter,
   Car, Spot, Table, Door, Plant, fmt,
 } from '../lib/World';
+import { Hud } from '../lib/World';
 import type { SceneProps } from './A';
 
 const Worker: React.FC<{ x: number; y: number; s?: number; color?: string; op?: number; helmet?: string }> = ({ x, y, s = 1, color = '#d9d4c8', op = 1, helmet = '#f5b82e' }) => (
@@ -252,12 +253,12 @@ export const Doctor: React.FC<SceneProps> = ({ f, d }) => (
     <rect x={460} y={680} width={80} height={60} rx={6} fill="#4f7fc9" />
     <rect x={600} y={700} width={40} height={40} rx={20} fill="#e8673a" />
     <Woman seed={60} x={1000} y={900} frame={f} coat hair="bun" shirt="#4f7fc9" holding="clipboard" arms="hold" scale={1.15} mouth={f % 16 < 8 && f > d * 0.6 ? 'o' : 'smile'} />
-    <g transform="translate(1000 1000)">
+    <Hud><g transform="translate(1000 1000)">
       <rect x={-260} y={-60} width={520} height={110} rx={14} fill="#1c1a28" opacity={0.92} />
       <rect x={-260} y={-60} width={520} height={8} rx={4} fill="#4fa3a5" />
       <text x={0} y={-6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#fff" opacity={ease(f, 6, 16)}>DR. NADIA BROOKS</text>
       <text x={0} y={34} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={22} fill="#9fd3d4" opacity={ease(f, 10, 20)} letterSpacing={2}>DEPT. OF HUMAN SURVIVAL</text>
-    </g>
+    </g></Hud>
     {f > d * 0.65 &&
       ['?', '?', '?'].map((q, i) => (
         <text key={i} x={1120 + i * 70} y={560 - i * 30} fontFamily={FONT} fontWeight={900} fontSize={70} fill="#4f7fc9" opacity={ease(f, d * 0.65 + i * 5, d * 0.7 + i * 5)}>

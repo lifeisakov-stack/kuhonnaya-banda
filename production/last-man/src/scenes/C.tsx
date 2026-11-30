@@ -6,6 +6,7 @@ import {
   W, H, P, FONT, clamp, ease, Sky, Moon, Sun, Buildings, Ground, StreetLamp, Room, Window, Lamp, Badge, BigText, Counter,
   Globe, Spot, Table, Door, Plant, Palm, fmt,
 } from '../lib/World';
+import { Hud } from '../lib/World';
 import type { SceneProps } from './A';
 
 // ---------------------------------------------------------------- s31 crowds outside clinic
@@ -103,14 +104,14 @@ export const Island: React.FC<SceneProps> = ({ f, d }) => {
       })}
       <Badge x={500} y={130} title="LOCATION" value="CLASSIFIED" frame={f} start={4} />
       {chart && (
-        <g opacity={ease(f, d * 0.55, d * 0.62)}>
+        <Hud><g opacity={ease(f, d * 0.55, d * 0.62)}>
           <rect x={1260} y={180} width={560} height={360} rx={16} fill="#1c1a28" opacity={0.92} />
           <text x={1540} y={235} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={28} fill="#fff">SECURITY LEVEL</text>
           <text x={1300} y={330} fontFamily={FONT} fontWeight={700} fontSize={24} fill="#cfc8e0">PRESIDENT</text>
           <rect x={1460} y={305} width={160 * ease(f, d * 0.6, d * 0.7)} height={36} fill="#4f7fc9" />
           <text x={1300} y={430} fontFamily={FONT} fontWeight={700} fontSize={24} fill="#cfc8e0">YOU</text>
           <rect x={1460} y={405} width={320 * ease(f, d * 0.65, d * 0.85)} height={36} fill="#e8673a" />
-        </g>
+        </g></Hud>
       )}
     </g>
   );
@@ -142,7 +143,7 @@ export const GoldenCage: React.FC<SceneProps> = ({ f, d }) => (
       <rect key={i} x={i * 145} y={0} width={14} height={H} fill="#f5b82e" opacity={ease(f, d * 0.12, d * 0.25) * 0.85} />
     ))}
     {f > d * 0.6 && (
-      <g opacity={ease(f, d * 0.6, d * 0.66)}>
+      <Hud><g opacity={ease(f, d * 0.6, d * 0.66)}>
         <rect x={1360} y={280} width={420} height={300} rx={20} fill="#1c1a28" opacity={0.93} />
         <text x={1570} y={340} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#fff">PIZZA ORDER 🍕</text>
         {['SECURITY CHECK 1', 'SECURITY CHECK 2', 'SECURITY CHECK 3'].map((s, i) => (
@@ -150,7 +151,7 @@ export const GoldenCage: React.FC<SceneProps> = ({ f, d }) => (
             {f > d * 0.66 + i * 8 ? '⏳ ' : '• '}{s}
           </text>
         ))}
-      </g>
+      </g></Hud>
     )}
   </g>
 );
@@ -412,11 +413,11 @@ export const FamilyTree: React.FC<SceneProps> = ({ f, d }) => {
       {nodes}
       <Counter x={960} y={120} title="HALF SIBLINGS" from={0} to={12000000} frame={f} start={d * 0.2} dur={d * 0.4} color="#f5b82e" />
       {check && (
-        <g opacity={ease(f, d * 0.6, d * 0.66)}>
+        <Hud><g opacity={ease(f, d * 0.6, d * 0.66)}>
           <rect x={560} y={860} width={800} height={150} rx={20} fill="#1c1a28" />
           <text x={960} y={920} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#fff">PRE-WEDDING DNA CHECK</text>
           <text x={960} y={980} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill={f % 30 < 15 ? '#5fb36b' : '#e2453a'}>{f % 30 < 15 ? '✓ NOT RELATED' : '✗ SAME DAD!'}</text>
-        </g>
+        </g></Hud>
       )}
     </g>
   );
