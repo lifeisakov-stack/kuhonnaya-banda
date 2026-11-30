@@ -6,7 +6,7 @@ const fracs = (process.argv[2] || '0.2,0.5,0.85').split(',').map(Number);
 const only = process.argv.slice(3);
 const timings = JSON.parse(fs.readFileSync('src/timings.json'));
 const serveUrl = await bundle({ entryPoint: 'src/index.ts' });
-const comp = await selectComposition({ serveUrl, id: 'Main', browserExecutable: process.env.CHROME });
+const comp = await selectComposition({ serveUrl, id: process.env.COMP || 'Main', browserExecutable: process.env.CHROME });
 const FPS = 30, LEAD = 4;
 const EXTRA = Object.fromEntries(JSON.parse(fs.readFileSync('script.json')).map((x) => [x.id, x.extra ?? 0]));
 let acc = 0;
@@ -16,7 +16,7 @@ for (const t of timings) {
   if (!only.length || only.includes(t.id)) {
     for (const fr of fracs) {
       const frame = acc + Math.floor(frames * fr);
-      await renderStill({ composition: comp, serveUrl, output: `stills/${t.id}_${Math.round(fr * 100)}.jpg`, frame, imageFormat: 'jpeg', scale: 0.5, browserExecutable: process.env.CHROME });
+      await renderStill({ composition: comp, serveUrl, output: `stills/${t.id}_${Math.round(fr * 100)}.jpg`, frame, imageFormat: 'jpeg', scale: Number(process.env.SCALE || 0.5), browserExecutable: process.env.CHROME });
     }
     console.log(t.id);
   }

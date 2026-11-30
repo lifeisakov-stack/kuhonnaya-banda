@@ -10,10 +10,12 @@ total = sum(frames) / FPS
 out = np.zeros(int(total * SR) + SR)
 acc = 0
 for t, fr in zip(T, frames):
+    if not os.path.exists(f"public/audio/{t['id']}.wav"): acc += fr; continue
     v = load(f"public/audio/{t['id']}.wav"); i = int((acc + LEAD) / FPS * SR)
     v = v[: len(out) - i]; out[i:i + len(v)] += v
     acc += fr
 for p, g in (('public/music.wav', 0.13), ('public/sfx.wav', 0.55)):
+    if not os.path.exists(p): continue  # ink-doc: voice only
     m = load(p)[: len(out)]; out[: len(m)] += m * g
 out = out[: int(total * SR)]
 out /= max(1.0, np.abs(out).max() / 0.98)

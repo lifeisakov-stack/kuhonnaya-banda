@@ -1,0 +1,283 @@
+# Econ in a Nutshell — "Every Money Laundering Technique Explained" (youtu.be/XgIo6SrSxS4), автосубтитры YouTube EN. Только для анализа структуры и темпа.
+[0:00] In the late 2000s, members of Mexico's
+[0:02] Sinaloa Cartel walked into bank branches
+[0:04] carrying a very specific kind of box.
+[0:07] The boxes were built to fit the exact
+[0:09] size of the teller's window. Inside,
+[0:12] there was cash. Sometimes hundreds of
+[0:14] thousands of dollars in a single day.
+[0:17] And the bank took it. The bank was HSBC,
+[0:20] one of the biggest banks in the world.
+[0:23] According to US prosecutors, cartels
+[0:25] used it to move more than 880 million
+[0:27] dollars of drug money into the United
+[0:29] States. In 2012, HSBC agreed to pay 1.9
+[0:33] billion dollars to settle the case. This
+[0:36] is money laundering, turning dirty money
+[0:39] into money that looks clean. Criminals
+[0:41] have invented dozens of ways to do it.
+[0:43] Some are simple, some are genius, and
+[0:46] every single one has a weakness. Let's
+[0:49] go through them one by one, from the
+[0:51] oldest trick to the newest, and see how
+[0:53] each one gets caught. First, why do
+[0:56] criminals even need to launder money?
+[0:58] Because crime has a strange problem. It
+[1:00] pays a lot, but in the wrong kind of
+[1:03] money. Pablo Escobar's cartel earned so
+[1:05] much cash that, according to his brother
+[1:07] Roberto, the cartel's accountant, they
+[1:10] spent two and a half thousand dollars a
+[1:12] month just on rubber bands. And
+[1:14] sometimes, they simply wrote off 10% of
+[1:16] it as lost. Rats chewed through it, damp
+[1:19] rotted it. When you have that much cash,
+[1:22] you can't just walk into a shop and buy
+[1:24] a mansion. Someone will ask where the
+[1:26] money came from. So, laundering has one
+[1:28] job, to give dirty money a believable
+[1:31] story. Almost every method follows the
+[1:33] same three steps. Step one, placement.
+[1:37] Get the cash into the financial system.
+[1:39] Step two, layering. Move it around until
+[1:42] nobody can tell where it started. Step
+[1:45] three, integration. Bring it back as
+[1:47] money that looks completely legitimate.
+[1:49] Wash, rinse, and dry. By the way, the
+[1:52] name probably has nothing to do with Al
+[1:54] Capone and laundromats. That story is
+[1:57] most likely a myth. The phrase took off
+[1:59] in the early 1970s during the Watergate
+[2:01] scandal when campaign money was quietly
+[2:04] routed through Mexico to hide where it
+[2:05] came from.
+[2:07] Technique number one, the cash business.
+[2:09] It's the oldest trick in the book. You
+[2:11] own a business that deals mostly in
+[2:13] cash, a car wash, a restaurant, a
+[2:16] laundromat. At the end of each day, you
+[2:18] add your dirty money to the till and
+[2:20] record it as sales. Your car wash washed
+[2:23] 20 cars today. Your books say 200. You
+[2:26] even pay tax on it and now it looks like
+[2:28] clean, legal income. The weakness,
+[2:31] physics. A car wash can only wash so
+[2:34] many cars. A pizza place can only sell
+[2:36] so many pizzas. Investigators compare a
+[2:39] business with others like it. If one
+[2:42] tiny cafe earns 10 times more than every
+[2:44] cafe on the street, that's a red flag.
+[2:47] Investigators can even count what the
+[2:49] business buys. A restaurant that claims
+[2:51] to sell thousands of pizzas a day, but
+[2:53] only buys flour for 100, has some
+[2:56] explaining to do. Technique number two,
+[2:58] smurfing. The name comes from lots of
+[3:01] small people doing small jobs. In the
+[3:03] US, banks have to report any cash
+[3:06] deposit over $10,000 to the government.
+[3:09] So, instead of one big deposit,
+[3:11] criminals use an army of helpers. Each
+[3:14] one deposits a small amount at a
+[3:15] different bank on a different day. On
+[3:18] paper, nothing looks unusual. The
+[3:20] weakness, patterns. Banks use software
+[3:23] that watches for exactly this. Lots of
+[3:25] cash deposits that land just under the
+[3:28] limit. And here's the twist, splitting
+[3:30] deposits on purpose to avoid that report
+[3:32] is a crime in itself. It's called
+[3:35] structuring, even if the money was clean
+[3:37] to begin with.
+[3:39] Technique number three, the casino. Walk
+[3:42] in with a bag of cash, buy chips, play a
+[3:45] few hands, lose a little.
+[3:47] Then, cash out the rest and ask for a
+[3:49] check. Now, your money comes with a
+[3:51] story. Gambling winnings. The weakness?
+[3:55] Casinos are watching, too. They have to
+[3:57] report large cash transactions, and
+[3:59] their cameras see everything. Someone
+[4:02] who buys a fortune in chips and barely
+[4:04] plays isn't really a gambler. In Canada,
+[4:07] an investigation found that in 2015, a
+[4:09] single casino near Vancouver accepted 13
+[4:12] and 1/2 million dollars in $20 bills in
+[4:15] 1 month. Some of the cash arrived in
+[4:17] hockey bags. Technique number four,
+[4:20] trade-based laundering. This one hides
+[4:23] money inside ordinary international
+[4:25] trade. Imagine, a company sells a
+[4:27] container of cheap plastic pens to a
+[4:29] partner abroad. The pens are worth
+[4:32] $10,000, but the invoice says 1 million.
+[4:35] The buyer pays the million, and just
+[4:38] like that, almost a million dollars
+[4:39] crosses the border disguised as a
+[4:41] business deal. It also works in reverse
+[4:44] with goods invoiced for far less than
+[4:46] they're really worth. One famous version
+[4:48] is called the black market peso
+[4:50] exchange. Drug dollars in the US were
+[4:53] swapped for pesos in Colombia. The
+[4:55] dollars were then used to buy goods that
+[4:57] were shipped back to Colombia. US
+[4:59] authorities once called it the most
+[5:01] efficient and extensive money laundering
+[5:03] system in the Western Hemisphere. The
+[5:05] weakness? Prices. Customs offices
+[5:08] compare declared prices with normal
+[5:10] market prices. A pen sold for $100
+[5:13] stands out. Technique number five, the
+[5:15] shell company. It's a company that
+[5:17] exists only on paper. No office, no
+[5:20] employees, no products, just a name, a
+[5:23] registration, and a bank account. Now,
+[5:25] put one shell company inside another,
+[5:28] and another, each in a different
+[5:30] country. By the end, the money is owned
+[5:32] by a company owned by a trust owned by
+[5:35] another company on an island, and the
+[5:37] real owner's name appears nowhere. In
+[5:40] 2016, a leak called the Panama Papers
+[5:42] exposed 11 and 1/2 million documents
+[5:45] from a single law firm, Mossack Fonseca.
+[5:48] They revealed more than 214,000
+[5:51] offshore companies. Not all of them were
+[5:53] criminal. Offshore companies can be
+[5:55] perfectly legal, but the leak showed how
+[5:57] easily the system could hide who really
+[5:59] owns what. The weakness? Somebody always
+[6:02] has to sign the papers. Leaks,
+[6:05] whistleblowers, and new registers of who
+[6:07] really owns companies keep pulling the
+[6:09] masks off. Technique number six, buy
+[6:11] something expensive, real estate, art,
+[6:15] yachts, jewelry. A big purchase can
+[6:18] swallow a huge amount of money at once
+[6:20] and be sold later as a perfectly normal
+[6:23] profit. Art is especially useful. A
+[6:26] painting is worth whatever someone
+[6:27] agrees to pay for it. The most
+[6:29] spectacular example is the 1MDB scandal.
+[6:32] 1MDB was a Malaysian state investment
+[6:35] fund created to help develop the
+[6:36] country. US prosecutors say about 4 and
+[6:39] 1/2 billion dollars was stolen from it.
+[6:42] The money moved through shell companies
+[6:44] and banks around the world. And then, it
+[6:47] went shopping. Mansions in Beverly Hills
+[6:49] and New York, a super yacht, paintings
+[6:52] by Monet and Van Gogh. It even helped
+[6:54] pay for a Hollywood movie, The Wolf of
+[6:56] Wall Street, a film about financial
+[6:59] fraud partly funded by financial fraud.
+[7:02] The weakness? Spending attracts
+[7:04] attention. The flashier the purchase,
+[7:06] the more people start asking who paid
+[7:08] for it. In 2019, a man accused of being
+[7:11] at the center of the scheme agreed to
+[7:13] give up about 700 million dollars in
+[7:15] assets, including some of those
+[7:17] paintings.
+[7:19] Technique number seven, find a bank that
+[7:21] looks the other way.
+[7:23] Almost every method needs a bank at some
+[7:25] point. So, the easiest path is a bank
+[7:27] that doesn't ask questions. Between 2007
+[7:31] and 2015, a small branch of Danske Bank
+[7:33] in Estonia handled about 200 billion
+[7:36] euros in payments for foreign customers.
+[7:39] Many of those customers were shell
+[7:40] companies with no real business at all.
+[7:43] The bank later said a significant part
+[7:45] of the payments was likely suspicious.
+[7:47] 200 billion euros through one branch in
+[7:51] a country of about 1.3 million people.
+[7:54] The weakness, people on the inside. A
+[7:56] British manager at the branch, Howard
+[7:58] Wilkinson, noticed a client company that
+[8:00] moved hundreds of millions of dollars
+[8:02] while its official accounts showed no
+[8:04] assets at all. In 2013, he blew the
+[8:07] whistle.
+[8:08] Years later, his reports helped expose
+[8:10] one of the largest money laundering
+[8:11] scandals in European history. In 2022,
+[8:14] Danske Bank pleaded guilty to fraud in
+[8:16] the United States and agreed to pay
+[8:18] about 2 billion dollars. Technique
+[8:21] number eight, money that never moves. In
+[8:24] underground banking, money doesn't
+[8:26] travel, trust does. A broker in one city
+[8:29] takes your cash. A partner broker in
+[8:31] another country pays out the same amount
+[8:33] minus a fee. The two brokers settle up
+[8:35] later. Sometimes with goods, sometimes
+[8:37] months later. Networks like hawala are
+[8:40] centuries old and most people who use
+[8:42] them are simply sending money home to
+[8:43] their families. But because there's so
+[8:46] little paper trail, criminals use them,
+[8:48] too. The weakness, the books still have
+[8:50] to balance. Settling up leaves traces in
+[8:53] trade, in bank transfers, and in the
+[8:55] broker's own records. Technique number
+[8:57] nine, crypto. Many people think
+[9:00] cryptocurrency is the perfect laundering
+[9:02] tool. No banks, no borders, no names. In
+[9:06] 2016, hackers stole about 120,000
+[9:09] Bitcoin from an exchange called
+[9:11] Bitfinex. At the time, it was worth
+[9:13] about 71 million dollars. For years, the
+[9:16] stolen coins were moved in small amounts
+[9:18] through dozens of accounts to hide the
+[9:20] trail. Some of it was turned into gold
+[9:22] coins, some into gift cards. But here's
+[9:25] the problem with Bitcoin. Every
+[9:27] transaction is recorded forever on a
+[9:29] public ledger that anyone can read.
+[9:31] Investigators followed the trail. In
+[9:33] 2022, a A in New York was arrested and
+[9:36] the US government seized about 3.6
+[9:39] billion dollars worth of the stolen
+[9:40] Bitcoin. The price of Bitcoin had
+[9:42] soared, and it became the largest
+[9:44] financial seizure in the history of the
+[9:46] US Justice Department. Crypto didn't
+[9:49] hide the money. It kept a perfect diary
+[9:51] of it. So, which technique is the best?
+[9:54] None of them, because they all share the
+[9:56] same weakness. Money always leaves a
+[9:58] trail. Al Capone ran one of the most
+[10:01] famous criminal empires in history.
+[10:03] Prosecutors couldn't prove most of his
+[10:05] crimes. So, in 1931, they convicted him
+[10:08] of something much simpler, tax evasion.
+[10:10] He lived like a millionaire with no
+[10:12] legal income to explain it. He was
+[10:14] sentenced to 11 years. That's still how
+[10:17] investigators work today. They don't
+[10:19] need to see the crime, they just follow
+[10:21] the money, and there's a lot of it to
+[10:22] follow. The UN estimates that every year
+[10:25] 2 to 5% of the entire world economy is
+[10:28] laundered. That's trillions of dollars,
+[10:31] and Europol, the EU's police agency,
+[10:33] estimated that only about 1% of criminal
+[10:36] profits in Europe actually gets
+[10:37] confiscated. So, why does it matter?
+[10:40] Because laundering is what makes crime
+[10:42] pay. Drug trafficking, fraud,
+[10:44] corruption. Without a way to clean the
+[10:46] money, all those profits are almost
+[10:48] useless, rotting in basements, chewed by
+[10:51] rats. Every time a laundering scheme
+[10:53] gets caught, a crime stops paying. So,
+[10:55] next time you walk past an empty
+[10:57] restaurant that's somehow never closes,
+[10:59] maybe it just has very loyal customers,
+[11:02] but maybe somewhere someone is following
+[11:04] the money.
+[11:07] Subscribe, so you won't miss more
+[11:09] interesting topics about economics.

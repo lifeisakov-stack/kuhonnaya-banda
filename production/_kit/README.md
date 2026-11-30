@@ -40,3 +40,6 @@ nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4
 8. Пока идёт TTS, не гонять стиллы и рендер: они делят 4 CPU.
 
 Полный пример проекта на этом наборе — `production/last-man/`.
+
+## Формат ink-doc (скилл `cartoon-doc`)
+`bash production/_kit/new_video.sh <slug> --ink` — рисованная документалка: стик-фигурки с огромной круглой головой, фоны тушью, титры-цифры, один диктор без музыки, жёсткие склейки. Движок: `_kit/ink/src/ink/` (`Guy.tsx` персонажи, `sets.tsx` ~110 фонов, `props.tsx` предметы, `blocks.tsx` строительные блоки, `InkVideo.tsx` сборка). Сцены описываются только в `script.json` (формат — в `.claude/skills/cartoon-doc/SKILL.md`). Озвучка одним голосом: `scripts/tts_narrator.py`. Стиллы и рендер с `COMP=Ink`. Пример: `production/money-laundering/`.
