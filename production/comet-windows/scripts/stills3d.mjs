@@ -10,7 +10,8 @@ const serveUrl = await bundle({ entryPoint: 'src/index.ts' });
 const browser = await openBrowser('chrome', { browserExecutable: '/opt/pw-browsers/chromium', chromiumOptions: { gl: 'swangle' } });
 const comp = await selectComposition({ serveUrl, id: 'Short', puppeteerInstance: browser, chromiumOptions: { gl: 'swangle' } });
 const to = +(process.argv[4] || comp.durationInFrames - 1);
-for (let f = from; f <= to; f += step) {
+const list = process.env.FRAMES ? process.env.FRAMES.split(',').map(Number) : Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+for (const f of list) {
   const out = `stills/f${String(f).padStart(5, '0')}.png`;
   await renderStill({ serveUrl, composition: comp, frame: f, output: out, puppeteerInstance: browser, chromiumOptions: { gl: 'swangle' }, scale: 0.5 });
   process.stdout.write(`${f} `);

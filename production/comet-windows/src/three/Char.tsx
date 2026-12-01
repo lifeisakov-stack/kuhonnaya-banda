@@ -350,7 +350,7 @@ export const Char: React.FC<CharProps> = ({
         </OnHead>
         {(eyes === 'angry' || eyes === 'worried') &&
           ([1, -1] as const).map((s) => (
-            <OnHead key={s} x={s * 0.17} y={0.2} rz={s * (eyes === 'angry' ? -0.4 : 0.35)}>
+            <OnHead key={s} x={s * 0.17} y={0.2} rz={s * (eyes === 'angry' ? 0.4 : -0.35)}>
               <Flat>
                 <planeGeometry args={[0.17, 0.035]} />
               </Flat>

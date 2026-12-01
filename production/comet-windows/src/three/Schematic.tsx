@@ -117,13 +117,13 @@ export const Schematic: React.FC<{ mode: Mode; d: number; label?: string }> = ({
         ))}
         {/* pull arrows */}
         {[-1, 1].map((s) => (
-          <g key={s} transform={`translate(${CX + s * 4.62 * U},${(plateTop + CY + 3.0 * U) / 2})`}>
+          <g key={s} transform={`translate(${CX + s * 4.35 * U},${(plateTop + CY + 3.0 * U) / 2})`}>
             <path d={`M${-s * 30},0 L${s * 10},0`} stroke="#17161c" strokeWidth="12" />
             <path d={`M${s * 34},0 L${s * 4},-26 L${s * 4},26 Z`} fill="#17161c" />
           </g>
         ))}
         {label && (
-          <text x={CX} y={plateTop - 60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={70} fill="#17161c">
+          <text x={CX} y={1500} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={70} fill="#17161c">
             {label}
           </text>
         )}

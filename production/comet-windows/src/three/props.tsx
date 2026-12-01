@@ -33,6 +33,26 @@ export const Cam: React.FC<{ keys: CamKey[]; d: number; shake?: number; ez?: (x:
   return null;
 };
 
+// zigzag crack growing from a corner; flat=true lays it on a horizontal surface (roof)
+const ZIG: [number, number][] = [[0, 0], [0.18, -0.12], [0.26, -0.35], [0.48, -0.44], [0.6, -0.7], [0.85, -0.78], [1.0, -1.1]];
+export const Zig: React.FC<{ n: number; at: [number, number, number]; s?: number; flat?: boolean; w?: number }> = ({ n, at, s = 1, flat, w = 0.05 }) => {
+  const k = Math.max(1, Math.ceil(n * (ZIG.length - 1)));
+  return (
+    <group position={at} rotation={flat ? [-Math.PI / 2, 0, -0.6] : [0, 0, 0]} scale={s}>
+      {ZIG.slice(0, k).map(([x1, y1], i) => {
+        const [x2, y2] = ZIG[i + 1];
+        const L = Math.hypot(x2 - x1, y2 - y1);
+        return (
+          <mesh key={i} position={[(x1 + x2) / 2, (y1 + y2) / 2, 0]} rotation={[0, 0, Math.atan2(y2 - y1, x2 - x1)]}>
+            <planeGeometry args={[L + 0.03, w / s * 1.6]} />
+            <meshBasicMaterial color={INK} side={THREE.DoubleSide} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
 // ---------------------------------------------------------------- sky / clouds
 export const Cloud: React.FC<{ position: [number, number, number]; s?: number; seed?: number }> = ({ position, s = 1, seed = 1 }) => (
   <group position={position} scale={s}>
@@ -57,7 +77,7 @@ export const CloudSea: React.FC<{ y?: number; drift?: number; n?: number; spread
 
 // ---------------------------------------------------------------- jet airliner (Comet-like, nose +X)
 const WIN_X = Array.from({ length: 13 }, (_, i) => -3.6 + i * 0.6);
-export const Jet: React.FC<{ position?: [number, number, number]; rot?: [number, number, number]; scale?: number; adfGlow?: number; peel?: number; breathe?: number; noWings?: boolean }> = ({
+export const Jet: React.FC<{ position?: [number, number, number]; rot?: [number, number, number]; scale?: number; adfGlow?: number; peel?: number; breathe?: number; noWings?: boolean; adfCrack?: number }> = ({
   position = [0, 0, 0],
   rot = [0, 0, 0],
   scale = 1,
@@ -65,6 +85,7 @@ export const Jet: React.FC<{ position?: [number, number, number]; rot?: [number,
   peel = 0,
   breathe = 0,
   noWings,
+  adfCrack = 0,
 }) => {
   const f = useCurrentFrame();
   const r = 0.8;
@@ -105,9 +126,15 @@ export const Jet: React.FC<{ position?: [number, number, number]; rot?: [number,
         {/* ADF cut-outs on the roof: small square holes */}
         {[1.4, 0.4].map((x, i) => (
           <group key={x} position={[x, r - 0.005, 0]}>
-            <M c="#3b3b44" o={0.006} basic>
-              <boxGeometry args={[0.32, 0.03, 0.32]} />
-            </M>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
+              <planeGeometry args={[0.38, 0.38]} />
+              <meshBasicMaterial color="#c9c6be" />
+            </mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
+              <planeGeometry args={[0.3, 0.3]} />
+              <meshBasicMaterial color="#0d0d12" />
+            </mesh>
+            {i === 0 && adfCrack > 0 && <Zig n={adfCrack} at={[0.15, 0.012, 0.15]} s={0.5} flat w={0.012} />}
             {adfGlow > 0 && (
               <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
                 <ringGeometry args={[0.32 + glow * 0.12, 0.42 + glow * 0.14, 4, 1, Math.PI / 4]} />
@@ -140,8 +167,8 @@ export const Jet: React.FC<{ position?: [number, number, number]; rot?: [number,
               </M>
               {/* engines buried in the wing root */}
               {[0.75, 1.5].map((z) => (
-                <M key={z} c="#2a2a30" o={0.01} position={[0.42, 0.02, s * z]} rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[0.16, 0.16, 0.08, 18]} />
+                <M key={z} c="#3b3f4a" o={0.008} position={[0.43, 0.0, s * z]} rotation={[0, 0, Math.PI / 2]} scale={[0.45, 0.06, 1.6]}>
+                  <cylinderGeometry args={[0.16, 0.16, 1, 18]} />
                 </M>
               ))}
             </group>
@@ -178,7 +205,7 @@ export const Seat: React.FC<{ position: [number, number, number]; c?: string }> 
   </group>
 );
 
-export const Cabin: React.FC<{ windowStyle?: 'round' | 'square'; seats?: number; light?: string; sky?: string; breathe?: number }> = ({ seats = 5, sky = '#9fd3ff', breathe = 0 }) => {
+export const Cabin: React.FC<{ windowStyle?: 'round' | 'square'; seats?: number; light?: string; sky?: string; breathe?: number; roofOpen?: number }> = ({ seats = 5, sky = '#9fd3ff', breathe = 0, roofOpen = 0 }) => {
   const f = useCurrentFrame();
   return (
     <group scale={[1, 1 + breathe, 1 + breathe]}>
@@ -194,10 +221,27 @@ export const Cabin: React.FC<{ windowStyle?: 'round' | 'square'; seats?: number;
         <boxGeometry args={[18, 3.4, 0.1]} />
       </M>
       {/* ceiling + bins */}
-      <M c="#f5f1e8" o={0} position={[0, 3.25, 0]}>
-        <boxGeometry args={[18, 0.1, 5]} />
+      {[-1, 1].map((s) => (
+        <M key={s} c="#f5f1e8" o={0} shadow={false} position={[s * 5.3, 3.25, 0]}>
+          <boxGeometry args={[7.4, 0.1, 5]} />
+        </M>
+      ))}
+      <M c="#f5f1e8" o={0.02} shadow={false} position={[roofOpen * 0.6, 3.25 + roofOpen * 4, roofOpen * 1.5]} rotation={[roofOpen * 1.2, roofOpen * 0.8, roofOpen * 0.6]}>
+        <boxGeometry args={[3.2, 0.1, 5]} />
       </M>
-      <M c="#e6dfd0" o={0.015} position={[0, 2.75, -1.2]}>
+      {roofOpen > 0 && (
+        <mesh position={[0, 3.6, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[3.2, 5]} />
+          <meshBasicMaterial color="#86c3ff" side={THREE.DoubleSide} />
+        </mesh>
+      )}
+      {roofOpen > 0 &&
+        Array.from({ length: 10 }).map((_, i) => (
+          <M key={`d${i}`} c="#d8d2c4" o={0.01} shadow={false} position={[(rnd(i) - 0.5) * 3, 3.2 + roofOpen * (1 + rnd(i + 4) * 4), (rnd(i + 2) - 0.5) * 3]} rotation={[rnd(i) * 6 * roofOpen, rnd(i + 1) * 6, 0]}>
+            <boxGeometry args={[0.25, 0.04, 0.18]} />
+          </M>
+        ))}
+      <M c="#e6dfd0" o={0.015} shadow={false} position={[0, 2.75, -1.2]}>
         <boxGeometry args={[18, 0.55, 0.9]} />
       </M>
       {Array.from({ length: 9 }).map((_, i) => (
@@ -216,7 +260,7 @@ export const Cabin: React.FC<{ windowStyle?: 'round' | 'square'; seats?: number;
             <RoundedBox args={[0.78, 0.68, 0.05]} radius={0.16} smoothness={4} position={[0, 0, 0.005]}>
               <meshBasicMaterial color={sky} />
             </RoundedBox>
-            <mesh position={[((f * 0.012 + i * 0.37) % 1.2) - 0.6, -0.12, 0.04]} scale={[1.3, 0.5, 1]}>
+            <mesh position={[((f * 0.008 + i * 0.37) % 0.5) - 0.25, -0.12, 0.04]} scale={[0.9, 0.4, 1]}>
               <circleGeometry args={[0.1, 16]} />
               <meshBasicMaterial color="#ffffff" />
             </mesh>
@@ -235,9 +279,12 @@ export const Cabin: React.FC<{ windowStyle?: 'round' | 'square'; seats?: number;
 
 // ---------------------------------------------------------------- props
 export const Cup: React.FC = () => (
-  <group position={[0, 0.05, 0.08]}>
+  <group position={[0, 0.08, 0.1]} scale={1.7}>
     <M c="#ffffff" o={0.012}>
       <cylinderGeometry args={[0.09, 0.07, 0.16, 16]} />
+    </M>
+    <M c="#2b5fb8" o={0} position={[0, 0.06, 0]}>
+      <cylinderGeometry args={[0.092, 0.092, 0.025, 16]} />
     </M>
     <mesh position={[0, 0.075, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <circleGeometry args={[0.08, 16]} />
@@ -271,7 +318,7 @@ export const ChipBag: React.FC<{ tear?: number; notch?: boolean; position?: [num
       </M>
       {/* crimped ends */}
       {[1, -1].map((v) => (
-        <M key={v} c="#c9c9cf" o={0.015} position={[s * 0.36, v * 0.76, 0]}>
+        <M key={v} c="#b8221c" o={0.015} position={[s * 0.36, v * 0.76, 0]}>
           <boxGeometry args={[0.78, 0.14, 0.12]} />
         </M>
       ))}
@@ -325,7 +372,14 @@ export const HatchPanel: React.FC<{ crack?: number; glow?: number }> = ({ crack 
   const g = glow ? 0.5 + 0.5 * Math.sin(f / 4) : 0;
   return (
     <group>
-      <M c="#c8d2dd" o={0} soft>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <group key={`w${i}`} position={[-2.4 + i * 1.2, 1.7, 0.06]}>
+          <RoundedBox args={[0.7, 0.58, 0.04]} radius={0.15} smoothness={3}>
+            <meshBasicMaterial color="#26385a" />
+          </RoundedBox>
+        </group>
+      ))}
+      <M c="#e8e6e0" o={0} soft>
         <boxGeometry args={[6, 6, 0.1]} />
       </M>
       {/* rivet rows */}
@@ -338,7 +392,7 @@ export const HatchPanel: React.FC<{ crack?: number; glow?: number }> = ({ crack 
         )),
       )}
       {/* hatch: square with sharp corners */}
-      <M c="#5d6875" o={0.045} position={[0, 0, 0.04]}>
+      <M c="#4b5560" o={0.045} position={[0, 0, 0.04]}>
         <boxGeometry args={[1.2, 1.2, 0.04]} />
       </M>
       <M c="#9aa6b3" o={0} position={[0, 0, 0.065]}>
@@ -393,16 +447,18 @@ export const Tank: React.FC<{ breathe?: number; burst?: number; bubbles?: number
             </RoundedBox>
           </group>
         ))}
+        {/* wings sticking out through the tank walls (as in the real test rig) + tail */}
+        <M c="#e4e2dc" o={0.03} position={[0.6, -0.7, 0]}>
+          <boxGeometry args={[2.2, 0.16, 9.5]} />
+        </M>
+        <M c="#e4e2dc" o={0.03} position={[-4.1, 1.6, 0]} rotation={[0, 0, 0.5]}>
+          <boxGeometry args={[1.3, 1.6, 0.12]} />
+        </M>
         {/* square hatch */}
         <M c="#6b7682" o={0.03} position={[2.6, -0.25, 1.42]}>
           <boxGeometry args={[0.8, 0.8, 0.06]} />
         </M>
-        {burst > 0 && (
-          <mesh position={[3.0 + burst * 0.2, -0.65 - burst * 0.25, 1.48]} rotation={[0, 0, -0.7]}>
-            <planeGeometry args={[0.9 * burst, 0.07]} />
-            <meshBasicMaterial color={INK} />
-          </mesh>
-        )}
+        {burst > 0 && <Zig n={burst} at={[3.0, -0.65, 1.5]} s={1.6} />}
       </group>
       {/* water volume */}
       <mesh position={[0, 2.4, 0]}>

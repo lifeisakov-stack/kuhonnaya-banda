@@ -36,7 +36,7 @@ export const STARTS = LINES.map((l) => {
   return s;
 });
 export const TOTAL = acc + 12;
-const WORDS = words as Record<string, [string, number, number][]>;
+const WORDS = words as unknown as Record<string, [string, number, number][]>;
 
 // ---------------------------------------------------------------- building blocks for shots
 export const Stage: React.FC<{ sky?: string; children: React.ReactNode; overlay?: React.ReactNode; lights?: React.ReactNode; fog?: [string, number, number] }> = ({
