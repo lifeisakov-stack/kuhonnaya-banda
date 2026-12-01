@@ -40,3 +40,17 @@ nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4
 8. Пока идёт TTS, не гонять стиллы и рендер: они делят 4 CPU.
 
 Полный пример проекта на этом наборе — `production/last-man/`.
+
+## 3D-тун Shorts (вертикаль 1080×1920) — `src/three/`
+Стиль вирусных роликов v11–v14 (разбор `analysis/2026-12-01-3d-toon-shorts.md`). Старт: `bash production/_kit/new_video.sh <slug> --3d`. Полный порядок работы и агенты-проверяющие — в скилле `.claude/skills/toon3d-shorts/SKILL.md`, пример — `production/comet-windows/`.
+| Файл | Что даёт |
+|---|---|
+| `src/three/toon.tsx` | `<M c o>` — тун-заливка в 3 тона + чёрная обводка (inverted hull), `Lights`, easing |
+| `src/three/Char.tsx` | персонаж: голова-шар с плоским лицом, тело-фасоль, ноги-палки; эмоции, позы, шляпы, халат, очки, предмет в руке |
+| `src/three/props.tsx` | `Cam` (ключи камеры, склейки), `Jet`, `CloudSea`, `Cabin`, `Seat`, `Tank`, `HatchPanel`, `ChipBag`, `Hangar`, `Floor` |
+| `src/three/Schematic.tsx` | «чертёж» на кремовой сетке: линии силы вокруг выреза |
+| `src/three/Short.tsx` | сборка, `Parts` (склейки), `Stage`, HUD (`Tag`, `Counter`, `Stamp`, `Flash`), субтитры по слову |
+| `scripts/fast_audio.py` | вырезка пауз + ускорение озвучки → `timings.json`, `words.json` |
+| `scripts/bed.py` | процедурная музыка + SFX → `public/bed.wav` |
+| `scripts/stills3d.mjs` | QA-кадры и контактные листы |
+| `scripts/render3d.sh` | рендер `--gl=swangle` → `out/short_720.mp4` |

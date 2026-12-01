@@ -1,0 +1,26 @@
+{
+  "name": "kb-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Short out/video.mp4 --gl=swangle"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/bundler": "^4.0.300",
+    "@remotion/cli": "4.0.300",
+    "@remotion/google-fonts": "^4.0.300",
+    "@remotion/renderer": "^4.0.300",
+    "@remotion/three": "^4.0.300",
+    "@types/three": "^0.170.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.300",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

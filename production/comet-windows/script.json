@@ -1,0 +1,128 @@
+[
+ {
+  "id": "s01",
+  "text": "A tiny hole in the roof tore the world's first jet airliner apart. In mid-air.",
+  "sfx": [
+   [
+    "boom",
+    0.72
+   ]
+  ],
+  "seed": 3
+ },
+ {
+  "id": "s02",
+  "text": "Imagine you're on board. It's 1954, the fastest airliner in service. Smooth, quiet, high above the clouds. You sip your tea."
+ },
+ {
+  "id": "s03",
+  "text": "Then, out over the sea, the roof above you just tears open.",
+  "sfx": [
+   [
+    "boom",
+    0.2
+   ],
+   [
+    "crack",
+    0.18
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "text": "They make dozens of fixes. Three months later, it happens again. Same kind of plane.",
+  "sfx": [
+   [
+    "thud",
+    0.72
+   ]
+  ]
+ },
+ {
+  "id": "s05",
+  "text": "Nobody knows why. So engineers drop a whole Comet into a giant tank of water."
+ },
+ {
+  "id": "s06",
+  "text": "They pump the cabin up and down, like a flight. Again and again. Day and night."
+ },
+ {
+  "id": "s07",
+  "text": "After about three thousand flights, real and simulated, the metal splits open.",
+  "sfx": [
+   [
+    "crack",
+    0.62
+   ],
+   [
+    "boom",
+    0.63
+   ]
+  ]
+ },
+ {
+  "id": "s08",
+  "text": "And the crack starts at a corner. The sharp corner of a square hatch.",
+  "sfx": [
+   [
+    "crack",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s09",
+  "text": "But how can one tiny corner bring down a jet?"
+ },
+ {
+  "id": "s10",
+  "text": "You see, think about a bag of chips. Pull on it all day, and it holds. Give it one tiny notch, and it rips in a second.",
+  "sfx": [
+   [
+    "pop",
+    0.56
+   ],
+   [
+    "rip",
+    0.79
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "Because the force rushes to the sharpest point."
+ },
+ {
+  "id": "s12",
+  "text": "Every flight, the cabin puffs up like a balloon. And any sharp corner in the skin takes the most strain. Again and again. Until it cracks.",
+  "sfx": [
+   [
+    "crack",
+    0.85
+   ]
+  ],
+  "seed": 3
+ },
+ {
+  "id": "s13",
+  "text": "A rounded corner has no sharp point. The force flows around it."
+ },
+ {
+  "id": "s14",
+  "text": "Now, you've probably heard it was the square passenger windows. It wasn't. Those already had rounded corners.",
+  "sfx": [
+   [
+    "thud",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s15",
+  "text": "On the first crash, the crack began at a small square cutout in the roof. Made for a navigation antenna."
+ },
+ {
+  "id": "s16",
+  "text": "That's why every opening in a plane's skin is shaped to spread the stress. Because one sharp corner once tore a whole jet apart."
+ }
+]

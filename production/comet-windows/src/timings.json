@@ -1,0 +1,82 @@
+[
+ {
+  "id": "s01",
+  "dur": 3.685,
+  "audio": true
+ },
+ {
+  "id": "s02",
+  "dur": 7.464,
+  "audio": true
+ },
+ {
+  "id": "s03",
+  "dur": 2.853,
+  "audio": true
+ },
+ {
+  "id": "s04",
+  "dur": 4.388,
+  "audio": true
+ },
+ {
+  "id": "s05",
+  "dur": 4.092,
+  "audio": true
+ },
+ {
+  "id": "s06",
+  "dur": 5.336,
+  "audio": true
+ },
+ {
+  "id": "s07",
+  "dur": 4.275,
+  "audio": true
+ },
+ {
+  "id": "s08",
+  "dur": 3.209,
+  "audio": true
+ },
+ {
+  "id": "s09",
+  "dur": 1.991,
+  "audio": true
+ },
+ {
+  "id": "s10",
+  "dur": 6.277,
+  "audio": true
+ },
+ {
+  "id": "s11",
+  "dur": 2.185,
+  "audio": true
+ },
+ {
+  "id": "s12",
+  "dur": 6.866,
+  "audio": true
+ },
+ {
+  "id": "s13",
+  "dur": 3.274,
+  "audio": true
+ },
+ {
+  "id": "s14",
+  "dur": 4.926,
+  "audio": true
+ },
+ {
+  "id": "s15",
+  "dur": 4.782,
+  "audio": true
+ },
+ {
+  "id": "s16",
+  "dur": 5.979,
+  "audio": true
+ }
+]
