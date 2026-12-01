@@ -9,7 +9,7 @@ bash production/_kit/new_video.sh <slug>      # → production/<slug>/ c уст�
 ## Что внутри
 | Файл | Что даёт |
 |---|---|
-| `src/lib/Person.tsx` | Риг персонажа: `Person`, `Hero` (красное худи, «ёжик»), `Woman` (по `seed`: причёска, цвет, платье или брюки). Ноги на IK с коленями и ботинками; руки из двух частей с рукавами и кистями; худи, платье, халат, каска, кепка, корона, шарф; глаза с радужкой и плавным морганием, брови, нос, 6 ртов; дыхание, наклон головы. Позы рук: `down up wave hold cheer point forward bat hips run`; предметы: `cup coffee phone clipboard`; `walk`, `run`, `facing`, `look`, `old`, `skin` (статуя). |
+| `src/lib/Person.tsx` | Риг персонажа: `Person`, `Hero` (красное худи, «ёжик»), `Woman` (по `seed`: причёска, цвет, платье или брюки). Ноги на IK с коленями и ботинками; руки из двух частей с рукавами и кистями; худи, платье, халат, каска, кепка, корона, шарф; глаза с радужкой и плавным морганием, брови, нос, 6 ртов; дыхание, наклон головы. Позы рук: `down up wave hold cheer point forward bat hips run`; предметы: `cup coffee phone clipboard`; `walk`, `run`, `facing`, `look`, `old`, `skin` (статуя), `tired` (0..1 — опущенные веки и мешки под глазами). |
 | `src/lib/InBed.tsx` | Человек лежит в кровати: голова на подушке, одеяло по форме тела и «дышит», рука поверх, Z-Z-Z. `eyes="closed" \| "normal" \| "wide"`. |
 | `src/lib/World.tsx` | `Sky` (облака плывут, звёзды мерцают), `Cloud`, `Moon`, `Sun`, `Buildings`, `Ground`, `Road` (бегущая разметка), `Car` (`truck`, колёса крутятся по x), `StreetLamp`, `Room`, `Window`, `Bed`, `Door`, `Table`, `Plant`, `Palm`, `Lamp`, `TV`, `Plane`, `Globe`, `Spot`; HUD: `Badge`, `BigText`, `Counter` (не уезжают при наезде камеры). |
 | `src/lib/Crowd.tsx` | Толпа из `Woman` в несколько рядов с глубиной. |
@@ -39,4 +39,4 @@ nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4
 7. **Пользователю** отправлять `out/video_720p.mp4` (~30 МБ): файл на 200 МБ с телефона не скачивается. Если и он не открывается — две части по ~16 МБ.
 8. Пока идёт TTS, не гонять стиллы и рендер: они делят 4 CPU.
 
-Полный пример проекта на этом наборе — `production/last-man/`.
+Полные примеры проектов на этом наборе — `production/last-man/` и `production/no-sleep/` (38 сцен: кухни, офис, POV из машины, мозг, крысы, графики).

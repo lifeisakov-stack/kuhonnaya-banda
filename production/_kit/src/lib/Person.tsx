@@ -38,6 +38,7 @@ export type PersonProps = {
   hairTint?: string;
   sweat?: boolean;
   blush?: boolean;
+  tired?: number; // 0..1: drooping eyelids + dark bags under the eyes (sleep loss)
 };
 
 const SKIN0 = '#15131c';
@@ -90,6 +91,7 @@ export const Person: React.FC<PersonProps> = ({
   hairTint,
   sweat = false,
   blush,
+  tired = 0,
 }) => {
   const SKIN = skin ?? SKIN0;
   const statue = skin !== undefined;
@@ -685,6 +687,22 @@ export const Person: React.FC<PersonProps> = ({
             {hairFront()}
             {eyeEl(-19)}
             {eyeEl(19)}
+            {tired > 0 && eyes !== 'closed' && eyes !== 'sleep' && eyes !== 'hearts' &&
+              [-19, 19].map((dx) => {
+                const cx = dx + turn;
+                const cy = headY - 4;
+                const h = eyes === 'wide' ? 18.5 : 15.5;
+                const w = eyes === 'wide' ? 15.5 : 13;
+                const lidY = cy - h - 3 + tired * h * 1.05;
+                return (
+                  <g key={`t${dx}`}>
+                    <path d={`M ${cx - w - 3} ${cy - h - 5} L ${cx + w + 3} ${cy - h - 5} L ${cx + w + 3} ${lidY} Q ${cx} ${lidY + 3} ${cx - w - 3} ${lidY} Z`} fill={SKIN} />
+                    <path d={`M ${cx - w - 1} ${lidY} Q ${cx} ${lidY + 3} ${cx + w + 1} ${lidY}`} stroke="#fff" strokeOpacity={0.35} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+                    <path d={`M ${cx - w + 1} ${cy + h + 3} Q ${cx} ${cy + h + 9 + tired * 3} ${cx + w - 1} ${cy + h + 3}`} stroke="#8a5aa8" strokeOpacity={0.35 + tired * 0.55} strokeWidth={3 + tired * 2.5} fill="none" strokeLinecap="round" />
+                    <path d={`M ${cx - w + 4} ${cy + h + 10} Q ${cx} ${cy + h + 15} ${cx + w - 4} ${cy + h + 10}`} stroke="#8a5aa8" strokeOpacity={tired * 0.45} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+                  </g>
+                );
+              })}
             {brows()}
             {nose()}
             {(blush ?? (dress || eyes === 'hearts')) && (
