@@ -1,48 +1,0 @@
-
-********
-Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
-********
- 
-/bin/sh: 1: sox: not found
-SoX could not be found!
-
-    If you do not have SoX, proceed here:
-     - - - http://sox.sourceforge.net/ - - -
-
-    If you do (or think that you should) have SoX, double-check your
-    path variables.
-    
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  4.56it/s]Fetching 4 files:  50%|█████     | 2/4 [00:00<00:00,  4.01it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.49it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.49it/s]
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s01 27.6 5.4
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s02 53.5 10.3
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s03 20.2 3.8
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s04 31.4 6.0
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s05 26.7 5.3
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s06 44.4 8.4
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s07 30.6 5.8
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s08 22.8 4.3
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s09 13.6 2.6
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s10 45.9 8.9
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s11 14.6 2.8
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s12 55.6 9.5
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s13 23.1 4.3
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s14 257.7 6.7
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s15 33.8 6.6
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-s16 40.8 7.8
-ALL DONE
