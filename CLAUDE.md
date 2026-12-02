@@ -9,6 +9,7 @@
 3. `script-critic` — оценка по 12 критериям и переписывание до среднего ≥ 4.3. Обязателен для каждого сценария.
 4. `packaging-title-thumbnail` — названия, обложки, описание, Shorts.
 5. `storyboard-and-production` — раскадровка, промпты картинок, озвучка, сборка аниматика `assemble.py`.
+- Вспомогательный: `cli-hub-meta-skill` — найти и поставить готовую CLI-связку для программы (GIMP, Blender, Kdenlive, Audacity…) из каталога CLI-Hub (`pip install cli-anything-hub`, затем `cli-hub search/install`). Генератор новых связок — плагин `cli-anything` (`/plugin marketplace add HKUDS/CLI-Anything`, `/plugin install cli-anything`).
 
 ## Правила
 - Отвечать пользователю по-русски. Ролики могут быть на EN или RU.
