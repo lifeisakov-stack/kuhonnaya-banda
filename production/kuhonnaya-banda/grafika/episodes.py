@@ -267,6 +267,162 @@ def selfi():
     build_episode("kuhonnaya_banda_selfi", shots, "Кто из троих вышел лучше всех?", {1: COL["kipish"], 3: COL["tosha"], 5: COL["puzya"]}, end)
 
 
+# ================================================================ СЕРИЯ «ПАРОЛЬ ОТ WI-FI»
+def ding():
+    t = np.linspace(0, 0.9, int(SR * 0.9), False)
+    return ((np.sin(2 * np.pi * 1760 * t) * 0.5 + np.sin(2 * np.pi * 2637 * t) * 0.25) * np.exp(-t * 6) * 0.35).astype(np.float32)
+
+
+def buzz(dur=0.45):
+    t = np.linspace(0, dur, int(SR * dur), False)
+    sq = np.sign(np.sin(2 * np.pi * 110 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 116 * t)) * 0.5
+    env = np.minimum(1, np.minimum(t / 0.01, (dur - t) / 0.05))
+    return (sq * env * 0.16).astype(np.float32)
+
+
+def tick():
+    return click(0.25)
+
+
+def wifi_screen(x, y, w, h, st, mode, dots=0, shake=0):
+    """Содержимое экрана телефона phone(x, y, w, h): mode = load | pass | wrong."""
+    cx, cy = x + shake, y - 35 - h / 2
+    k = (w - 26) / 250  # рисуем в координатах экрана шириной 250
+    g = f'<g transform="translate({cx},{cy}) scale({k})">'
+    if mode == "load":
+        a = st["t"] * 360
+        for i in range(8):
+            ang = math.radians(a + i * 45)
+            op = 0.15 + 0.85 * i / 7
+            g += f'<circle cx="{math.cos(ang)*55:.1f}" cy="{math.sin(ang)*55 - 40:.1f}" r="13" fill="#4A6278" opacity="{op:.2f}"/>'
+        g += f'<text x="0" y="90" font-family="{SUBFONT}" font-weight="800" font-size="38" text-anchor="middle" fill="#E04A3A">Нет сети</text>'
+    else:
+        # иконка Wi-Fi
+        for r in (70, 46, 22):
+            g += f'<path d="M{-r},{-130 + 0.0} A{r},{r} 0 0 1 {r},-130" fill="none" stroke="#4A6278" stroke-width="12" stroke-linecap="round" transform="translate(0,{r*0.55})"/>'
+        g += f'<circle cx="0" cy="-88" r="9" fill="#4A6278"/>'
+        g += f'<text x="0" y="-20" font-family="{SUBFONT}" font-weight="800" font-size="34" text-anchor="middle" fill="#2B2B2B">«Кухня»</text>'
+        col = "#E04A3A" if mode == "wrong" else "#4A6278"
+        g += f'<rect x="-105" y="15" width="210" height="70" rx="14" fill="#fff" stroke="{col}" stroke-width="6"/>'
+        g += f'<text x="0" y="66" font-family="{SUBFONT}" font-weight="800" font-size="40" text-anchor="middle" fill="#2B2B2B">{"•" * dots}</text>'
+        if mode == "wrong":
+            for i, wd in enumerate(("Неверный", "пароль")):
+                g += f'<text x="0" y="{135 + i * 40}" font-family="{SUBFONT}" font-weight="800" font-size="36" text-anchor="middle" fill="#E04A3A">{wd}</text>'
+    return g + '</g>'
+
+
+def wifi():
+    PH = (308, CY + 45, 104, 200)  # узкий телефон на краю столешницы, в щели между Кипишем и Тошей (лица не закрывает)
+
+    def ph(st, mode="load", dots=0, shake=0):
+        x, y, w, h = PH
+        return phone(x + shake, y, w, h) + wifi_screen(x, y, w, h, st, mode, dots, shake)
+
+    def k_panic(st):
+        sh = math.sin(st["t"] * 50) * 5
+        w = kitchen() + tosha(TX, CY, blink(st, dict(eyes="open", brows="worried", mouth="o", look=(-1, 0)))) \
+            + puzya(PX, CY, blink(st, dict(eyes="wide", brows="worried", mouth="o", look=(-1, 0)), ph=1)) \
+            + f'<g transform="translate({sh},0)">' + kipish(KX, CY, talkm(st, dict(eyes="wide", brows="worried", mouth="open")), bob(st, 18), steam=3) + '</g>' \
+            + ph(st)
+        return cam(w, 250, 1.9, st, 0.08)
+
+    def t_smug(st):
+        w = kitchen() + kipish(KX, CY, blink(st, dict(eyes="open", brows="worried", mouth="frown", look=(1, 0)))) \
+            + puzya(PX, CY, blink(st, dict(eyes="open", brows="arch", mouth="o", look=(-1, 0)), ph=1)) \
+            + tosha(TX, CY, talkm(st, dict(eyes="half", brows="smug", mouth="smirk")), -10 + bob(st, 8), shine=(int(st["t"] * 4) % 2 == 0)) \
+            + ph(st)
+        return cam(w, 420, 1.8, st)
+
+    def screen(st):
+        t = st["t"]
+        dots = min(8, int(t / 0.11))
+        wrong = t > 1.15
+        shake = math.sin(t * 70) * 14 if 1.15 < t < 1.5 else 0
+        x, y, w, h = 540, 1560, 560, 1000
+        bg = kitchen() + '<rect width="1080" height="1920" fill="#000" opacity="0.45"/>'
+        g = bg + phone(x + shake, y, w, h, stand=False) + wifi_screen(x, y, w, h, st, "wrong" if wrong else "pass", dots, shake)
+        if wrong:
+            g += sfx(540, 470, "БЗЗ!", "#E04A3A", 110, -6)
+        return g
+
+    def t_drop(st):
+        w = kitchen() + kipish(KX, CY, blink(st, dict(eyes="open", brows="worried", mouth="line", look=(1, 0)))) \
+            + puzya(PX, CY, blink(st, dict(eyes="open", brows="worried", mouth="frown", look=(-1, 0)), ph=1)) \
+            + tosha(TX, CY, talkm(st, dict(eyes="wide", brows="worried", mouth="wavy", sweat=True), "o"), 8) \
+            + ph(st, "wrong", 8)
+        return cam(w, 440, 2.0, st, 0.1)
+
+    def k_rage(st):
+        sh = math.sin(st["t"] * 60) * 7
+        w = kitchen() + tosha(TX, CY, blink(st, dict(eyes="wide", brows="worried", mouth="line", look=(-1, 0)))) \
+            + puzya(PX, CY, blink(st, dict(eyes="wide", brows="worried", mouth="o", look=(-1, 0)), ph=1)) \
+            + f'<g transform="translate({sh},0)">' + kipish(KX, CY, talkm(st, dict(eyes="open", brows="angry", mouth="line", vein=True)), bob(st, 20), steam=3) + '</g>' \
+            + ph(st, "wrong", 8)
+        if st["p"] > 0.45:
+            w += sfx(260, 1020, "ФЬЮ-Ю!", "#BFE0F3", 74, -12)
+        return cam(w, 240, 2.0, st, 0.12)
+
+    def p_guilty(st):
+        w = kitchen() + kipish(KX, CY, dict(eyes="open", brows="angry", mouth="line", look=(1, 0))) \
+            + tosha(TX, CY, dict(eyes="open", brows="worried", mouth="line", look=(1, 0))) \
+            + puzya(PX, CY, talkm(st, blink(st, dict(eyes="open", brows="worried", mouth="wavy", look=(-1, 0), sweat=True)), "o"), bob(st, 10))
+        if st["p"] > 0.6:
+            w += sfx(720, 1080, "буль", "#BFE0F3", 58, 8)
+        return cam(w, 760, 2.0, st)
+
+    def turn(st):
+        q = st["t"] > 0.35
+        lk = (1, 0) if q else (0, 0)
+        w = kitchen() + kipish(KX, CY, dict(eyes="half", brows="angry", mouth="line", look=lk)) \
+            + tosha(TX, CY, dict(eyes="half", brows="angry", mouth="line", look=lk)) \
+            + puzya(PX, CY, dict(eyes="wide", brows="worried", mouth="wavy", look=(-1, 0), sweat=True), -abs(math.sin(st["t"] * 14)) * (6 if q else 0)) \
+            + ph(st, "wrong", 8)
+        return cam(w, 540, 1.05, st, 0.04)
+
+    def pal1(st):
+        ex = blink(st, dict(eyes="half", brows="arch", mouth="smirk"))
+        return camera(floor_room() + palych(*FR, talkm(st, ex)), 540, 900, 1.0 + 0.05 * ease(st["p"]), ay=900)
+
+    def pal2(st):
+        ex = blink(st, dict(eyes="half", brows="arch", mouth="line"))
+        return camera(floor_room() + palych(*FR, talkm(st, ex)), 470, 640, 1.3 + 0.12 * ease(st["p"]), ay=760)
+
+    def stare(st):
+        q = ease(st["t"] / 0.4)
+        w = kitchen() + kipish(KX, CY, dict(eyes="wide", brows="worried", mouth="line", look=(1, -0.6), sweat=st["t"] > 0.6)) \
+            + tosha(TX, CY, dict(eyes="half", brows="angry", mouth="line", look=(-1, 0) if q > 0.5 else (0, 0))) \
+            + puzya(PX, CY, dict(eyes="half", brows="angry", mouth="line", look=(-1, 0) if q > 0.5 else (0, 0)))
+        return camera(w, 380 - 120 * ease(st["p"]), CY, 1.15 + 0.6 * ease(st["p"]), ay=1470)
+
+    def k_quiet(st):
+        w = kitchen() + tosha(TX, CY, dict(eyes="half", brows="angry", mouth="line", look=(-1, 0))) \
+            + puzya(PX, CY, dict(eyes="half", brows="angry", mouth="line", look=(-1, 0))) \
+            + kipish(KX, CY, talkm(st, dict(eyes="open", brows="worried", mouth="wavy", look=(1, -0.7), sweat=True), "whisper"), 6)
+        return cam(w, 220, 2.2, st, 0.05)
+
+    def end(st):
+        w = kitchen() + kipish(KX, CY, dict(eyes="open", brows="worried", mouth="wavy", look=(1, -0.6), sweat=True)) \
+            + tosha(TX, CY, dict(eyes="half", brows="smug", mouth="smirk", look=(-1, 0)), -abs(math.sin(st["t"] * 6 + 1)) * 8) \
+            + puzya(PX, CY, dict(eyes="happy", mouth="smile"), -abs(math.sin(st["t"] * 6 + 2)) * 10) \
+            + ph(st, "wrong", 8)
+        return cam(w, 540, 1.0, st, 0.03)
+
+    shots = [
+        Shot(k_panic, "W01", "kipish", "А-а-а! Интернет пропал!", lead=0.1, sfx=[(0.0, whistle(1.4) * 0.6)]),
+        Shot(t_smug, "W02", "tosha", "Спокойно. Я знаю пароль.", sfx=[(0.05, ding())]),
+        Shot(screen, dur=1.9, sfx=[(0.11 * i, click(0.2)) for i in range(8)] + [(1.15, buzz())]),
+        Shot(t_drop, "W03", "tosha", "…Его поменяли.", lead=0.3, tail=0.3),
+        Shot(k_rage, "W04", "kipish", "Кто посмел?! Я ЗАКИПАЮ!", lead=0.1, sfx=[(0.3, whistle(1.6) * 0.8)], tail=0.25),
+        Shot(p_guilty, "W05", "puzya", "Я ничего не трогала! Я только помыла роутер…", sfx=[(1.6, pop(300))], tail=0.3),
+        Shot(turn, dur=1.2, sfx=[(0.3, whoosh(0.4))]),
+        Shot(pal1, "W06", "palych", "Роутер в порядке. Пароль сменил я.", sub_pos="bottom", sfx=[(0.05, click(0.4))]),
+        Shot(pal2, "W07", "palych", "Новый пароль: «Кто съел мой сыр».", sub_pos="bottom", tail=0.5),
+        Shot(stare, dur=1.7, sfx=[(0.1 + 0.5 * i, tick()) for i in range(4)]),
+        Shot(k_quiet, "W08", "kipish", "…А это с пробелами?", lead=0.2, tail=0.7),
+    ]
+    build_episode("kuhonnaya_banda_wifi", shots, "А у вас дома кто главный по Wi-Fi?", {5: COL["kipish"], 7: COL["palych"]}, end)
+
+
 if __name__ == "__main__":
     for e in sys.argv[1:]:
-        {"dieta": dieta, "gromche": gromche, "selfi": selfi}[e]()
+        {"dieta": dieta, "gromche": gromche, "selfi": selfi, "wifi": wifi}[e]()

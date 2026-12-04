@@ -8,3 +8,7 @@
 
 Нужно: python3, Pillow, numpy, soundfile, scipy, rsvg-convert, ffmpeg, шрифт Open Sans.
 Озвучка: `ozvuchka_lokalno.py` (Qwen3-TTS, клонирование с образцов; голос Кипиша — golosa_obrazcy/kipish.wav, вырезан из серии 1).
+- Серия «Пароль от Wi-Fi» (`episodes.py wifi`, 04.12.2026) — пример немого кадра с экраном телефона и двойного поворота в финале.
+
+Запуск на чистом сервере: `apt-get install -y librsvg2-bin fonts-open-sans && pip install soundfile scipy pillow numpy`.
+Пути к озвучке и рабочей папке — переменные `KB_AUDIO` и `KB_WORK` (по умолчанию /home/claude/...).

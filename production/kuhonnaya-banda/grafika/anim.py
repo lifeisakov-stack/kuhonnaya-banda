@@ -6,7 +6,8 @@ from geroi import *
 
 FPS = 30
 SR = 24000
-AUD = "/home/claude/tts/audio"
+AUD = os.environ.get("KB_AUDIO", "/home/claude/tts/audio")  # папка с W01.wav… от ozvuchka_lokalno.py
+WORK = os.environ.get("KB_WORK", "/home/claude/work")       # куда класть кадры и mp4
 
 
 # ------------------------------------------------------------ аудио-утилиты
@@ -118,7 +119,7 @@ def word_times(text, start, speech):
 
 
 def build_episode(name, shots, end_text, end_hi, end_build):
-    outdir = f"/home/claude/work/render/{name}"
+    outdir = f"{WORK}/render/{name}"
     if os.path.exists(outdir):
         shutil.rmtree(outdir)
     os.makedirs(outdir + "/png")
@@ -173,7 +174,7 @@ def build_episode(name, shots, end_text, end_hi, end_build):
             open(f"{outdir}/png/u{uniq[h]:05d}.svg", "w").write(s)
         order.append(uniq[h])
     print(name, "frames", len(order), "unique", len(uniq), flush=True)
-    subprocess.run(f"ls {outdir}/png/*.svg | xargs -P 2 -I{{}} sh -c 'rsvg-convert -w {W} -h {H} \"{{}}\" -o \"${{0%.svg}}.png\"' {{}}", shell=True, check=True)
+    subprocess.run(f"ls {outdir}/png/*.svg | xargs -P 4 -I{{}} sh -c 'rsvg-convert -w {W} -h {H} \"{{}}\" -o \"${{0%.svg}}.png\"' {{}}", shell=True, check=True)
     lst = open(f"{outdir}/list.txt", "w")
     for i in order:
         lst.write(f"file 'png/u{i:05d}.png'\nduration {1/FPS:.6f}\n")
@@ -181,7 +182,7 @@ def build_episode(name, shots, end_text, end_hi, end_build):
     lst.close()
     audio = np.clip(audio[: int(SR * total)], -1, 1)
     sf.write(f"{outdir}/audio.wav", audio, SR)
-    out = f"/home/claude/work/{name}.mp4"
+    out = f"{WORK}/{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{outdir}/list.txt", "-i", f"{outdir}/audio.wav",
                     "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", out], check=True)

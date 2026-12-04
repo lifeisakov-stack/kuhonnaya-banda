@@ -6,6 +6,10 @@ OUT = "#1e1e1e"
 LW = 10
 SUBFONT = "Open Sans"
 SUBFONT_FILE = "/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf"
+import os as _os
+if not _os.path.exists(SUBFONT_FILE):  # на чистом сервере: apt install fonts-open-sans
+    SUBFONT_FILE = next((p for p in ("/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf",
+                                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if _os.path.exists(p)), SUBFONT_FILE)
 CY = 1460          # линия столешницы
 BLUSH = "#F7A9A8"
 
