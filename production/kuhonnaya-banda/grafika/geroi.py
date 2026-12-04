@@ -450,3 +450,56 @@ def render(svg, path):
     tmp = path[:-4] + ".svg"
     open(tmp, "w").write(svg)
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), tmp, "-o", path], check=True)
+
+
+# ------------------------------------------------------------ новогоднее (серия «Тайный Санта»)
+def garland(t, y0=600, n=12, sag=55):
+    """Гирлянда-провод с лампочками поперёк кадра; лампочки мигают по очереди."""
+    cols = ("#FF5A4E", "#FFD43B", "#4CD964", "#5AC8FA")
+    pts = []
+    s = ""
+    for seg in range(3):
+        x0, x1 = -20 + seg * 380, 360 + seg * 380
+        s += f'<path d="M{x0},{y0} Q{(x0+x1)/2},{y0+sag*2} {x1},{y0}" fill="none" stroke="{OUT}" stroke-width="5"/>'
+        for i in range(1, 5):
+            u = i / 5
+            x = (1-u)**2*x0 + 2*u*(1-u)*(x0+x1)/2 + u*u*x1
+            y = (1-u)**2*y0 + 2*u*(1-u)*(y0+sag*2) + u*u*y0
+            pts.append((x, y))
+    for i, (x, y) in enumerate(pts):
+        c = cols[i % 4]
+        on = (int(t * 3) + i) % 3 != 0
+        if on:
+            s += f'<circle cx="{x:.1f}" cy="{y+22:.1f}" r="26" fill="{c}" opacity="0.35"/>'
+        s += f'<rect x="{x-7:.1f}" y="{y-4:.1f}" width="14" height="12" rx="3" fill="#555" stroke="{OUT}" stroke-width="3"/>'
+        s += f'<ellipse cx="{x:.1f}" cy="{y+22:.1f}" rx="11" ry="16" fill="{c if on else "#8A8A8A"}" stroke="{OUT}" stroke-width="4"/>'
+    return s
+
+
+def gift(x, base, w, h, color="#E04A3A", ribbon="#FFD43B", opened=False):
+    """Коробка с лентой и бантом; opened — крышка сдвинута вбок, коробка пустая."""
+    g = ""
+    if not opened:
+        g += f'<rect x="{x-w/2}" y="{base-h}" width="{w}" height="{h}" rx="8" fill="{color}" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+        g += f'<rect x="{x-w/2-8}" y="{base-h-22}" width="{w+16}" height="28" rx="6" fill="{color}" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+        g += f'<rect x="{x-12}" y="{base-h-22}" width="24" height="{h+22}" fill="{ribbon}" stroke="{OUT}" stroke-width="4"/>'
+        by = base - h - 24
+        g += f'<path d="M{x},{by} C{x-50},{by-45} {x-62},{by+10} {x},{by} C{x+62},{by+10} {x+50},{by-45} {x},{by} Z" fill="{ribbon}" stroke="{OUT}" stroke-width="5" stroke-linejoin="round"/>'
+    else:
+        g += f'<rect x="{x-w/2}" y="{base-h*0.6}" width="{w}" height="{h*0.6}" rx="8" fill="{color}" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+        g += f'<rect x="{x-12}" y="{base-h*0.6}" width="24" height="{h*0.6}" fill="{ribbon}" stroke="{OUT}" stroke-width="4"/>'
+    return g
+
+
+def ribbon_bow(x, y, s=1.0, color="#E04A3A"):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M0,0 C-60,-50 -75,15 0,0 C75,15 60,-50 0,0 Z" fill="{color}" stroke="{OUT}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M-6,4 L-30,60 M6,4 L30,60" stroke="{color}" stroke-width="16" stroke-linecap="round"/><path d="M-6,4 L-30,60 M6,4 L30,60" stroke="{OUT}" stroke-width="3" fill="none"/>'
+            f'<circle cx="0" cy="0" r="13" fill="{color}" stroke="{OUT}" stroke-width="5"/></g>')
+
+
+def santa_hat(x, y, s=1.0, rot=18):
+    """Колпак Деда Мороза; (x, y) — середина отворота."""
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
+            f'<path d="M-120,0 Q-60,-210 70,-230 Q150,-230 165,-150 Q110,-190 80,-160 Q100,-80 120,0 Z" fill="#E04A3A" stroke="{OUT}" stroke-width="{LW}" stroke-linejoin="round"/>'
+            f'<circle cx="168" cy="-140" r="34" fill="#fff" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+            f'<rect x="-140" y="-25" width="280" height="55" rx="27" fill="#fff" stroke="{OUT}" stroke-width="{LW}"/></g>')

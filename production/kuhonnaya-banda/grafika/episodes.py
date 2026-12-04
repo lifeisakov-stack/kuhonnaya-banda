@@ -423,6 +423,180 @@ def wifi():
     build_episode("kuhonnaya_banda_wifi", shots, "А у вас дома кто главный по Wi-Fi?", {5: COL["kipish"], 7: COL["palych"]}, end)
 
 
+# ================================================================ СЕРИЯ «ТАЙНЫЙ САНТА»
+def bells(dur=1.2, vol=0.22):
+    """бубенцы: серия звонких «динь» + шорох"""
+    n = int(SR * dur)
+    out = np.zeros(n, np.float32)
+    rs = np.random.RandomState(9)
+    for k in range(9):
+        st = int(k * n / 10 + rs.randint(0, 600))
+        L = min(n - st, int(SR * 0.35))
+        t = np.arange(L) / SR
+        f = 2600 + rs.randint(-300, 300)
+        out[st:st + L] += (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2.7 * t)) * np.exp(-t * 14) * vol
+        out[st:st + L] += rs.randn(L).astype(np.float32) * np.exp(-t * 40) * vol * 0.5
+    return out
+
+
+def sad_horn():
+    return np.concatenate([tone_sweep(392, 370, 0.35, 0.14), tone_sweep(370, 349, 0.35, 0.14), tone_sweep(349, 262, 0.8, 0.14)])
+
+
+def snow_window(t):
+    """снежинки в окне кухни (окно 440..690 x 720..945)"""
+    s = ""
+    for i in range(14):
+        x = 450 + (i * 37) % 230 + 6 * math.sin(t * 2 + i)
+        y = 725 + ((i * 53 + t * 60) % 215)
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4 + i % 3}" fill="#fff" opacity="0.9"/>'
+    return s
+
+
+def pack_descaler(x, base):
+    """пачка «АНТИНАКИПИН» лёжа на столешнице перед Кипишем"""
+    w, h = 210, 96
+    g = f'<rect x="{x-w/2}" y="{base-h}" width="{w}" height="{h}" rx="10" fill="#5AC8FA" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+    g += f'<rect x="{x-w/2+10}" y="{base-h+12}" width="{w-20}" height="40" rx="6" fill="#fff"/>'
+    g += f'<text x="{x}" y="{base-h+42}" font-family="{SUBFONT}" font-weight="800" font-size="23" text-anchor="middle" fill="#E04A3A">АНТИНАКИПИН</text>'
+    g += f'<text x="{x}" y="{base-14}" font-family="{SUBFONT}" font-weight="800" font-size="22" text-anchor="middle" fill="#fff" stroke="{OUT}" stroke-width="3" paint-order="stroke">для чайников</text>'
+    return g
+
+
+def pack_sponge(x, base):
+    """новая губка в прозрачной упаковке"""
+    w, h = 190, 80
+    g = f'<rect x="{x-w/2+20}" y="{base-h+18}" width="{w-40}" height="{h-26}" fill="#F4D154" stroke="{OUT}" stroke-width="5"/>'
+    g += f'<rect x="{x-w/2+20}" y="{base-h+18}" width="{w-40}" height="18" fill="#4CAF50" stroke="{OUT}" stroke-width="5"/>'
+    g += f'<rect x="{x-w/2}" y="{base-h}" width="{w}" height="{h}" rx="14" fill="#DFF3FF" opacity="0.45" stroke="{OUT}" stroke-width="{LW*0.7}"/>'
+    g += f'<rect x="{x+20}" y="{base-h-14}" width="70" height="30" rx="5" fill="#E04A3A" stroke="{OUT}" stroke-width="4"/>'
+    g += f'<text x="{x+55}" y="{base-h+9}" font-family="{SUBFONT}" font-weight="800" font-size="20" text-anchor="middle" fill="#fff">NEW</text>'
+    g += f'<path d="M{x-w/2+12},{base-h+12} L{x-w/2+40},{base-12}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>'
+    return g
+
+
+def breadbox(x, base, t=0):
+    """открытая пустая хлебница (крышка-рулон поднята)"""
+    w, h = 230, 100
+    g = f'<path d="M{x-w/2},{base} L{x-w/2},{base-h+30} Q{x-w/2},{base-h} {x-w/2+30},{base-h} L{x+w/2-30},{base-h} Q{x+w/2},{base-h} {x+w/2},{base-h+30} L{x+w/2},{base} Z" fill="#B97A4A" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+    g += f'<rect x="{x-w/2+16}" y="{base-h+30}" width="{w-32}" height="{h-42}" rx="6" fill="#3B2A20"/>'
+    g += f'<path d="M{x-w/2+6},{base-h+28} Q{x},{base-h-26} {x+w/2-6},{base-h+28}" fill="#C98A59" stroke="{OUT}" stroke-width="{LW*0.7}"/>'
+    # крошка и паутинка — «пусто»
+    g += f'<circle cx="{x+40}" cy="{base-18}" r="5" fill="#D9944E"/>'
+    g += f'<path d="M{x-w/2+16},{base-h+30} l40,0 M{x-w/2+16},{base-h+30} l0,40 M{x-w/2+16},{base-h+30} l30,30 M{x-w/2+36},{base-h+30} q-6,14 -20,20 M{x-w/2+46},{base-h+30} q-14,24 -30,30" stroke="#9E9E9E" stroke-width="2.5" fill="none"/>'
+    return g
+
+
+def santa():
+    NIGHT["kuhonnaya_banda_santa"] = True
+    GB = CY + 100  # линия «переднего края» столешницы для предметов (ниже ртов героев)
+    G0 = dict(k=0, p=0, t=0)
+
+    def bg(st):
+        return kitchen(True) + snow_window(st["t"]) + garland(st["t"], 600)
+
+    def items(st, opened):
+        """opened: множество героев, уже открывших подарок"""
+        w = ""
+        w += pack_descaler(KX + 40, GB) if "k" in opened else gift(KX + 40, GB, 140, 70, "#4CAF50", "#FFD43B")
+        w += breadbox(TX, GB) if "t" in opened else gift(TX, GB, 150, 70, "#E04A3A", "#FFD43B")
+        w += pack_sponge(PX, GB) if "p" in opened else gift(PX, GB, 140, 70, "#5AC8FA", "#E04A3A")
+        return w
+
+    def opening(st):
+        j = lambda s_: -abs(math.sin(st["t"] * 7 + s_)) * 12
+        w = bg(st) + kipish(KX, CY, blink(st, dict(eyes="happy", mouth="smile")), j(0)) \
+            + tosha(TX, CY, talkm(st, dict(eyes="open", brows="arch", mouth="smile")), bob(st, 10)) \
+            + puzya(PX, CY, blink(st, dict(eyes="happy", mouth="smile")), j(2)) + items(st, set())
+        return cam(w, 540, 1.0, st, 0.06)
+
+    def k_gift(st):
+        sh = math.sin(st["t"] * 55) * 5 if st["p"] > 0.35 else 0
+        w = bg(st) + tosha(TX, CY, blink(st, dict(eyes="open", brows="worried", mouth="o", look=(-1, 0)))) \
+            + f'<g transform="translate({sh},0)">' + kipish(KX, CY, talkm(st, dict(eyes="open", brows="angry", mouth="line", vein=st["p"] > 0.4)), bob(st, 16), steam=3 if st["p"] > 0.35 else 0) + '</g>' \
+            + items(st, {"k"})
+        return cam(w, 230, 1.95, st, 0.08)
+
+    def p_gift(st):
+        w = bg(st) + tosha(TX, CY, dict(eyes="open", brows="worried", mouth="line", look=(1, 0))) \
+            + puzya(PX, CY, talkm(st, blink(st, dict(eyes="open", brows="worried", mouth="frown", sweat=True, look=(-1, 0.6))), "wavy"), bob(st, 8), bubbles=False) \
+            + items(st, {"k", "p"})
+        return cam(w, 770, 2.0, st, 0.06)
+
+    def t_gift(st):
+        w = bg(st) + kipish(KX, CY, dict(eyes="half", brows="angry", mouth="frown", look=(1, 0))) \
+            + puzya(PX, CY, dict(eyes="open", brows="worried", mouth="frown", look=(-1, 0)), bubbles=False) \
+            + tosha(TX, CY, talkm(st, blink(st, dict(eyes="half", brows="flat", mouth="line", look=(0, 0.7)))), 0) \
+            + items(st, {"k", "p", "t"})
+        if st["p"] > 0.55:
+            w += sfx(600, 1200, "…", "#BFE0F3", 90, 0)
+        return cam(w, 482, 1.9, st, 0.05)
+
+    def k_who(st):
+        sh = math.sin(st["t"] * 60) * 8
+        w = bg(st) + tosha(TX, CY, dict(eyes="half", brows="angry", mouth="line", look=(-1, 0))) \
+            + puzya(PX, CY, dict(eyes="open", brows="worried", mouth="line", look=(-1, 0)), bubbles=False) \
+            + f'<g transform="translate({sh},0)">' + kipish(KX, CY, talkm(st, dict(eyes="open", brows="angry", mouth="line", vein=True)), bob(st, 20), steam=3) + '</g>' \
+            + items(st, {"k", "p", "t"})
+        w += sfx(300, 1010, "ФЬЮ-Ю!", "#BFE0F3", 70, -12)
+        return cam(w, 420, 1.35, st, 0.12)
+
+    def pal_room(lock=False, ex=None):
+        def b(st):
+            e = blink(st, ex)
+            r = floor_room(True) + garland(st["t"], 160, sag=40)
+            r += palych(*FR, talkm(st, e), lock=lock) + santa_hat(FR[0] + 470, FR[1] + 20, 0.9, 20)
+            if lock:
+                r += ribbon_bow(FR[0] + 325, FR[1] + 860, 0.9)
+            return r
+        return b
+
+    def pal1(st):
+        return camera(pal_room(False, dict(eyes="half", brows="arch", mouth="smirk"))(st), 540, 900, 1.0 + 0.05 * ease(st["p"]), ay=900)
+
+    def p_sly(st):
+        w = bg(st) + kipish(KX, CY, dict(eyes="half", brows="angry", mouth="line", look=(1, 0))) \
+            + tosha(TX, CY, dict(eyes="half", brows="angry", mouth="line", look=(1, 0))) \
+            + puzya(PX, CY, talkm(st, dict(eyes="half", brows="smug", mouth="smirk", look=(-1, 0)), "o"), bob(st, 8), bubbles=False) \
+            + items(st, {"k", "p", "t"})
+        return cam(w, 760, 1.9, st, 0.05)
+
+    def pal_lock(st):
+        b = pal_room(True, dict(eyes="half", brows="worried", mouth="line", sweat=st["p"] > 0.5))(st)
+        if st["p"] > 0.62:  # наезд на замок с бантом
+            q = ease((st["p"] - 0.62) / 0.3)
+            return camera(b, 540 + (FR[0] + 325 - 540) * q, 900 + (FR[1] + 870 - 900) * q, 1.0 + 0.6 * q, ay=900 + 100 * q)
+        return camera(b, 540, 900, 1.0, ay=900)
+
+    def k_final(st):
+        j = lambda s_: -abs(math.sin(st["t"] * 6 + s_)) * 10
+        w = bg(st) + tosha(TX, CY, dict(eyes="half", brows="smug", mouth="smirk", look=(-1, 0)), j(1)) \
+            + puzya(PX, CY, dict(eyes="happy", mouth="smile"), j(2)) \
+            + kipish(KX, CY, talkm(st, dict(eyes="wink", brows="smug", mouth="smile")), bob(st, 12)) \
+            + items(st, {"k", "p", "t"})
+        return cam(w, 380, 1.4, st, 0.05)
+
+    def end(st):
+        j = lambda s_: -abs(math.sin(st["t"] * 6 + s_)) * 10
+        w = bg(st) + kipish(KX, CY, dict(eyes="wink", brows="smug", mouth="smile"), j(0)) \
+            + tosha(TX, CY, dict(eyes="half", brows="smug", mouth="smirk"), j(1)) \
+            + puzya(PX, CY, dict(eyes="happy", mouth="smile"), j(2)) + items(st, {"k", "p", "t"})
+        return cam(w, 540, 1.0, st, 0.03)
+
+    shots = [
+        Shot(opening, "N01", "tosha", "Тайный Санта! Открываем подарки!", sfx=[(0.0, bells(1.4))]),
+        Shot(k_gift, "N02", "kipish", "Средство от накипи?! Это что, намёк?!", sfx=[(0.0, whoosh(0.3)), (1.0, whistle(1.4) * 0.6)], tail=0.3),
+        Shot(p_gift, "N03", "puzya", "Новая губка… Меня что, заменяют?", sfx=[(0.0, whoosh(0.3))], tail=0.2),
+        Shot(t_gift, "N04", "tosha", "А мне — хлебница. Пустая.", sfx=[(0.0, whoosh(0.3)), (0.4, sad_horn())], tail=0.7),
+        Shot(k_who, "N05", "kipish", "Кто это подарил?!", lead=0.05, sfx=[(0.0, whistle(1.2) * 0.8)], tail=0.25),
+        Shot(pal1, "N06", "palych", "Я. Подарки должны быть полезными.", sub_pos="bottom", sfx=[(0.0, bells(0.9, 0.15))], tail=0.4),
+        Shot(p_sly, "N07", "puzya", "Палыч, а тебе что подарили?"),
+        Shot(pal_lock, "N08", "palych", "Замок. На мою дверь. От вас.", sub_pos="bottom", sfx=[(0.0, click(0.6))], tail=0.8),
+        Shot(k_final, "N09", "kipish", "Подарки должны быть полезными!", sfx=[(0.0, pop(1000))], tail=0.4),
+    ]
+    build_episode("kuhonnaya_banda_santa", shots, "А что самое «полезное» вам дарили на Новый год?", {3: COL["kipish"], 4: COL["kipish"]}, end)
+
+
 if __name__ == "__main__":
     for e in sys.argv[1:]:
-        {"dieta": dieta, "gromche": gromche, "selfi": selfi, "wifi": wifi}[e]()
+        {"dieta": dieta, "gromche": gromche, "selfi": selfi, "wifi": wifi, "santa": santa}[e]()
