@@ -35,7 +35,7 @@ type MP = JSX.IntrinsicElements['group'] & {
   geo?: THREE.BufferGeometry; // shared geometry instead of a child
   children?: React.ReactElement; // geometry
 };
-export const M: React.FC<MP> = ({ c, o = 0.025, emissive, ei = 1, basic, opacity = 1, shadow = true, map, side, geo, children, soft: _s, ...g }) => {
+export const M: React.FC<MP> = ({ c, o = 0.025, emissive, ei = 1, basic, opacity = 1, shadow = false, map, side, geo, children, soft: _s, ...g }) => {
   const mat = useMemo(() => {
     const common = { color: new THREE.Color(c), transparent: opacity < 1, opacity, map: map ?? null, side: side ?? THREE.FrontSide };
     if (basic) return new THREE.MeshBasicMaterial(common);
@@ -69,8 +69,8 @@ export const Lights: React.FC<{ amb?: number; dir?: [number, number, number]; wa
       intensity={sun}
       color={warm}
       castShadow
-      shadow-mapSize-width={2048}
-      shadow-mapSize-height={2048}
+      shadow-mapSize-width={1024}
+      shadow-mapSize-height={1024}
       shadow-camera-left={-shadowSize}
       shadow-camera-right={shadowSize}
       shadow-camera-top={shadowSize}

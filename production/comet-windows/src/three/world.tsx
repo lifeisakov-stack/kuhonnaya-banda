@@ -383,7 +383,7 @@ export const CabinV2: React.FC<{ rows?: number; pax?: boolean; breathe?: number;
       ))}
       {/* curved ceiling */}
       <mesh position={[0, 4.6, 0.75]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 1]}>
-        <cylinderGeometry args={[3.3, 3.3, L, 32, 1, true, Math.PI * 0.5, Math.PI]} />
+        <cylinderGeometry args={[3.3, 3.3, L, 32, 1, true, 0, Math.PI]} />
         <meshLambertMaterial color="#f4efe4" map={tex('plastic', [8, 3], '#f4efe4')} side={THREE.BackSide} />
       </mesh>
       {/* luggage racks with rail + bags */}
@@ -438,9 +438,9 @@ export const CabinV2: React.FC<{ rows?: number; pax?: boolean; breathe?: number;
         const x = -L / 2 + 3.6 + i * 2.4;
         return (
           <group key={i}>
-            <SeatV2 position={[x, 0, -1.25]} />
+            {i !== 3 && <SeatV2 position={[x, 0, -1.25]} />}
             <SeatV2 position={[x, 0, 2.75]} c="#26407a" />
-            {pax && (i === 0 || i === 5) && <Pax position={[x + 0.15, 0, -1.25]} i={i} />}
+            {pax && i === 0 && <Pax position={[x + 0.15, 0, -1.25]} i={i} />}
             {pax && i % 3 !== 2 && <Pax position={[x + 0.15, 0, 2.75]} i={i + 3} />}
           </group>
         );
@@ -884,7 +884,7 @@ export const Kitchen: React.FC<{ w?: number }> = ({ w = 16 }) => (
 
 // ---------------------------------------------------------------- hand props
 export const CupV2: React.FC = () => (
-  <group position={[0, 0.1, 0.12]} scale={1.8}>
+  <group position={[0, 0.1, 0.12]} scale={1.3}>
     <M c="#ffffff" o={0.014}>
       <cylinderGeometry args={[0.09, 0.07, 0.16, 16]} />
     </M>

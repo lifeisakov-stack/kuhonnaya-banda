@@ -283,14 +283,14 @@ const Limb: React.FC<{ a: [number, number, number]; bend: number; l1: number; l2
   o = 0.012,
 }) => (
   <group rotation={a}>
-    <M c={c} o={o} position={[0, -l1 / 2, 0]}>
+    <M shadow c={c} o={o} position={[0, -l1 / 2, 0]}>
       <cylinderGeometry args={[r, r, l1, 10]} />
     </M>
-    <M c={c} o={o} position={[0, -l1, 0]}>
+    <M shadow c={c} o={o} position={[0, -l1, 0]}>
       <sphereGeometry args={[r, 10, 8]} />
     </M>
     <group position={[0, -l1, 0]} rotation={[bendAxis === 'x' ? bend : -bend, 0, 0]}>
-      <M c={c} o={o} position={[0, -l2 / 2, 0]}>
+      <M shadow c={c} o={o} position={[0, -l2 / 2, 0]}>
         <cylinderGeometry args={[r, r * 0.95, l2, 10]} />
       </M>
       <group position={[0, -l2, 0]}>{end}</group>
@@ -315,7 +315,7 @@ const Details: React.FC<{ outfit: Outfit; shirt: string }> = ({ outfit, shirt })
           </mesh>
         </OnBody>
         {/* collar roll */}
-        <M c={new THREE.Color(shirt).multiplyScalar(0.95).getStyle()} o={0.03} position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <M shadow c={new THREE.Color(shirt).multiplyScalar(0.95).getStyle()} o={0.03} position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.2, 0.09, 12, 28]} />
         </M>
       </>
@@ -450,12 +450,12 @@ export const Char: React.FC<CharProps> = ({
     return [[fx + sway, 0, s * (v[1] + wave)], v[2]];
   };
   const shoe = (
-    <M c="#ffffff" o={0.016} position={[0, -0.03, 0.05]} scale={[0.9, 0.55, 1.35]}>
+    <M shadow c="#ffffff" o={0.016} position={[0, -0.03, 0.05]} scale={[0.9, 0.55, 1.35]}>
       <sphereGeometry args={[0.085, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
     </M>
   );
   const hand = (
-    <M c="#ffffff" o={0.016}>
+    <M shadow c="#ffffff" o={0.016}>
       <sphereGeometry args={[0.08, 14, 10]} />
     </M>
   );
@@ -484,7 +484,7 @@ export const Char: React.FC<CharProps> = ({
         })}
         {/* body: egg with details */}
         <group position={[0, bodyY, 0]} scale={[0.86, 1.08 + breath, 0.8]}>
-          <M c={bodyC} o={0.05} geo={BODY} />
+          <M shadow c={bodyC} o={0.05} geo={BODY} />
           <Details outfit={fit} shirt={fit === 'coat' ? shirt : bodyC} />
         </group>
         {/* arms: thin navy with white hands */}
@@ -497,12 +497,12 @@ export const Char: React.FC<CharProps> = ({
           );
         })}
         {/* neck */}
-        <M c={INK} o={0} position={[0, bodyY + 0.68, 0]}>
+        <M shadow c={INK} o={0} position={[0, bodyY + 0.68, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.2, 8]} />
         </M>
         {/* head */}
         <group position={[0, headY + breath * 2, 0]} rotation={[look[1], look[0] + idle * 0.5, 0]}>
-          <M c={skin} o={0.052} geo={HEAD} emissive="#ffffff" ei={0.28} />
+          <M shadow c={skin} o={0.052} geo={HEAD} emissive="#ffffff" ei={0.28} />
           {/* face */}
           {([1, -1] as const).map((s) => (
             <OnHead key={`e${s}`} x={s * 0.18} y={0.08}>
@@ -571,15 +571,15 @@ const HatMesh: React.FC<{ hat: Hat }> = ({ hat }) => {
     return (
       <group>
         {/* cap of hair with a side fringe */}
-        <M c={c} o={0.02} position={[0, 0.05, -0.03]} scale={[1.05, 0.95, 1.05]}>
+        <M shadow c={c} o={0.02} position={[0, 0.05, -0.03]} scale={[1.05, 0.95, 1.05]}>
           <sphereGeometry args={[R, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.37]} />
         </M>
-        <M c={c} o={0.018} position={[-0.12, 0.38, 0.38]} rotation={[0.85, 0, 0.4]} scale={[1.5, 0.45, 0.6]}>
+        <M shadow c={c} o={0.018} position={[-0.12, 0.38, 0.38]} rotation={[0.85, 0, 0.4]} scale={[1.5, 0.45, 0.6]}>
           <sphereGeometry args={[0.16, 14, 10]} />
         </M>
         {hat === 'spiky' &&
           [-0.3, -0.1, 0.1, 0.3].map((x, i) => (
-            <M key={i} c={c} o={0.016} position={[x, 0.58 - Math.abs(x) * 0.3, 0.05]} rotation={[0, 0, -x * 1.2]}>
+            <M shadow key={i} c={c} o={0.016} position={[x, 0.58 - Math.abs(x) * 0.3, 0.05]} rotation={[0, 0, -x * 1.2]}>
               <coneGeometry args={[0.09, 0.22, 8]} />
             </M>
           ))}
@@ -590,10 +590,10 @@ const HatMesh: React.FC<{ hat: Hat }> = ({ hat }) => {
     const c = hat === 'helmet' ? '#5d6b3a' : '#f2c230';
     return (
       <group position={[0, 0.16, -0.02]}>
-        <M c={c} o={0.05}>
+        <M shadow c={c} o={0.05}>
           <sphereGeometry args={[R * 1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
         </M>
-        <M c={c} o={0.018} position={[0, 0, hat === 'hardhat' ? 0.12 : 0]}>
+        <M shadow c={c} o={0.018} position={[0, 0, hat === 'hardhat' ? 0.12 : 0]}>
           <cylinderGeometry args={[R * (hat === 'hardhat' ? 1.2 : 1.1), R * 1.1, 0.05, 32]} />
         </M>
       </group>
@@ -602,23 +602,23 @@ const HatMesh: React.FC<{ hat: Hat }> = ({ hat }) => {
   if (hat === 'pilot')
     return (
       <group position={[0, 0.42, 0]}>
-        <M c="#1f2a48" o={0.022}>
+        <M shadow c="#1f2a48" o={0.022}>
           <cylinderGeometry args={[0.55, 0.47, 0.26, 30]} />
         </M>
-        <M c="#141a2c" o={0.018} position={[0, -0.11, 0.35]} rotation={[0.25, 0, 0]} scale={[1, 0.25, 0.7]}>
+        <M shadow c="#141a2c" o={0.018} position={[0, -0.11, 0.35]} rotation={[0.25, 0, 0]} scale={[1, 0.25, 0.7]}>
           <sphereGeometry args={[0.36, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         </M>
-        <M c="#e8c447" o={0} position={[0, 0.02, 0.5]}>
+        <M shadow c="#e8c447" o={0} position={[0, 0.02, 0.5]}>
           <sphereGeometry args={[0.065, 10, 8]} />
         </M>
       </group>
     );
   return (
     <group position={[0, 0.42, 0]}>
-      <M c="#d8b97a" o={0.022}>
+      <M shadow c="#d8b97a" o={0.022}>
         <cylinderGeometry args={[0.38, 0.45, 0.34, 24]} />
       </M>
-      <M c="#d8b97a" o={0.018} position={[0, -0.15, 0]}>
+      <M shadow c="#d8b97a" o={0.018} position={[0, -0.15, 0]}>
         <cylinderGeometry args={[0.9, 0.9, 0.03, 30]} />
       </M>
     </group>

@@ -14,6 +14,8 @@ export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
 const GAP = 0.1; // seconds of air after each line (references: almost none)
+const NODOF = process.env.REMOTION_NODOF === '1';
+const NOSHADOW = process.env.REMOTION_NOSHADOW === '1';
 export const XF = 7; // crossfade frames between shots and between parts (refs dissolve ~6–8 frames)
 
 const fontHandle = delayRender('font', { timeoutInMilliseconds: 60000 });
@@ -57,13 +59,13 @@ export const Stage: React.FC<{ sky?: string; children: React.ReactNode; overlay?
   blur = 4,
 }) => (
   <AbsoluteFill style={{ background: sky }}>
-    <ThreeCanvas width={W} height={H} shadows="soft" flat gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, near: 0.05, far: 300, position: [0, 2, 10] }}>
+    <ThreeCanvas width={W} height={H} dpr={Math.min(1, window.devicePixelRatio)} shadows={NOSHADOW ? false : 'percentage'} flat gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, near: 0.05, far: 300, position: [0, 2, 10] }}>
       {fog && <fog attach="fog" args={fog} />}
       {lights ?? <Lights />}
       {children}
-      {dof && (
+      {dof && !NODOF && (
         <EffectComposer multisampling={0}>
-          <DepthOfField target={dof} focalLength={0.02} bokehScale={blur} />
+          <DepthOfField target={dof} focalLength={0.02} bokehScale={blur * 0.5} height={480} />
           <Vignette offset={0.35} darkness={0.3} />
         </EffectComposer>
       )}

@@ -1,10 +1,24 @@
 #!/bin/bash
-# NB: concurrency>1 with swangle corrupts frames (tiled garbage) - keep 1.
-# Render the vertical 3D short (WebGL via SwiftShader): bash scripts/render3d.sh  -> out/short_1080.mp4, out/short_720.mp4
+# Render the vertical 3D short fast on CPU (SwiftShader): N independent browser processes, each concurrency=1
+# (concurrency>1 inside one browser corrupts frames into tiles), rendered straight at 720p (--scale), audio separately.
+#   bash scripts/render3d.sh [N=3]  -> out/short_720.mp4
 set -e
-mkdir -p out
-npx remotion render src/index.ts Short out/short_1080.mp4 --gl=swangle --browser-executable=/opt/pw-browsers/chromium \
-  --concurrency=1 --timeout=180000 --crf=20 --log=error
-ffmpeg -loglevel error -y -i out/short_1080.mp4 -vf scale=720:1280 -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p \
-  -c:a aac -b:a 160k -movflags +faststart out/short_720.mp4
-ls -la out/short_*.mp4; echo RENDER_OK
+N=${1:-3}
+mkdir -p out/chunks
+rm -f out/chunks/*
+B=/opt/pw-browsers/chromium
+npx remotion bundle src/index.ts --out-dir=out/bundle --log=error >/dev/null
+TOTAL=$(npx remotion compositions out/bundle 2>/dev/null | awk '$1=="Short"{print $4}')
+echo "frames: $TOTAL"
+STEP=$(( (TOTAL + N - 1) / N ))
+for i in $(seq 0 $((N-1))); do
+  A=$((i*STEP)); Z=$(( (i+1)*STEP - 1 )); [ $Z -ge $TOTAL ] && Z=$((TOTAL-1))
+  npx remotion render out/bundle Short out/chunks/c$i.mp4 --frames=$A-$Z --scale=0.6667 --concurrency=1 --muted \
+    --gl=swangle --browser-executable=$B --timeout=240000 --crf=16 --log=error > out/chunks/c$i.log 2>&1 &
+done
+npx remotion render out/bundle Short out/chunks/audio.wav --codec=wav --log=error > out/chunks/audio.log 2>&1 &
+wait
+for i in $(seq 0 $((N-1))); do echo "file 'c$i.mp4'" ; done > out/chunks/list.txt
+ffmpeg -loglevel error -y -f concat -safe 0 -i out/chunks/list.txt -i out/chunks/audio.wav -map 0:v -map 1:a \
+  -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart -shortest out/short_720.mp4
+ls -la out/short_720.mp4; echo RENDER_OK
