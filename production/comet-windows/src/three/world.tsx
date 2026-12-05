@@ -31,7 +31,9 @@ export const Sky: React.FC<{ y?: number; drift?: number; n?: number; spread?: nu
     <group>
       {Array.from({ length: n }).map((_, i) => {
         const x = ((rnd(seed + i) * spread - f * drift * (0.6 + rnd(i) * 0.8) + spread * 10) % spread) - spread / 2;
-        return <Cumulus key={i} position={[x, y + rnd(i + 40) * 3 - (i % 4 === 0 ? -9 : 0), -rnd(i + 9) * far + 8]} s={1.6 + rnd(i + 5) * 2.4} seed={i + seed} c={c} />;
+        // clouds only below the flight level or far behind it: the camera must never fly into one
+        const high = i % 5 === 0;
+        return <Cumulus key={i} position={[x * (high ? 1.6 : 1), high ? 5 + rnd(i + 40) * 6 : y + rnd(i + 40) * 3, high ? -45 - rnd(i + 9) * 20 : -8 - rnd(i + 9) * far]} s={(1.6 + rnd(i + 5) * 2.4) * (high ? 2 : 1)} seed={i + seed} c={c} />;
       })}
     </group>
   );
@@ -408,7 +410,7 @@ export const CabinV2: React.FC<{ rows?: number; pax?: boolean; breathe?: number;
       ))}
       {/* windows: rounded rectangles, sky + clouds sliding, curtains */}
       {Array.from({ length: rows }).map((_, i) => {
-        const x = -L / 2 + 3 + i * 2.4;
+        const x = -L / 2 + 3.9 + i * 2.4;
         return (
           <group key={i} position={[x, 2.9, -2.33]}>
             <RoundedBox args={[1.05, 0.95, 0.06]} radius={0.24} smoothness={4}>
@@ -438,7 +440,7 @@ export const CabinV2: React.FC<{ rows?: number; pax?: boolean; breathe?: number;
           <group key={i}>
             <SeatV2 position={[x, 0, -1.25]} />
             <SeatV2 position={[x, 0, 2.75]} c="#26407a" />
-            {pax && i % 2 === 1 && <Pax position={[x + 0.15, 0, -1.25]} i={i} />}
+            {pax && (i === 0 || i === 5) && <Pax position={[x + 0.15, 0, -1.25]} i={i} />}
             {pax && i % 3 !== 2 && <Pax position={[x + 0.15, 0, 2.75]} i={i + 3} />}
           </group>
         );

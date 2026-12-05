@@ -194,7 +194,9 @@ const KIT: React.FC<{ d: number; keys: K; tear?: number; notch?: boolean; stretc
     <Cam keys={p.keys} d={p.d} />
     <Kitchen />
     <Char position={[0, 0, 0]} shirt="#4a78b8" hat="hair" eyes={p.eyes ?? 'dot'} mouth={p.mouth ?? 'smile'} arms={[[-1.2, 0.85, 0.5], [-1.2, 0.85, 0.5]]} seed={4} />
-    <ChipBagV2 position={[0, 2.75, 0.95]} tear={p.tear} notch={p.notch} stretch={p.stretch} />
+    <group position={[0, 2.5, 0.85]} scale={0.72}>
+      <ChipBagV2 tear={p.tear} notch={p.notch} stretch={p.stretch} />
+    </group>
   </Stage>
 );
 
@@ -218,10 +220,10 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1.1, (d) => <CabinScene d={d} keys={[[0, [6.5, 3.3, 1.4], [-2, 2.9, -0.6], 44], [1, [3.4, 3.1, 1.3], [-1.9, 2.9, -0.9], 42]]} hero={{ eyes: 'happy', mouth: 'smile', arms: ['down', 'down'], hold: undefined }} />],
+        [1.1, (d) => <CabinScene d={d} keys={[[0, [7.5, 4.3, 1.7], [-2, 2.7, -0.9], 46], [1, [5.0, 4.0, 1.6], [-1.9, 2.7, -1.0], 44]]} hero={{ eyes: 'happy', mouth: 'smile', arms: ['down', 'down'], hold: undefined }} />],
         [1.0, (d) => <Flight d={d} keys={[[0, [-14, 1.2, 9], [-4, 0.5, 0], 30], [1, [12, 1.8, 10], [5, 0.4, 0], 34]]} />],
-        [1.0, (d) => <CabinScene d={d} keys={[[0, [-0.9, 3.15, -0.2], [-1.6, 3.0, -2.6], 40], [1, [-0.6, 3.1, -0.5], [-1.6, 2.95, -2.6], 38]]} hero={{ eyes: 'bored', mouth: 'smile', look: [-0.9, 0], arms: ['down', 'down'], hold: undefined }} dof={[-1.6, 2.9, -2.4]} />],
-        [1.1, (d) => <CabinScene d={d} keys={[[0, [0.6, 3.1, 0.4], [-1.65, 2.75, -1.25], 32], [1, [0.3, 3.0, 0.2], [-1.65, 2.8, -1.25], 28]]} hero={{ eyes: 'closed', mouth: 'smile', arms: ['down', [-1.0 - 0.35 * Math.sin(fr() / 9), 0.25, 2.2]] }} dof={[-1.65, 2.8, -1.25]} />],
+        [1.0, (d) => <CabinScene d={d} keys={[[0, [-0.1, 3.5, 0.5], [-1.5, 2.9, -2.4], 42], [1, [-0.3, 3.4, 0.2], [-1.5, 2.9, -2.4], 38]]} hero={{ eyes: 'bored', mouth: 'smile', look: [-0.9, 0], arms: ['down', 'down'], hold: undefined }} dof={[-1.5, 2.9, -2.3]} />],
+        [1.1, (d) => <CabinScene d={d} keys={[[0, [1.4, 3.4, 0.6], [-1.7, 2.7, -1.25], 38], [1, [1.0, 3.3, 0.3], [-1.7, 2.75, -1.25], 34]]} hero={{ eyes: 'closed', mouth: 'smile', arms: ['down', [-1.0 - 0.35 * Math.sin(fr() / 9), 0.25, 2.2]] }} dof={[-1.65, 2.8, -1.25]} />],
       ]}
     />
   ),
@@ -231,7 +233,7 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
       d={d}
       parts={[
         [1, (d) => <Flight d={d} keys={[[0, [6, 7, 9], [1, 0, 0], 40], [1, [5, 6, 8], [1, 0.4, 0], 38]]} sea peel={clamp01((fr() - d * 0.55) / 14)} shake={fr() > d * 0.55 ? 0.25 : 0} />],
-        [1.3, (d) => <CabinScene d={d} keys={[[0, [1.2, 2.6, 0.9], [-1.6, 3.6, -1.1], 46], [1, [1.5, 2.3, 1.2], [-1.4, 4.4, -0.8], 52]]} hero={{ eyes: 'wide', mouth: 'open', look: [-0.3, -0.5], arms: ['up', 'up'], hold: undefined, shake: 0.02 }} roofOpen={clamp01(fr() / 16)} shake={0.12} sky="#7fbef5" />, 'cut'],
+        [1.3, (d) => <CabinScene d={d} keys={[[0, [2.0, 2.6, 1.1], [-1.5, 3.7, -1.1], 48], [1, [2.3, 2.3, 1.4], [-1.3, 4.5, -0.8], 54]]} hero={{ eyes: 'wide', mouth: 'open', look: [-0.3, -0.5], arms: ['up', 'up'], hold: undefined, shake: 0.02 }} roofOpen={clamp01(fr() / 16)} shake={0.12} sky="#7fbef5" />, 'cut'],
       ]}
     />
   ),
@@ -364,12 +366,12 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
       <Parts
         d={d}
         parts={[
-          [1.0, (d) => <KIT d={d} keys={[[0, [3.4, 3.4, 7.5], [0, 2.8, 0], 40], [1, [2.4, 3.2, 6.2], [0, 2.8, 0], 38]]} />],
-          [1.1, (d) => <KIT d={d} keys={[[0, [0.4, 3.0, 5.2], [0, 2.9, 0.5], 36], [1, [0.2, 3.0, 4.6], [0, 2.9, 0.5], 34]]} stretch={0.5 + 0.5 * Math.sin(fr() / 3)} eyes="angry" mouth="teeth" dof={[0, 2.9, 0.8]} />],
-          [0.8, (d) => <KIT d={d} keys={[[0, [0.3, 3.7, 2.8], [0, 3.4, 0.9], 30], [1, [0.2, 3.65, 2.5], [0, 3.45, 0.9], 28]]} notch eyes="side" mouth="smirk" dof={[0, 3.45, 1.0]} />],
+          [1.0, (d) => <KIT d={d} keys={[[0, [4.0, 3.8, 9], [0, 2.7, 0], 40], [1, [3.0, 3.6, 7.8], [0, 2.7, 0], 38]]} />],
+          [1.1, (d) => <KIT d={d} keys={[[0, [1.3, 3.3, 6.6], [0, 2.8, 0.5], 38], [1, [1.0, 3.2, 6.0], [0, 2.8, 0.5], 36]]} stretch={0.5 + 0.5 * Math.sin(fr() / 3)} eyes="angry" mouth="teeth" dof={[0, 2.8, 0.8]} />],
+          [0.8, (d) => <KIT d={d} keys={[[0, [0.9, 3.5, 4.4], [0, 2.9, 0.8], 34], [1, [0.7, 3.45, 4.0], [0, 2.95, 0.8], 32]]} notch eyes="side" mouth="smirk" dof={[0, 2.95, 0.9]} />],
           [1.0, (d) => (
             <>
-              <KIT d={d} keys={[[0, [1.2, 3.2, 5.6], [0, 2.9, 0.5], 38], [1, [1.6, 3.4, 6.6], [0, 2.9, 0.5], 42]]} tear={easeOut(clamp01((fr() - 2) / 12))} eyes="wide" mouth="o" />
+              <KIT d={d} keys={[[0, [1.6, 3.4, 7.2], [0, 2.8, 0.5], 40], [1, [2.2, 3.6, 8.4], [0, 2.8, 0.5], 44]]} tear={easeOut(clamp01((fr() - 2) / 12))} eyes="wide" mouth="o" />
             </>
           ), 'cut'],
         ]}
@@ -407,10 +409,10 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1.0, (d) => <CabinScene d={d} keys={[[0, [-0.4, 3.2, 0.6], [-1.8, 3.0, -2.3], 40], [1, [-0.6, 3.1, 0.2], [-1.8, 3.0, -2.3], 36]]} hero={{ eyes: 'side', mouth: 'flat', look: [-0.8, 0.05], arms: ['down', 'down'], hold: undefined }} dof={[-1.8, 3.0, -2.2]} />],
+        [1.0, (d) => <CabinScene d={d} keys={[[0, [1.0, 3.5, 0.7], [-1.6, 3.0, -1.9], 42], [1, [0.7, 3.4, 0.4], [-1.6, 3.0, -1.9], 38]]} hero={{ eyes: 'side', mouth: 'flat', look: [-0.8, 0.05], arms: ['down', 'down'], hold: undefined }} dof={[-1.6, 3.0, -1.8]} />],
         [1.0, (d) => <Office d={d} mode="square" start={-40} keys={[[0, [1.0, 3.6, -1.2], [1.6, 3.2, -4.6], 34], [1, [1.2, 3.5, -1.8], [1.8, 3.2, -4.6], 30]]} eng={{ position: [2.0, 0, -4.6], rot: -0.3, arms: ['down', [0.2, 1.4, 1.2]], eyes: 'bored', mouth: 'frown' }} dof={[2, 3.2, -4.6]} />],
         [1.1, (d) => (
-          <CabinScene d={d} keys={[[0, [-2.7, 2.95, -0.4], [-2.7, 2.9, -2.4], 34], [1, [-2.7, 2.9, -0.9], [-2.7, 2.9, -2.4], 30]]} hero={{ eyes: 'dot', mouth: 'smile' }} />
+          <CabinScene d={d} keys={[[0, [-0.8, 3.0, -0.5], [-1.5, 2.9, -2.4], 36], [1, [-1.0, 2.95, -0.9], [-1.5, 2.9, -2.4], 30]]} hero={{ eyes: 'dot', mouth: 'smile' }} />
         )],
       ]}
     />
@@ -436,7 +438,7 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
             <PanelClose hatch="round" />
           </Stage>
         )],
-        [1, (d) => <CabinScene d={d} sky="#ffc27a" keys={[[0, [0.2, 3.1, 0.9], [-1.65, 2.9, -1.25], 34], [1, [0.6, 3.2, 1.3], [-1.65, 2.9, -1.25], 38]]} hero={{ eyes: 'happy', mouth: 'smile' }} dof={[-1.65, 2.9, -1.25]} />],
+        [1, (d) => <CabinScene d={d} sky="#ffc27a" keys={[[0, [1.0, 3.3, 0.7], [-1.7, 2.8, -1.25], 36], [1, [1.5, 3.5, 1.1], [-1.7, 2.8, -1.25], 40]]} hero={{ eyes: 'happy', mouth: 'smile' }} dof={[-1.65, 2.9, -1.25]} />],
         [1.3, (d) => <Flight d={d} sky={SUNSET} cloudC="#ffe1cc" keys={[[0, [9, 2.4, 12], [0, 0.4, 0], 36], [1, [16, 4.5, 24], [-3, 0.4, 0], 40]]} />],
       ]}
     />
