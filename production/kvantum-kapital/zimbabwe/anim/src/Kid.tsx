@@ -68,14 +68,13 @@ export const Kid: React.FC<Props> = ({ kind, x, y, s = 1, mood = "neutral", gest
   // eyes
   const pupil = look * 12;
   const eyeR = mood === "shock" ? 44 : 39;
-  const lid = mood === "sly" || mood === "smug" ? 0.55 : 1;
+  const lid = mood === "sly" || mood === "smug" ? 0.82 : 1; // хитрый — чуть уже, без века
   const ey = -738;
   const eye = (ex: number) => (
     <g key={ex}>
       <ellipse cx={ex} cy={ey} rx={eyeR} ry={eyeR * Math.max(eo * lid, 0.1)} fill="#fff" stroke={ink} strokeWidth={SW} />
-      {eo * lid > 0.25 && <circle cx={ex + pupil} cy={ey + (lid < 1 ? 6 : 2)} r={mood === "shock" ? 13 : 17} fill={ink} />}
+      {eo * lid > 0.25 && <circle cx={ex + pupil} cy={ey + 2} r={mood === "shock" ? 13 : 17} fill={ink} />}
       {eo * lid > 0.25 && <circle cx={ex + pupil + 6} cy={ey - 6} r={5} fill="#fff" />}
-      {lid < 1 && eo > 0.3 && <path d={`M${ex - eyeR - 2} ${ey - 4} Q${ex} ${ey - eyeR * 0.75} ${ex + eyeR + 2} ${ey - 4}`} fill={C.skin} stroke={ink} strokeWidth={SW} />}
     </g>
   );
   const brows = mood === "shock" ? "M-90 -808 Q-55 -832 -22 -812 M22 -812 Q55 -832 90 -808"
