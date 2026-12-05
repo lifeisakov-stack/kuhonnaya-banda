@@ -18,3 +18,4 @@ production/*/video_gotovoe/
 !production/kuhonnaya-banda/golosa_obrazcy/*.wav
 # готовые ролики (720p, до ~50 МБ — лимит GitHub 100 МБ на файл)
 !видео/*/*.mp4
+!видео/*/*.jpg
