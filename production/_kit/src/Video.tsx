@@ -138,8 +138,8 @@ const Shot: React.FC<{ id: string; frames: number; idx: number; nextTrans?: stri
   let veil = 0; // white veil for flash
   if (!first && fr < XF) {
     const k = interpolate(fr, [0, XF], [0, 1], { extrapolateRight: 'clamp', easing: outE });
-    if (trans === 'whip') style = { transform: `translateX(${dir * W * (1 - k)}px)`, filter: `blur(${(1 - k) * 36}px)` };
-    else if (trans === 'zoom') style = { transform: `scale(${1.7 - 0.7 * k})`, filter: `blur(${(1 - k) * 22}px)`, opacity: Math.min(1, k * 1.6) };
+    if (trans === 'whip') style = { transform: `translateX(${dir * W * (1 - k)}px)` };
+    else if (trans === 'zoom') style = { transform: `scale(${1.7 - 0.7 * k})`, opacity: Math.min(1, k * 1.6) };
     else style = { opacity: 0 };
     if (trans === 'flash') veil = Math.pow(fr / XF, 3);
   }
@@ -147,8 +147,8 @@ const Shot: React.FC<{ id: string; frames: number; idx: number; nextTrans?: stri
   if (nextTrans && fr >= outStart) {
     const k = interpolate(fr, [outStart, outStart + XF], [0, 1], { extrapolateRight: 'clamp', easing: inE });
     const nd = (idx + 1) % 2 ? 1 : -1;
-    if (nextTrans === 'whip') style = { transform: `translateX(${-nd * W * 0.55 * k}px)`, filter: `blur(${k * 36}px)` };
-    else if (nextTrans === 'zoom') style = { transform: `scale(${1 + 1.3 * k})`, filter: `blur(${k * 22}px)` };
+    if (nextTrans === 'whip') style = { transform: `translateX(${-nd * W * 0.55 * k}px)` };
+    else if (nextTrans === 'zoom') style = { transform: `scale(${1 + 1.3 * k})` };
   }
   const flashIn = !first && trans === 'flash' && fr >= XF ? Math.exp(-(fr - XF) / 4) : 0;
 

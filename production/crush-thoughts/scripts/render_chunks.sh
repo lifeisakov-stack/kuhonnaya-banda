@@ -10,7 +10,7 @@ for ((s=0; s<TOTAL; s+=STEP)); do
   echo "file '$(basename $f)'" >> out/chunks/list.txt
   [ -s $f ] && continue
   for try in 1 2 3; do
-    npx remotion render out/bundle Main $f --frames=$s-$e --browser-executable=/opt/pw-browsers/chromium --concurrency=3 --timeout=180000 --crf=18 --muted --log=error && break
+    npx remotion render out/bundle Main $f --frames=$s-$e --browser-executable=/opt/pw-browsers/chromium --concurrency=2 --timeout=180000 --crf=18 --muted --log=error && break
     rm -f $f
   done
   echo "chunk $s-$e done"

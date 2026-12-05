@@ -537,11 +537,11 @@ const Cafeteria: React.FC<SceneProps & V> = ({ f, d, v }) => {
         </g>
       ))}
       {/* right: hero alone, far away */}
-      {soul < 1 && <Hero x={hx} y={fy} frame={f} scale={1.15} facing={-1} eyes={heroEyes} mouth={v === 's22' ? 'o' : 'flat'} sweat={v !== 's18'} look={-1} />}
-      {soul > 0 && (
+      {soul < 0.02 && <Hero x={hx} y={fy} frame={f} scale={1.15} facing={-1} eyes={heroEyes} mouth={v === 's22' ? 'o' : 'flat'} sweat={v !== 's18'} look={-1} />}
+      {soul >= 0.02 && (
         <g>
           <Hero x={hx} y={fy} frame={f} scale={1.15} facing={-1} eyes="closed" mouth="o" look={-1} />
-          <Hero x={hx} y={fy - soul * 380} frame={f} scale={1.15} facing={-1} eyes="closed" mouth="smile" skin="#d9f2ff" opacity={0.5 * (1 - soul * 0.3)} arms="up" />
+          <Hero x={hx} y={fy - soul * 380} frame={f} scale={1.15} facing={-1} eyes="closed" mouth="smile" skin="#d9f2ff" opacity={Math.min(1, soul * 6) * 0.5 * (1 - soul * 0.3)} arms="up" />
         </g>
       )}
       <Table x={1440} y={fy + 20} w={320} color="#9a6a46" />
