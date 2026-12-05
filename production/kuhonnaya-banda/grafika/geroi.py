@@ -26,6 +26,11 @@ def eye(cx, cy, r, st, look, lid):
     o = OUT
     if st == "closed":
         return f'<path d="M{cx-r},{cy} Q{cx},{cy+r*0.7} {cx+r},{cy}" fill="none" stroke="{o}" stroke-width="{LW*0.9}" stroke-linecap="round"/>'
+    if st == "heart":  # влюблённые глаза
+        k = r / 30
+        return (f'<path transform="translate({cx},{cy}) scale({k})" d="M0,26 C-52,-6 -40,-52 0,-24 C40,-52 52,-6 0,26 Z" '
+                f'fill="#E8344E" stroke="{o}" stroke-width="{LW*0.7/k}" stroke-linejoin="round"/>'
+                f'<ellipse cx="{cx-r*0.4}" cy="{cy-r*0.45}" rx="{r*0.22}" ry="{r*0.14}" fill="#fff" opacity="0.8"/>')
     if st == "happy":  # ^ ^
         return f'<path d="M{cx-r},{cy+r*0.35} Q{cx},{cy-r*0.9} {cx+r},{cy+r*0.35}" fill="none" stroke="{o}" stroke-width="{LW*0.9}" stroke-linecap="round"/>'
     px, py = cx + look[0] * r * 0.35, cy + look[1] * r * 0.35
@@ -70,6 +75,15 @@ def mouth(cx, cy, w, kind):
     if kind == "open":
         return (f'<path d="M{cx-w*0.38},{cy-w*0.05} Q{cx},{cy-w*0.12} {cx+w*0.38},{cy-w*0.05} Q{cx+w*0.3},{cy+w*0.55} {cx},{cy+w*0.55} Q{cx-w*0.3},{cy+w*0.55} {cx-w*0.38},{cy-w*0.05} Z" fill="#9B1C1C" stroke="{o}" stroke-width="{LW*0.7}" stroke-linejoin="round"/>'
                 f'<ellipse cx="{cx}" cy="{cy+w*0.38}" rx="{w*0.18}" ry="{w*0.1}" fill="#F28B82"/>')
+    if kind == "lsmile":  # улыбка с помадой
+        return (f'<path d="M{cx-w*0.42},{cy-w*0.06} Q{cx},{cy+w*0.42} {cx+w*0.42},{cy-w*0.06} Q{cx},{cy+w*0.12} {cx-w*0.42},{cy-w*0.06} Z" '
+                f'fill="#D6455D" stroke="{o}" stroke-width="{LW*0.6}" stroke-linejoin="round"/>')
+    if kind == "lopen":  # открытый рот с помадой
+        return (f'<path d="M{cx-w*0.32},{cy-w*0.04} Q{cx},{cy-w*0.16} {cx+w*0.32},{cy-w*0.04} Q{cx+w*0.24},{cy+w*0.44} {cx},{cy+w*0.44} Q{cx-w*0.24},{cy+w*0.44} {cx-w*0.32},{cy-w*0.04} Z" '
+                f'fill="#9B1C1C" stroke="#D6455D" stroke-width="{LW*0.9}" stroke-linejoin="round"/>')
+    if kind == "lkiss":  # бантик-поцелуй
+        return (f'<path d="M{cx},{cy-w*0.02} q{-w*0.16},{-w*0.14} {-w*0.2},{w*0.04} q{w*0.04},{w*0.12} {w*0.2},{w*0.12} q{w*0.16},0 {w*0.2},{-w*0.12} q{-w*0.04},{-w*0.18} {-w*0.2},{-w*0.04} Z" '
+                f'fill="#D6455D" stroke="{o}" stroke-width="{LW*0.55}" stroke-linejoin="round"/>')
     if kind == "whistle":
         return f'<circle cx="{cx}" cy="{cy+w*0.05}" r="{w*0.12}" fill="#9B1C1C" stroke="{o}" stroke-width="{LW*0.6}"/>'
     if kind == "wavy":
@@ -91,6 +105,15 @@ def face(cx, cy, r, gap, ex, lid, mw=None, mdy=None, blush_dx=None, brow_k=1.7):
         s += eye(lx, cy, r, "closed", look, lid) + eye(rx, cy, r, "half", look, lid)
     else:
         s += eye(lx, cy, r, st, look, lid) + eye(rx, cy, r, st, look, lid)
+    if ex.get("lashes") and st not in ("heart",):
+        for ecx, side in ((lx, -1), (rx, 1)):
+            for i, a in enumerate((-35, -10, 15)):
+                ang = math.radians(a - 90 + side * 40)
+                x1, y1 = ecx + side * abs(math.cos(ang)) * r * 0.95, cy - abs(math.sin(ang)) * r * 0.95
+                x2, y2 = ecx + side * abs(math.cos(ang)) * r * 1.45, cy - abs(math.sin(ang)) * r * 1.45
+                if st in ("closed", "happy"):
+                    y1, y2 = y1 + r * 0.7, y2 + r * 0.6
+                s += f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{OUT}" stroke-width="{LW*0.7}" stroke-linecap="round"/>'
     s += brows(lx, rx, cy - r * brow_k, r, ex.get("brows", "none"))
     bd = blush_dx if blush_dx is not None else gap + r * 0.9
     for x in (cx - bd, cx + bd):
@@ -503,3 +526,65 @@ def santa_hat(x, y, s=1.0, rot=18):
             f'<path d="M-120,0 Q-60,-210 70,-230 Q150,-230 165,-150 Q110,-190 80,-160 Q100,-80 120,0 Z" fill="#E04A3A" stroke="{OUT}" stroke-width="{LW}" stroke-linejoin="round"/>'
             f'<circle cx="168" cy="-140" r="34" fill="#fff" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
             f'<rect x="-140" y="-25" width="280" height="55" rx="27" fill="#fff" stroke="{OUT}" stroke-width="{LW}"/></g>')
+
+
+# ------------------------------------------------------------ Капа — кофемашина (новая героиня, с серии «Новенькая»)
+COL["kapa"] = "#C2185B"
+BODY["kapa"] = "#F6C1CF"
+
+
+def kapa(cx, base, ex, dy=0, s=1.0, steam=0, cup=True):
+    """Розовая кофемашина: колба с зёрнами и бантиком сверху, панель-«лицо», носик и чашка с сердечком."""
+    ex = dict(ex, lashes=True)
+    g = f'<g transform="translate({cx},{base+dy}) scale({s})">'
+    # колба с зёрнами
+    g += f'<path d="M-85,-355 L-100,-440 L100,-440 L85,-355 Z" fill="#E9DDD5" stroke="{OUT}" stroke-width="{LW*0.8}" stroke-linejoin="round"/>'
+    g += f'<path d="M-88,-370 L-96,-412 L96,-412 L88,-370 Z" fill="#6D4C41"/>'
+    for (bx, by) in ((-60, -392), (-25, -400), (12, -390), (48, -398), (75, -388), (-42, -378), (30, -377)):
+        g += f'<ellipse cx="{bx}" cy="{by}" rx="11" ry="7" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>'
+    g += f'<rect x="-112" y="-462" width="224" height="28" rx="12" fill="#C2185B" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+    g += ribbon_bow(-78, -458, 0.55, "#FF4F81")
+    # корпус
+    g += f'<rect x="-140" y="-360" width="280" height="360" rx="46" fill="#F6C1CF" stroke="{OUT}" stroke-width="{LW}"/>'
+    g += f'<rect x="-118" y="-335" width="14" height="150" rx="7" fill="#fff" opacity="0.8"/>'
+    # панель-лицо
+    g += f'<rect x="-100" y="-335" width="200" height="150" rx="30" fill="#FFF1F5" stroke="{OUT}" stroke-width="{LW*0.7}"/>'
+    g += face(0, -272, 21, 44, ex, "#FFF1F5", mw=46, mdy=44, blush_dx=72, brow_k=2.5)
+    # кнопки
+    for i, c in enumerate(("#FF4F81", "#FFD43B", "#7ED1F2")):
+        g += f'<circle cx="{-30 + i * 30}" cy="-170" r="9" fill="{c}" stroke="{OUT}" stroke-width="4"/>'
+    # ниша с носиком и чашкой
+    g += f'<rect x="-100" y="-150" width="200" height="132" rx="16" fill="#4A3A3F" stroke="{OUT}" stroke-width="{LW*0.7}"/>'
+    g += f'<rect x="-22" y="-150" width="44" height="30" rx="6" fill="#B0B7BE" stroke="{OUT}" stroke-width="4"/>'
+    g += f'<rect x="-110" y="-24" width="220" height="16" rx="6" fill="#B0B7BE" stroke="{OUT}" stroke-width="5"/>'
+    if cup:
+        g += f'<path d="M-38,-92 L38,-92 L32,-26 Q30,-22 24,-22 L-24,-22 Q-30,-22 -32,-26 Z" fill="#fff" stroke="{OUT}" stroke-width="5" stroke-linejoin="round"/>'
+        g += f'<path d="M36,-80 q26,0 22,22 q-4,16 -26,12" fill="none" stroke="{OUT}" stroke-width="5"/>'
+        g += f'<path transform="translate(0,-60) scale(0.32)" d="M0,30 C-60,-10 -40,-60 0,-30 C40,-60 60,-10 0,30 Z" fill="#E8344E"/>'
+    g += '</g>'
+    for i in range(steam):
+        x = cx + (-10 + i * 22) * s
+        y = base + dy - 120 * s
+        g += f'<path d="M{x},{y} q-10,-18 0,-36 t0,-36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>'
+    return g
+
+
+def light_rays(cx, cy, t, n=14, r0=160, r1=900, color="#FFF3A0", op=0.35):
+    s = ""
+    for i in range(n):
+        a = 2 * math.pi * i / n + t * 0.4
+        a2 = a + math.pi / n * 0.8
+        s += (f'<path d="M{cx+math.cos(a)*r0:.0f},{cy+math.sin(a)*r0:.0f} L{cx+math.cos(a)*r1:.0f},{cy+math.sin(a)*r1:.0f} '
+              f'L{cx+math.cos(a2)*r1:.0f},{cy+math.sin(a2)*r1:.0f} L{cx+math.cos(a2)*r0:.0f},{cy+math.sin(a2)*r0:.0f} Z" fill="{color}" opacity="{op}"/>')
+    return s
+
+
+def float_hearts(x, y, t, n=3, spread=90, seed=0):
+    s = ""
+    for i in range(n):
+        ph = (t * 0.9 + i / n + seed * 0.13) % 1
+        hx = x + math.sin(i * 2.1 + seed + t * 2) * spread * 0.5 + (i - n / 2) * spread / n
+        hy = y - ph * 220
+        sc = (0.6 + 0.35 * math.sin(math.pi * ph)) * (1 - ph * 0.3)
+        s += f'<g opacity="{max(0, 1 - ph):.2f}">' + heart(hx, hy, sc) + '</g>'
+    return s

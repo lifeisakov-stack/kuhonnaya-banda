@@ -597,6 +597,227 @@ def santa():
     build_episode("kuhonnaya_banda_santa", shots, "А что самое «полезное» вам дарили на Новый год?", {3: COL["kipish"], 4: COL["kipish"]}, end)
 
 
+# ================================================================ СЕРИЯ «НОВЕНЬКАЯ» (Капа, ч. 1)
+def alarm(n=3):
+    out = []
+    for i in range(n):
+        out.append(tone_sweep(880, 1320, 0.28, 0.14))
+        out.append(np.zeros(int(SR * 0.06), np.float32))
+    return np.concatenate(out)
+
+
+def heartbeat(n=2, gap=0.75):
+    t = np.arange(int(SR * 0.16)) / SR
+    th = (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 28) * 0.7).astype(np.float32)
+    out = np.zeros(int(SR * gap * n + SR * 0.4), np.float32)
+    for i in range(n):
+        for off in (0, 0.22):
+            st = int(SR * (i * gap + off))
+            out[st:st + len(th)] += th * (1 if off == 0 else 0.7)
+    return out
+
+
+def crickets(dur=1.6):
+    t = np.arange(int(SR * dur)) / SR
+    gate = ((t * 18) % 1 < 0.45) * ((t % 0.55) < 0.3)
+    return (np.sin(2 * np.pi * 4300 * t) * gate * 0.06).astype(np.float32)
+
+
+def scratch():
+    t = np.arange(int(SR * 0.45)) / SR
+    f = 300 + 900 * np.abs(np.sin(2 * np.pi * 2.2 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    n = np.random.RandomState(4).randn(len(t)) * 0.4
+    return ((np.sin(ph) * 0.5 + n * np.sin(ph * 0.5) ** 2) * np.exp(-t * 3) * 0.35).astype(np.float32)
+
+
+def gliss(up=True):
+    out = np.zeros(int(SR * 1.3), np.float32)
+    notes = [60, 64, 67, 71, 72, 76, 79, 83, 84, 88]
+    for i, n in enumerate(notes if up else notes[::-1]):
+        t = np.arange(int(SR * 0.8)) / SR
+        f = 440 * 2 ** ((n - 69) / 12)
+        c = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 4) * 0.07
+        st = int(SR * i * 0.05)
+        out[st:st + len(c)] += c.astype(np.float32)
+    return out
+
+
+def chime():
+    return np.concatenate([tone_sweep(2093, 2093, 0.15, 0.1), tone_sweep(2637, 2637, 0.35, 0.1)])
+
+
+def title(text, y=520, size=150, color="#FFD43B", rot=-6, k=1.0):
+    """крупная надпись поверх кадра (экранные координаты)"""
+    return f'<g transform="translate(540,{y}) scale({k}) translate(-540,{-y})">' + sfx(540, y, text, color, size, rot) + '</g>'
+
+
+def novenkaya():
+    import anim
+    anim.FX.update(anim.FX_DEFAULT)
+    K_, T_, KA, P_ = 120, 390, 690, 960   # места: Кипиш, Тоша, Капа, Пузя
+    HEART = dict(eyes="heart", mouth="smile")
+
+    def all4(st, k, t, ka=None, p=None, kdy=0, tdy=0, kady=0, pdy=0, ksteam=0, kax=None, tshine=False, toast=0):
+        w = kitchen() + kipish(K_, CY, k, kdy, ksteam) + tosha(T_, CY, t, tdy, shine=tshine, toast_up=toast)
+        if ka is not None:
+            w += kapa(KA if kax is None else kax, CY, ka, kady)
+        w += puzya(P_, CY, p if p is not None else dict(eyes="open", mouth="line"), pdy)
+        return w
+
+    def hook(st):
+        z = 2.9 - 0.5 * ease(st["t"] / 0.5)
+        sh = math.sin(st["t"] * 55) * 6
+        w = all4(st, talkm(st, dict(eyes="wide", brows="worried", mouth="open")),
+                 dict(eyes="closed", mouth="line"), None, dict(eyes="closed", mouth="smile"), kdy=bob(st, 16))
+        out = f'<g transform="translate({sh},0)">' + camera(w, 170, CY - 60, z, ay=1300) + '</g>'
+        if int(st["t"] * 4) % 2 == 0:  # мигает тревога
+            out += '<rect width="1080" height="1920" fill="#FF2A2A" opacity="0.16"/>'
+        if st["p"] < 0.62:
+            out += title("ТРЕВОГА!", 1700, 150, "#FF4F81", -6, 0.9 + 0.1 * abs(math.sin(st["t"] * 8)))
+        else:  # «ОНА» звучит в последней трети реплики
+            q = min(1, (st["p"] - 0.62) / 0.06)
+            out += title("ОНА?!", 1700, 200, "#FF4F81", -8, 0.5 + 0.5 * q)
+        return out
+
+    def t_who(st):
+        w = all4(st, dict(eyes="wide", brows="worried", mouth="o", look=(1, 0)),
+                 talkm(st, blink(st, dict(eyes="open", brows="arch", mouth="o", look=(-1, 0)))), None, dict(eyes="open", brows="arch", mouth="o", look=(-1, 0)), tdy=bob(st, 8))
+        return cam(w, 330, 2.1, st, 0.06)
+
+    def entrance(st):
+        q = ease(st["t"] / 0.9)
+        x = 1350 + (KA - 1350) * q
+        love = st["t"] > 1.0
+        k = HEART if love else dict(eyes="wide", brows="arch", mouth="o", look=(1, 0))
+        t = dict(HEART, brows="smug", mouth="smirk") if love else dict(eyes="wide", brows="arch", mouth="o", look=(1, 0))
+        p = dict(eyes="heart", mouth="o") if love else dict(eyes="wide", brows="arch", mouth="o", look=(-1, 0))
+        j = lambda s_: -abs(math.sin(st["t"] * 9 + s_)) * (10 if love else 0)
+        w = kitchen() + light_rays(x, CY - 220, st["t"], op=0.3 * q) + kipish(K_, CY, k, j(0)) + tosha(T_, CY, t, j(1)) \
+            + kapa(x, CY, dict(eyes="closed" if st["t"] < 1.1 else "open", brows="arch", mouth="lsmile", look=(-1, 0)), -abs(math.sin(st["t"] * 5)) * 6 * (1 - q)) \
+            + puzya(P_, CY, p, j(2))
+        if st["t"] > 0.8:
+            w += sparkle(x - 170, CY - 420, 30) + sparkle(x + 175, CY - 330, 22) + sparkle(x + 120, CY - 500, 16)
+        if love:
+            w += float_hearts(K_, CY - 300, st["t"], seed=1) + float_hearts(T_, CY - 360, st["t"], seed=2) + float_hearts(P_, CY - 260, st["t"], seed=3)
+        return cam(w, 540, 1.0, st, 0.07)
+
+    def ka_close(base_ex, lead_wink=False, extra=None):
+        def b(st):
+            ex = blink(st, base_ex)
+            if st["talk"]:
+                ex = dict(ex, mouth="lopen")
+            if lead_wink and st["p"] > 0.82:
+                ex = dict(ex, eyes="wink", mouth="lkiss")
+            w = kitchen() + light_rays(KA, CY - 220, st["t"], op=0.18) + kipish(K_, CY, HEART) + tosha(T_, CY, dict(HEART, brows="smug", mouth="smirk")) \
+                + kapa(KA, CY, ex, -abs(math.sin(st["t"] * 4)) * 4 if st["speaking"] else 0, steam=2) + puzya(P_, CY, dict(eyes="heart", mouth="o"))
+            if extra:
+                w += extra(st)
+            return cam(w, KA, 2.0, st, 0.06)
+        return b
+
+    def t_show(st):
+        toast = 60 * ease(st["t"] / 0.3) if st["t"] < 1.6 else 60
+        w = all4(st, dict(eyes="half", brows="angry", mouth="line", look=(1, 0)),
+                 talkm(st, dict(eyes="wink", brows="smug", mouth="smile")), dict(eyes="open", brows="arch", mouth="lsmile", look=(-1, 0)), None,
+                 tdy=-12 + bob(st, 8), tshine=(int(st["t"] * 5) % 2 == 0), toast=toast)
+        return cam(w, T_ + 40, 2.0, st, 0.06)
+
+    def k_show(st):
+        w = all4(st, talkm(st, dict(eyes="heart", mouth="wavy")), dict(eyes="half", brows="angry", mouth="line", look=(-1, 0)),
+                 dict(eyes="open", brows="arch", mouth="lsmile", look=(-1, 0)), None, kdy=bob(st, 12), ksteam=3)
+        w += float_hearts(K_ - 150, CY - 330, st["t"], 4, 120, 5)
+        if st["p"] > 0.5:
+            w += f'<ellipse cx="{K_-55}" cy="{CY-62}" rx="30" ry="16" fill="#FF6B81" opacity="0.6"/><ellipse cx="{K_+55}" cy="{CY-62}" rx="30" ry="16" fill="#FF6B81" opacity="0.6"/>'
+        return cam(w, K_ + 80, 2.0, st, 0.08)
+
+    def p_show(st):
+        w = all4(st, dict(eyes="half", brows="flat", mouth="line", look=(1, 0)), dict(eyes="half", brows="flat", mouth="line", look=(1, 0)),
+                 dict(eyes="open", brows="arch", mouth="lsmile", look=(1, 0)), talkm(st, dict(eyes="happy", mouth="smile"), "open"), pdy=bob(st, 14))
+        return cam(w, P_ - 90, 2.0, st, 0.06)
+
+    def awkward(st):
+        lk = (1, 0) if st["t"] > 0.25 else (0, 0)
+        w = all4(st, dict(eyes="half", brows="flat", mouth="line", look=lk), dict(eyes="half", brows="flat", mouth="line", look=lk),
+                 dict(eyes="half", brows="flat", mouth="line", look=(1, 0)), dict(eyes="open", mouth="smile", sweat=st["t"] > 0.8))
+        return cam(w, 640, 1.15, st, 0.05)
+
+    def k_shock(st):
+        z = 1.0 + 1.3 * ease(st["t"] / 0.25)
+        W_ = dict(eyes="wide", brows="worried", mouth="o", look=(1, 0))
+        w = all4(st, talkm(st, dict(W_, sweat=True), "open"), W_, dict(eyes="open", brows="arch", mouth="lsmile", look=(-1, 0)), dict(eyes="wide", brows="worried", mouth="o", look=(-1, 0)), kdy=bob(st, 10))
+        out = camera(w, K_ + 120, CY - 40, z, ay=1300)
+        if st["t"] < 0.12:
+            out += '<rect width="1080" height="1920" fill="#fff" opacity="0.85"/>'
+        return out
+
+    def milk_extra(st):
+        return f'<path transform="translate({KA},{CY-150})" d="M0,0 q-8,-14 0,-28" fill="none" stroke="#fff" stroke-width="5"/>'
+
+    def pal_milk(st):
+        opened = st["t"] > 0.45
+        e = blink(st, dict(eyes="half", brows="arch", mouth="smirk"))
+        r = floor_room() + palych(*FR, talkm(st, e), open_door=opened)
+        if opened:
+            q = ease((st["t"] - 0.45) / 0.4)
+            r = floor_room() + light_rays(FR[0] + 325, FR[1] + 1100, st["t"], 16, 120, 800, "#FFF6C8", 0.35 * q) + palych(*FR, talkm(st, e), open_door=True)
+            # молоко — крупным планом сияет на полке
+            mx, my = FR[0] + 140, FR[1] + 1205
+            r += f'<circle cx="{mx}" cy="{my-80}" r="{110 + 8 * math.sin(st["t"] * 6):.0f}" fill="#FFF6C8" opacity="0.7"/>'
+            r += f'<g transform="translate({mx},{my}) scale(1.6) translate({-mx},{-my})">' + \
+                 f'<path d="M{mx-30},{my} L{mx-30},{my-150} L{mx},{my-185} L{mx+30},{my-150} L{mx+30},{my} Z" fill="#fff" stroke="{OUT}" stroke-width="7" stroke-linejoin="round"/>' + \
+                 f'<path d="M{mx-30},{my-150} L{mx},{my-185} L{mx+30},{my-150} Z" fill="#5B9BD5" stroke="{OUT}" stroke-width="5"/>' + \
+                 f'<text x="{mx}" y="{my-60}" font-family="{SUBFONT}" font-weight="800" font-size="20" text-anchor="middle" fill="#5B9BD5">МОЛОКО</text></g>'
+            r += sparkle(mx - 70, my - 300, 28) + sparkle(mx + 75, my - 240, 18) + sparkle(mx + 50, my - 330, 12)
+            r += float_hearts(FR[0] + 330, FR[1] + 260, st["t"], 4, 260, 7)
+        return camera(r, 540, 900, 1.0 + 0.07 * ease(st["p"]), ay=900)
+
+    def t_angry(st):
+        sh = math.sin(st["t"] * 50) * 5
+        w = kitchen() + kipish(K_, CY, dict(eyes="wide", brows="worried", mouth="line", look=(1, 0))) \
+            + f'<g transform="translate({sh},0)">' + tosha(T_, CY, talkm(st, dict(eyes="open", brows="angry", mouth="line", vein=True)), bob(st, 16)) + '</g>' \
+            + kapa(KA, CY, dict(eyes="open", brows="arch", mouth="o", look=(-1, 0))) + puzya(P_, CY, dict(eyes="open", brows="worried", mouth="o", look=(-1, 0)))
+        return cam(w, T_ + 60, 1.9, st, 0.1)
+
+    def k_boil(st):
+        p = st["p"]
+        sh = math.sin(st["t"] * 70) * (4 + 14 * p)
+        w = kitchen() + f'<g transform="translate({sh},0)">' + kipish(K_, CY, talkm(st, dict(eyes="open", brows="angry", mouth="line", vein=True)), bob(st, 22), steam=3) + '</g>' \
+            + tosha(T_, CY, dict(eyes="wide", brows="worried", mouth="o", look=(-1, 0))) \
+            + kapa(KA, CY, dict(eyes="wide", brows="arch", mouth="o", look=(-1, 0))) + puzya(P_, CY, dict(eyes="wide", brows="worried", mouth="o", look=(-1, 0)))
+        out = cam(w, 400, 1.3, st, 0.25)
+        if p > 0.55:  # кухню заволакивает паром
+            for i in range(9):
+                out += f'<circle cx="{(i * 157) % 1080}" cy="{1700 - (p - 0.55) * 2400 + (i % 3) * 120}" r="{260 + 40 * (i % 4)}" fill="#fff" opacity="{min(0.9, (p - 0.55) * 2.6):.2f}"/>'
+        return out
+
+    def end(st):
+        j = lambda s_: -abs(math.sin(st["t"] * 6 + s_)) * 10
+        w = kitchen() + light_rays(KA, CY - 220, st["t"], op=0.15) + kipish(K_, CY, dict(eyes="heart", mouth="smile"), j(0)) \
+            + tosha(T_, CY, dict(eyes="heart", brows="smug", mouth="smirk"), j(1)) \
+            + kapa(KA, CY, dict(eyes="wink", brows="arch", mouth="lkiss"), steam=2) + puzya(P_, CY, dict(eyes="heart", mouth="o"), j(2))
+        w += float_hearts(KA, CY - 480, st["t"], 4, 200, 9)
+        return cam(w, 540, 1.0, st, 0.03) + title("ЧАСТЬ 2?", 1760, 120, "#FF4F81", -5, 1 + 0.05 * math.sin(st["t"] * 6))
+
+    shots = [
+        Shot(hook, "H01", "kipish", "Тревога! К нам переезжает… ОНА!", lead=0.05, tail=0.25, sfx=[(0.0, alarm(3)), (0.05, heartbeat(2))], music="none"),
+        Shot(t_who, "H02", "tosha", "Кто — она?", lead=0.1, tail=0.15),
+        Shot(entrance, dur=2.2, sfx=[(0.0, whoosh(0.6)), (0.6, gliss()), (1.0, pop(900)), (1.1, pop(1100)), (1.2, pop(1300))], music="romance"),
+        Shot(ka_close(dict(eyes="open", brows="arch", mouth="lsmile", look=(-1, 0)), lead_wink=True), "H03", "kapa", "Привет, мальчики. Я — Капа.", tail=0.6, sfx=[(2.2, chime())]),
+        Shot(t_show, "H04", "tosha", "Меня зовут Тоша. Я самый блестящий на этой кухне.", sfx=[(0.05, pop(1200))], tail=0.25, music="play"),
+        Shot(k_show, "H05", "kipish", "А я… я закипаю, когда тебя вижу!", sfx=[(0.3, whistle(1.2) * 0.4)], tail=0.25),
+        Shot(p_show, "H06", "puzya", "А я могу тебя помыть!", tail=0.1, sfx=[(0.1, pop(700))]),
+        Shot(awkward, dur=1.5, sfx=[(0.0, crickets(1.5))], music="none"),
+        Shot(ka_close(dict(eyes="half", brows="arch", mouth="lsmile", look=(-1, 0))), "H07", "kapa", "Мило. А кто из вас Палыч?", tail=0.2, music="romance"),
+        Shot(k_shock, "H08", "kipish", "П-Палыч?!", lead=0.2, tail=0.3, sfx=[(0.0, scratch())], music="none"),
+        Shot(ka_close(dict(eyes="open", brows="arch", mouth="lsmile", look=(-1, 0)), extra=milk_extra), "H09", "kapa", "Я делаю капучино. Мне нужно молоко.", tail=0.3, music="drama"),
+        Shot(pal_milk, "H10", "palych", "Молоко есть. Для тебя — всегда.", lead=0.6, sub_pos="top", tail=0.6, sfx=[(0.4, click(0.6)), (0.5, gliss())], music="romance"),
+        Shot(t_angry, "H11", "tosha", "Он мне два года корку хлеба не давал!", lead=0.05, tail=0.15, music="play"),
+        Shot(k_boil, "H12", "kipish", "Всё. Я ЗАКИПАЮ!", lead=0.1, tail=0.6, sfx=[(0.2, whistle(2.0))]),
+    ]
+    build_episode("kuhonnaya_banda_novenkaya", shots, "Кого выберет Капа: Тошу, Кипиша или Палыча?", {4: COL["tosha"], 5: COL["kipish"], 7: COL["palych"]}, end)
+
+
 if __name__ == "__main__":
     for e in sys.argv[1:]:
-        {"dieta": dieta, "gromche": gromche, "selfi": selfi, "wifi": wifi, "santa": santa}[e]()
+        {"dieta": dieta, "gromche": gromche, "selfi": selfi, "wifi": wifi, "santa": santa, "novenkaya": novenkaya}[e]()

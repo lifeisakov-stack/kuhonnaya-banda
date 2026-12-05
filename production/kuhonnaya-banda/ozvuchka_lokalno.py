@@ -9,7 +9,10 @@ REFS = {
     "puzya": ("puzya.mp3", "Ребята, не ссорьтесь! Можно я помогу? Ой… кажется, я его впитала. Ура! Теперь хватит всем!"),
     "palych": ("palych.mp3", "Хлеб был у меня. Вы не спрашивали."),
     "kipish": ("golosa_obrazcy/kipish.wav", "Последний хлеб. Он МОЙ! А почему хлеб у тебя?!"),
+    # Капа (кофемашина) — голос создан golos_kapy.py (VoiceDesign, seed 11)
+    "kapa": ("golosa_obrazcy/kapa.wav", "Привет, мальчики. Я — Капа. Я делаю самый вкусный капучино на свете. Мне только нужно немного молока."),
 }
+SEED = int(os.environ.get("SEED", "7"))  # другой SEED — другой дубль
 lines = json.load(open(sys.argv[1]))  # [[file, who, text], ...]
 out = sys.argv[2]
 os.makedirs(out, exist_ok=True)
@@ -20,7 +23,7 @@ for name, who, text in lines:
     if os.path.exists(p):
         continue
     t0 = time.time()
-    torch.manual_seed(7)
+    torch.manual_seed(SEED)
     wavs, sr = m.generate_voice_clone(text=text, language="Russian", voice_clone_prompt=prompts[who])
     sf.write(p, np.asarray(wavs[0], dtype=np.float32), sr)
     print(name, who, f"{time.time()-t0:.0f}s", flush=True)
