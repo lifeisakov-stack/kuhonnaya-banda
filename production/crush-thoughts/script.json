@@ -87,12 +87,15 @@
     0.25
    ]
   ],
-  "extra": 0.4
+  "extra": 0.4,
+  "seed": 2
  },
  {
   "id": "s10",
   "spk": "YOU",
-  "text": "Don't look at her lips. Don't look at her lips. Why am I thinking about her lips?!"
+  "text": "Don't look at her lips. Don't look at her lips. Why am I thinking about her lips?!",
+  "seed": 3,
+  "ins": "A young man's panicked inner voice, talking fast to himself, quick tempo, short pauses, breathless and comedic, getting louder at the end."
  },
  {
   "id": "s11",
@@ -203,7 +206,9 @@
  {
   "id": "s25",
   "spk": "YOU",
-  "text": "Beige. Beige. Beige... her laugh is so... no! Beige!"
+  "text": "Beige paint. Beige paint. Boring beige... her laugh is so... no! Beige paint!",
+  "seed": 3,
+  "ins": "A young man's inner voice desperately repeating boring words, quick tempo, clear pronunciation of 'beige paint', then melting dreamily, then a panicked shout."
  },
  {
   "id": "s26",

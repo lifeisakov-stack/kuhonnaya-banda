@@ -1,1 +1,202 @@
-[{"id":"s01","dur":4.0,"audio":false},{"id":"s02","dur":3.0,"audio":false}]
+[
+ {
+  "id": "s01",
+  "dur": 2.436,
+  "audio": true
+ },
+ {
+  "id": "s02",
+  "dur": 7.201,
+  "audio": true
+ },
+ {
+  "id": "s03",
+  "dur": 6.558,
+  "audio": true
+ },
+ {
+  "id": "s04",
+  "dur": 8.037,
+  "audio": true
+ },
+ {
+  "id": "s05",
+  "dur": 12.711,
+  "audio": true
+ },
+ {
+  "id": "s06",
+  "dur": 9.088,
+  "audio": true
+ },
+ {
+  "id": "s07",
+  "dur": 8.509,
+  "audio": true
+ },
+ {
+  "id": "s08",
+  "dur": 9.038,
+  "audio": true
+ },
+ {
+  "id": "s09",
+  "dur": 4.369,
+  "audio": true
+ },
+ {
+  "id": "s10",
+  "dur": 7.322,
+  "audio": true
+ },
+ {
+  "id": "s11",
+  "dur": 0.814,
+  "audio": true
+ },
+ {
+  "id": "s12",
+  "dur": 7.556,
+  "audio": true
+ },
+ {
+  "id": "s13",
+  "dur": 5.343,
+  "audio": true
+ },
+ {
+  "id": "s14",
+  "dur": 8.448,
+  "audio": true
+ },
+ {
+  "id": "s15",
+  "dur": 5.928,
+  "audio": true
+ },
+ {
+  "id": "s16",
+  "dur": 10.186,
+  "audio": true
+ },
+ {
+  "id": "s17",
+  "dur": 4.837,
+  "audio": true
+ },
+ {
+  "id": "s18",
+  "dur": 11.965,
+  "audio": true
+ },
+ {
+  "id": "s19",
+  "dur": 9.968,
+  "audio": true
+ },
+ {
+  "id": "s20",
+  "dur": 1.268,
+  "audio": true
+ },
+ {
+  "id": "s21",
+  "dur": 4.956,
+  "audio": true
+ },
+ {
+  "id": "s22",
+  "dur": 7.141,
+  "audio": true
+ },
+ {
+  "id": "s23",
+  "dur": 9.645,
+  "audio": true
+ },
+ {
+  "id": "s24",
+  "dur": 9.943,
+  "audio": true
+ },
+ {
+  "id": "s25",
+  "dur": 6.751,
+  "audio": true
+ },
+ {
+  "id": "s26",
+  "dur": 9.975,
+  "audio": true
+ },
+ {
+  "id": "s27",
+  "dur": 3.659,
+  "audio": true
+ },
+ {
+  "id": "s28",
+  "dur": 9.727,
+  "audio": true
+ },
+ {
+  "id": "s29",
+  "dur": 7.219,
+  "audio": true
+ },
+ {
+  "id": "s30",
+  "dur": 8.523,
+  "audio": true
+ },
+ {
+  "id": "s31",
+  "dur": 10.389,
+  "audio": true
+ },
+ {
+  "id": "s32",
+  "dur": 2.332,
+  "audio": true
+ },
+ {
+  "id": "s33",
+  "dur": 6.845,
+  "audio": true
+ },
+ {
+  "id": "s34",
+  "dur": 7.488,
+  "audio": true
+ },
+ {
+  "id": "s35",
+  "dur": 7.239,
+  "audio": true
+ },
+ {
+  "id": "s36",
+  "dur": 3.887,
+  "audio": true
+ },
+ {
+  "id": "s37",
+  "dur": 6.827,
+  "audio": true
+ },
+ {
+  "id": "s38",
+  "dur": 11.591,
+  "audio": true
+ },
+ {
+  "id": "s39",
+  "dur": 10.735,
+  "audio": true
+ },
+ {
+  "id": "s40",
+  "dur": 7.446,
+  "audio": true
+ }
+]

@@ -269,7 +269,7 @@ const Elevator: React.FC<SceneProps & V> = ({ f, d, v }) => {
     <g>
       <ElevatorBack light={morning ? '#fff8e8' : '#fff1d6'} />
       {link > 0 && <Link f={f} x1={HX + 20} y1={hHead - 40} x2={miaX - 20} y2={mHead - 40} on={link} />}
-      <Hero x={HX} y={EY} frame={f} scale={ES} eyes={heroEyes} mouth={heroMouth} look={heroLook} sweat={sweat} blush={heroEyes === 'hearts'} arms={v === 's39' ? 'hold' : 'down'} holding={v === 's39' ? 'coffee' : 'none'} />
+      {v !== 's09' && <Hero x={HX} y={EY} frame={f} scale={ES} eyes={heroEyes} mouth={heroMouth} look={heroLook} sweat={sweat} blush={heroEyes === 'hearts'} arms={v === 's39' ? 'hold' : 'down'} holding={v === 's39' ? 'coffee' : 'none'} />}
       <Mia x={miaX} y={EY} frame={f} scale={ES} facing={miaFacing} walk={miaWalk} eyes={miaEyes} mouth={miaMouth} talk={miaTalk} look={miaLook} arms={v === 's39' ? 'hold' : v === 's11' || v === 's13' ? 'hips' : 'down'} holding={v === 's39' ? 'coffee' : 'none'} />
       {violet > 0 && (
         <g opacity={violet}>
@@ -346,7 +346,7 @@ const Rooftop: React.FC<SceneProps & V> = ({ f, d, v }) => {
     link = 0;
     miaTalk = t < 0.85;
     miaMouth = 'smile';
-    extra.push(<Bubble key="a" f={f} start={2} x={RMX + 30} y={300} tx={RMX} ty={hHead - 90} text="At midnight, I won't hear you anymore. So... say it out loud." kind="speech" w={620} size={42} cps={1.0} fill="#fff" ink="#1a1626" />);
+    extra.push(<Bubble key="a" f={f} start={2} x={RMX + 30} y={330} tx={RMX} ty={hHead - 90} text="At midnight, I won't hear you anymore. So... say it out loud." kind="speech" w={620} size={42} cps={1.0} fill="#fff" ink="#1a1626" />);
   }
   if (v === 's37') {
     link = 0;
@@ -437,7 +437,7 @@ const Mirror: React.FC<SceneProps> = ({ f, d }) => (
     <rect x={990} y={170} width={560} height={600} rx={40} fill="#e9dcc7" />
     <rect x={1010} y={190} width={520} height={560} rx={30} fill="#bfe3e6" />
     <g clipPath="url(#mirrorClip)">
-      <Hero x={1290} y={1100} frame={f} scale={1.5} facing={-1} eyes="wide" mouth={f > d * 0.5 ? 'grin' : 'flat'} look={-1} />
+      <Hero x={1290} y={930} frame={f} scale={1.5} facing={-1} eyes="wide" mouth={f > d * 0.5 ? 'grin' : 'flat'} look={-1} />
       <path d="M 1060 700 L 1250 220" stroke="#fff" strokeOpacity={0.35} strokeWidth={30} />
     </g>
     <rect x={960} y={780} width={620} height={60} rx={10} fill="#f4efe6" />
@@ -546,14 +546,14 @@ const Cafeteria: React.FC<SceneProps & V> = ({ f, d, v }) => {
       )}
       <Table x={1440} y={fy + 20} w={320} color="#9a6a46" />
       {v === 's18' && <Link f={f} x1={hx - 20} y1={hHead - 40} x2={570} y2={headY(fy, 1.1) - 40} on={ease(f, d * 0.4, d * 0.6)} />}
-      {v === 's19' && <Bubble f={f} start={2} x={1380} y={290} tx={hx} ty={hHead - 80} text="Don't think about the poem. Do NOT think about the poem." w={620} cps={1.1} {...THINK} />}
+      {v === 's19' && <Bubble f={f} start={2} x={1380} y={330} tx={hx} ty={hHead - 80} text="Don't think about the poem. Do NOT think about the poem." w={620} cps={1.1} {...THINK} />}
       {v === 's20' && (
         <g>
           <Bubble f={f} start={0} x={1380} y={300} tx={hx} ty={hHead - 80} text="Roses are red..." w={480} cps={1.2} {...THINK} />
           <BigText x={960} y={560} text="YOU THOUGHT ABOUT THE POEM." frame={f} start={Math.round(d * 0.25)} size={84} color="#ffcf4a" />
         </g>
       )}
-      {v === 's21' && <Bubble f={f} start={2} x={620} y={300} tx={550} ty={headY(fy, 1.1) - 90} text="Roses are red... my heart goes boom... every time you walk... into the room?" kind="speech" w={720} size={40} cps={0.75} fill="#fff" ink="#1a1626" />}
+      {v === 's21' && <Bubble f={f} start={2} x={620} y={340} tx={550} ty={headY(fy, 1.1) - 90} text="Roses are red... my heart goes boom... every time you walk... into the room?" kind="speech" w={720} size={40} cps={0.75} fill="#fff" ink="#1a1626" />}
       {v === 's22' && <BigText x={960} y={240} text="SOUL: LEAVING BODY" frame={f} start={Math.round(d * 0.55)} size={84} color="#9fe6ff" />}
     </g>
   );
@@ -600,7 +600,7 @@ const Office: React.FC<SceneProps & V> = ({ f, d, v }) => {
       {v === 's24' && t < 0.45 && <Badge x={960} y={150} title="4:00 PM" value="FIGHT BACK" frame={f} start={4} color="#ffcf4a" />}
       {v === 's25' && (
         <g>
-          <Bubble f={f} start={2} x={560} y={300} tx={560} ty={hHead - 80} text="Beige. Beige. Beige... her laugh is so... NO! BEIGE!" w={640} size={44} cps={1.0} fill={t > 0.45 ? '#ffd3e6' : '#efe6d2'} ink="#5a1236" />
+          <Bubble f={f} start={2} x={560} y={300} tx={560} ty={hHead - 80} text="Beige paint. Beige paint. Boring beige... her laugh is so... NO! BEIGE PAINT!" w={640} size={44} cps={1.0} fill={t > 0.45 ? '#ffd3e6' : '#efe6d2'} ink="#5a1236" />
           <Hearts f={f} x={560} y={420} start={d * 0.4} count={12} spread={500} />
           <Hearts f={f} x={1460} y={600} start={d * 0.5} count={6} spread={120} size={0.8} />
         </g>
@@ -649,9 +649,9 @@ const MiaWaiting: React.FC<SceneProps> = ({ f, d }) => {
       <ElevatorBack />
       <ElevatorDoors open={0} floor={1} wall={flick ? '#4a3b60' : '#45375a'} />
       <Mia x={1180} y={1060} frame={f} scale={1.4} facing={-1} eyes="normal" mouth="smile" arms="hold" holding="coffee" look={-1} />
-      <Bubble f={f} start={2} x={1200} y={330} tx={1180} ty={headY(1060, 1.4) - 80} text="Two years I've taken the 8:45 elevator just to see him. And he never says a word." w={620} size={42} cps={0.8} {...HER} />
-      <Counter x={460} y={150} title="MORNINGS WAITED" from={1} to={500} frame={f} start={Math.round(d * 0.15)} dur={Math.round(d * 0.65)} color={PINK} />
-      <text x={460} y={300} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill="#fff" opacity={0.7}>
+      <Bubble f={f} start={2} x={1200} y={370} tx={1180} ty={headY(1060, 1.4) - 80} text="Two years I've taken the 8:45 elevator just to see him. And he never says a word." w={620} size={42} cps={0.8} {...HER} />
+      <Counter x={300} y={150} title="MORNINGS WAITED" from={1} to={500} frame={f} start={Math.round(d * 0.15)} dur={Math.round(d * 0.65)} color={PINK} />
+      <text x={300} y={300} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill="#fff" opacity={0.7}>
         DAY {days}
       </text>
     </g>
@@ -675,8 +675,8 @@ const NewVoice: React.FC<SceneProps> = ({ f, d }) => {
       <rect y={980} width={W} height={100} fill="#0d0716" />
       <ellipse cx={960} cy={700} rx={260 + 20 * Math.sin(f / 6)} ry={420} fill="#a259ff" opacity={0.18 * k} />
       <Person x={960} y={1000} frame={f} scale={1.45} hair="long" hairTint="#141018" shirt="#5a1a8a" dress lashes lips="#c64cff" blush={false} eyes="normal" mouth="smile" look={0} arms="hips" opacity={k} phase={3} />
-      <Bubble f={f} start={Math.round(d * 0.15)} x={960} y={250} tx={960} ty={headY(1000, 1.45) - 90} text="Hi there... I heard everything. Every single thought." kind="speech" w={600} size={46} cps={0.6} fill="#2a1240" ink="#e6ccff" glow="#a259ff" />
-      <BigText x={960} y={1010} text="TO BE CONTINUED..." frame={f} start={Math.round(d * 0.72)} size={80} color="#c9a0ff" />
+      <Bubble f={f} start={Math.round(d * 0.15)} x={960} y={330} tx={960} ty={headY(1000, 1.45) - 90} text="Hi there... I heard everything. Every single thought." kind="speech" w={600} size={46} cps={0.6} fill="#2a1240" ink="#e6ccff" glow="#a259ff" />
+      <BigText x={960} y={900} text="TO BE CONTINUED..." frame={f} start={Math.round(d * 0.72)} size={80} color="#c9a0ff" />
     </g>
   );
 };

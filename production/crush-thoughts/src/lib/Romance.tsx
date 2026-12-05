@@ -153,7 +153,7 @@ export const Clock: React.FC<{ f: number; left: number; rate?: number; x?: numbe
   left,
   rate = 1 / 30,
   x = 1650,
-  y = 92,
+  y = 160,
   label = 'TIME LEFT',
   to,
   dur = 60,
