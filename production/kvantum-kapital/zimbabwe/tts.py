@@ -19,6 +19,13 @@ REF_TEXT = {
     "Z": "Слушай, я вот что думаю. Может, просто напечатать ещё денег и всем раздать?",
 }
 
+# постоянные голоса героев канала: ../golosa/ref_<who>.wav (в git) — копируем, чтобы голос не менялся между роликами
+import shutil
+for w in cfg["voices"]:
+    g = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "golosa", f"ref_{w}.wav")
+    if os.path.exists(g) and not os.path.exists(f"{out}/ref_{w}.wav"):
+        shutil.copy(g, f"{out}/ref_{w}.wav")
+
 need = [w for w in cfg["voices"] if not os.path.exists(f"{out}/ref_{w}.wav")]
 if need:
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", dtype=torch.float32, device_map="cpu")

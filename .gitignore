@@ -19,3 +19,5 @@ production/*/video_gotovoe/
 # готовые ролики (720p, до ~50 МБ — лимит GitHub 100 МБ на файл)
 !видео/*/*.mp4
 production/*/*/anim/public/*.png
+# референсы голосов героев «Квантум Капитал» (один голос на все ролики)
+!production/kvantum-kapital/golosa/ref_*.wav
