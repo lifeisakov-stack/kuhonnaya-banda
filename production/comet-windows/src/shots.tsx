@@ -16,6 +16,8 @@ const DUSK = 'linear-gradient(180deg,#36407e 0%,#a4568c 45%,#f3965a 78%,#ffd08a 
 const SUNSET = 'linear-gradient(180deg,#3d5aa8 0%,#e0849a 50%,#ffc27a 85%,#ffe2a8 100%)';
 
 const fr = () => useCurrentFrame();
+// one hook call; never write `fr() > a && fr() < b` (short-circuit changes the hook count -> React #310)
+const inWin = (a: number, b: number) => { const f = useCurrentFrame(); return f > a && f < b; };
 type K = CamKey[];
 
 // ---------------------------------------------------------------- reusable scenes
@@ -210,7 +212,7 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
         parts={[
           [1.0, (d) => <Flight d={d} keys={[[0, [9, 5.5, 11], [0.5, 0.4, 0], 36], [1, [6.5, 4.4, 8], [0.9, 0.6, 0], 34]]} adfMark={1} />],
           [0.9, (d) => <Flight d={d} keys={[[0, [3.2, 2.6, 2.4], [1.6, 1.0, 0], 32], [1, [2.7, 2.2, 1.9], [1.7, 1.0, 0], 28]]} adfMark={1} dof={[1.7, 1.0, 0]} />],
-          [1.4, (d) => <Flight d={d} keys={[[0, [8, 3.4, 12], [0, 0.3, 0], 38], [1, [10, 3.8, 15], [0, 0.6, 0], 42]]} peel={clamp01((fr() - 2) / 18)} burst={fr() - 4} shake={fr() > 4 && fr() < 18 ? 0.3 : 0} />, 'cut'],
+          [1.4, (d) => <Flight d={d} keys={[[0, [8, 3.4, 12], [0, 0.3, 0], 38], [1, [10, 3.8, 15], [0, 0.6, 0], 42]]} peel={clamp01((fr() - 2) / 18)} burst={fr() - 4} shake={inWin(4, 18) ? 0.3 : 0} />, 'cut'],
         ]}
       />
     );
@@ -325,7 +327,7 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
             );
           }],
           [1, (d) => (
-            <HangarScene d={d} keys={[[0, [5, 4.4, 8.5], [1.6, 3.4, 1], 36], [1, [4.4, 4.1, 7.2], [1.6, 3.4, 1], 30]]} shake={fr() > 2 && fr() < 14 ? 0.18 : 0}>
+            <HangarScene d={d} keys={[[0, [5, 4.4, 8.5], [1.6, 3.4, 1], 36], [1, [4.4, 4.1, 7.2], [1.6, 3.4, 1], 30]]} shake={inWin(2, 14) ? 0.18 : 0}>
               <TankV2 burst={fr() - 2} bubbles={1} />
             </HangarScene>
           ), 'cut'],
