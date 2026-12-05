@@ -1,0 +1,16 @@
+node_modules/
+out/
+stills/
+tts_out/
+public/audio/
+public/music.wav
+public/sfx.wav
+public/fx/
+src/fontData.ts
+fixed_frames.jpg
+out_render.log
+last_man_v3.mp4
+last_man_720p.mp4
+part*.mp4
+*.log
+voices/raw/

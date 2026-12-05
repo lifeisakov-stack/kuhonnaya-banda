@@ -1,0 +1,372 @@
+[
+ {
+  "id": "s01",
+  "spk": "MIA",
+  "text": "...I heard that.",
+  "extra": 0.6,
+  "mood": "tense",
+  "sfx": [
+   [
+    "heart",
+    0.0
+   ],
+   [
+    "sting",
+    0.42
+   ]
+  ],
+  "pre": 1.6
+ },
+ {
+  "id": "s02",
+  "spk": "N",
+  "text": "And that's the exact moment you realize... the girl you've had a crush on for two years can hear every single thought in your head."
+ },
+ {
+  "id": "s03",
+  "spk": "N",
+  "text": "Not some of them. All of them. For one entire day. And you just thought something you really, really shouldn't have.",
+  "sfx": [
+   [
+    "sting",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "spk": "N",
+  "text": "So how did it come to this? And why, at exactly nine forty-seven tonight, will one single thought change both of your lives? Let's rewind.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.2
+   ],
+   [
+    "wind",
+    0.7
+   ]
+  ]
+ },
+ {
+  "id": "s05",
+  "spk": "N",
+  "text": "Midnight. You're asleep. And somewhere, something quietly switches on. Seven a.m. Normal Tuesday. Normal hair disaster. Normal plan: today, you finally talk to Mia from the fourth floor.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "chime",
+    0.15
+   ]
+  ]
+ },
+ {
+  "id": "s06",
+  "spk": "YOU",
+  "text": "Okay. Be cool. Be normal. Just say hi. Hi is easy.",
+  "extra": 0.3
+ },
+ {
+  "id": "s07",
+  "spk": "N",
+  "text": "Here's the problem. Researchers at Queen's University in Canada estimated that a person has about six thousand two hundred new thoughts every single day."
+ },
+ {
+  "id": "s08",
+  "spk": "N",
+  "text": "That's a fresh thought roughly every ten seconds you're awake. Most of them are random, embarrassing, or about food. And today, she gets front row seats to all of them."
+ },
+ {
+  "id": "s09",
+  "spk": "N",
+  "text": "Eight forty-five. The elevator doors open. And there she is.",
+  "sfx": [
+   [
+    "ding",
+    0.25
+   ]
+  ],
+  "extra": 0.4
+ },
+ {
+  "id": "s10",
+  "spk": "YOU",
+  "text": "Don't look at her lips. Don't look at her lips. Why am I thinking about her lips?!"
+ },
+ {
+  "id": "s11",
+  "spk": "MIA",
+  "text": "...My lips?",
+  "extra": 0.6,
+  "sfx": [
+   [
+    "sting",
+    0.08
+   ]
+  ]
+ },
+ {
+  "id": "s12",
+  "spk": "N",
+  "text": "She's staring at you. You haven't said a single word out loud. Not one. And this elevator still has eleven floors to go.",
+  "mood": "tense"
+ },
+ {
+  "id": "s13",
+  "spk": "MIA",
+  "text": "Okay. Weird question. Think of a number. Don't say it. Just... think it."
+ },
+ {
+  "id": "s14",
+  "spk": "YOU",
+  "text": "Seven. Seven. She smells like vanilla. Seven!"
+ },
+ {
+  "id": "s15",
+  "spk": "MIA",
+  "text": "Seven. And vanilla. It's my shampoo. You're kind of cute when you panic, you know that?",
+  "extra": 0.4
+ },
+ {
+  "id": "s16",
+  "spk": "N",
+  "text": "Ding. The doors open, she walks out smiling, and you just stand there, realizing your brain is now officially a live podcast with exactly one listener.",
+  "sfx": [
+   [
+    "ding",
+    0.02
+   ]
+  ]
+ },
+ {
+  "id": "s17",
+  "spk": "N",
+  "text": "But here's what you don't know yet. Mia isn't just listening. She's taking notes.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "scratch",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s18",
+  "spk": "N",
+  "text": "Twelve thirty. Lunch. You sit as far away from her as humanly possible. Doesn't help. The connection works through walls, through doors, and apparently through an entire cafeteria."
+ },
+ {
+  "id": "s19",
+  "spk": "YOU",
+  "text": "Don't think about the poem. Do not think about the poem you wrote her in March."
+ },
+ {
+  "id": "s20",
+  "spk": "N",
+  "text": "You thought about the poem.",
+  "extra": 0.5,
+  "sfx": [
+   [
+    "record",
+    0.0
+   ]
+  ]
+ },
+ {
+  "id": "s21",
+  "spk": "MIA",
+  "text": "Roses are red... my heart goes boom... every time you walk... into the room?",
+  "extra": 0.5
+ },
+ {
+  "id": "s22",
+  "spk": "N",
+  "text": "Her friends hear her say it. They all turn and look at you. At the same time. Your soul physically leaves your body.",
+  "sfx": [
+   [
+    "rise",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s23",
+  "spk": "N",
+  "text": "Quick question before we go on. If your crush could hear your thoughts for one day, what's the first thing she'd hear? Be honest. Comments. I'm reading them."
+ },
+ {
+  "id": "s24",
+  "spk": "N",
+  "text": "Four p.m. You've had enough. Time to fight back. You start thinking the most boring things possible. Tax forms. Spreadsheets. Beige paint."
+ },
+ {
+  "id": "s25",
+  "spk": "YOU",
+  "text": "Beige. Beige. Beige... her laugh is so... no! Beige!"
+ },
+ {
+  "id": "s26",
+  "spk": "N",
+  "text": "And then, at six fifteen, something strange happens. You're alone in the stairwell, and you hear a voice. Soft. Close. Right inside your head.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "wind",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s27",
+  "spk": "MIAT",
+  "text": "Why is he avoiding me? Did I scare him off?",
+  "extra": 0.4,
+  "sfx": [
+   [
+    "heart",
+    0.0
+   ]
+  ]
+ },
+ {
+  "id": "s28",
+  "spk": "N",
+  "text": "That's not your thought. That's hers. The connection just flipped. Now you can hear her too, and she has no idea. And what you hear next is not what you expected at all.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s29",
+  "spk": "MIAT",
+  "text": "Two years. Two years I've taken the eight forty-five elevator just to see him. And he never says a word.",
+  "extra": 0.4
+ },
+ {
+  "id": "s30",
+  "spk": "N",
+  "text": "Wait. What? The eight forty-five elevator was never a coincidence. She's been waiting for you. Every. Single. Morning.",
+  "sfx": [
+   [
+    "sting",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s31",
+  "spk": "N",
+  "text": "Nine forty-seven p.m. The office rooftop. City lights everywhere. Two hours and thirteen minutes left on the clock. And you both know the other one is listening.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "wind",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s32",
+  "spk": "MIA",
+  "text": "So... I guess we both know now.",
+  "extra": 0.5,
+  "mood": "love"
+ },
+ {
+  "id": "s33",
+  "spk": "N",
+  "text": "And right there, you think it. The one thought you've been hiding for two years. You don't say it. You don't have to.",
+  "mood": "love"
+ },
+ {
+  "id": "s34",
+  "spk": "YOU",
+  "text": "I think I'm falling in love with you.",
+  "extra": 0.8,
+  "sfx": [
+   [
+    "heart",
+    0.05
+   ]
+  ],
+  "mood": "love"
+ },
+ {
+  "id": "s35",
+  "spk": "N",
+  "text": "Silence. The wind. The city. And then, for the first time all day, you can't hear a single thought from her. Her mind goes completely quiet.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s36",
+  "spk": "MIA",
+  "text": "At midnight, I won't hear you anymore. So... say it out loud.",
+  "extra": 0.6,
+  "mood": "love"
+ },
+ {
+  "id": "s37",
+  "spk": "N",
+  "text": "And you do. Out loud. Voice shaking. And this time, you don't need any superpower to hear her answer.",
+  "sfx": [
+   [
+    "chime",
+    0.75
+   ]
+  ],
+  "extra": 0.6,
+  "mood": "love"
+ },
+ {
+  "id": "s38",
+  "spk": "N",
+  "text": "Midnight. The clock hits zero. The voices go quiet. Your head is finally yours again. Because the scariest thoughts are usually the ones most worth saying out loud.",
+  "mood": "love",
+  "sfx": [
+   [
+    "chime",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s39",
+  "spk": "N",
+  "text": "Next morning. Eight forty-five. The elevator. Mia is holding two coffees. And then... a brand new voice. Not hers. Someone else's. Inside your head.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s40",
+  "spk": "V2",
+  "text": "Hi there. ...I heard everything. Every single thought.",
+  "extra": 1.6,
+  "sfx": [
+   [
+    "sting",
+    0.12
+   ],
+   [
+    "heart",
+    0.4
+   ]
+  ],
+  "pre": 0.6
+ }
+]
