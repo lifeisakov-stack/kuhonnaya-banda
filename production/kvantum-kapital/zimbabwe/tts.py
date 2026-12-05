@@ -25,6 +25,7 @@ for w in cfg["voices"]:
     g = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "golosa", f"ref_{w}.wav")
     if os.path.exists(g) and not os.path.exists(f"{out}/ref_{w}.wav"):
         shutil.copy(g, f"{out}/ref_{w}.wav")
+        if os.path.exists(g[:-4] + ".txt"): shutil.copy(g[:-4] + ".txt", f"{out}/ref_{w}.txt")
 
 need = [w for w in cfg["voices"] if not os.path.exists(f"{out}/ref_{w}.wav")]
 if need:
@@ -36,7 +37,10 @@ if need:
     del m
 
 m = Qwen3TTSModel.from_pretrained(BASE, dtype=torch.float32, device_map="cpu")
-prompts = {w: m.create_voice_clone_prompt(ref_audio=f"{out}/ref_{w}.wav", ref_text=REF_TEXT[w]) for w in cfg["voices"]}
+def ref_text_of(w):
+    t = f"{out}/ref_{w}.txt"
+    return open(t, encoding="utf-8").read().strip() if os.path.exists(t) else REF_TEXT[w]
+prompts = {w: m.create_voice_clone_prompt(ref_audio=f"{out}/ref_{w}.wav", ref_text=ref_text_of(w)) for w in cfg["voices"]}
 t0 = time.time()
 for i, l in enumerate(cfg["lines"]):
     p = f"{out}/L{i:02d}.wav"

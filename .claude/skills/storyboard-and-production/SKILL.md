@@ -111,3 +111,8 @@ python3 -I .claude/skills/storyboard-and-production/scripts/assemble.py producti
   - faster-whisper падает на `av.open(... metadata_errors)` (несовместимый PyAV) → подавать звук numpy-массивом 16 кГц (`verify_asr.py`).
   - Qwen + Whisper: «нейросети» стабильно выходило «не рассети» (2 попытки) → переформулировать («искусственный интеллект»), а не перегенерировать бесконечно.
   - `SPEED=1.2` годится для ~140 слов; для 160 слов он даёт 57 с скороговоркой → `SPEED=1.05`.
+- 2026-12-05, Квантум Капитал «Пицца за миллиард» (`production/kvantum-kapital/pizza/`):
+  - ElevenLabs на бесплатном тарифе: 10 000 символов в месяц, ролику нужно ~1000 → проверять `account_get_usage` до выбора движка.
+  - Голос по описанию Qwen VoiceDesign: из 3 кандидатов 1 выходит детским (≥ 400 Гц) или меняет текст референса → всегда 3 кандидата и `golosa/rate.py`. «Charismatic blogger, smiling» дал лучший женский голос, «smooth radio-like baritone» — лучший мужской.
+  - `cp -r` проекта с node_modules, пока идёт TTS, занимает 5+ минут (CPU занят) → копировать до запуска TTS.
+  - Для стиллов до озвучки — временный timeline.json (по 90 кадров на реплику) и пустые wav в `public/`.
