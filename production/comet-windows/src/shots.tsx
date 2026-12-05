@@ -1,75 +1,227 @@
-// Shots for "The tiny hole that tore the first jet airliner apart" (one entry per script line).
+// Shots v2 for "The tiny hole that tore the first jet airliner apart" — refs-style: everything happens in detailed
+// 3D sets with characters, camera always moving, dissolves between parts, no HUD stickers (info lives in the world).
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, interpolate } from 'remotion';
-import { Stage, Parts, Tag, Counter, Flash, Stamp } from './three/Short';
-import { Char } from './three/Char';
-import { Cam, Jet, CloudSea, Cabin, Cup, Clipboard, ChipBag, HatchPanel, Tank, Hangar, Floor } from './three/props';
-import { Lights, M, clamp01, easeOut } from './three/toon';
-import { Schematic } from './three/Schematic';
+import { useCurrentFrame } from 'remotion';
+import { Stage, Parts } from './three/Short';
+import { Char, CharProps } from './three/Char';
+import { Cam, CamKey } from './three/props';
+import { Lights, M, clamp01, easeOut, rnd } from './three/toon';
+import { tex } from './three/tex';
+import {
+  Sky, JetV2, CabinV2, HangarV2, TankV2, CounterBoard, Chalkboard, Room, Desk, Kitchen, CupV2, Magnifier, Wrench, ChipBagV2, PanelClose, Burst, Puffs, Sparks, Motes,
+} from './three/world';
 
-const DAY = 'linear-gradient(180deg,#3f8fe8 0%,#86c3ff 55%,#d9efff 100%)';
-const DUSK = 'linear-gradient(180deg,#3b3a78 0%,#b2558a 45%,#f39a5b 80%,#ffd08a 100%)';
-const NIGHT = 'linear-gradient(180deg,#0d1636 0%,#1d2b5c 60%,#36477e 100%)';
-const ROOM = 'linear-gradient(180deg,#f3c46a 0%,#eaa851 100%)';
-const LAB = 'linear-gradient(180deg,#7d93ad 0%,#a9bacb 100%)';
+const DAY = 'linear-gradient(180deg,#2f7fe0 0%,#6db4f7 50%,#bfe2ff 100%)';
+const DUSK = 'linear-gradient(180deg,#36407e 0%,#a4568c 45%,#f3965a 78%,#ffd08a 100%)';
+const SUNSET = 'linear-gradient(180deg,#3d5aa8 0%,#e0849a 50%,#ffc27a 85%,#ffe2a8 100%)';
 
 const fr = () => useCurrentFrame();
+type K = CamKey[];
 
-// plane flying above clouds, gentle bob
-const Flying: React.FC<{ d: number; keys: Parameters<typeof Cam>[0]['keys']; adf?: number; peel?: number; shake?: number; breathe?: number; adfCrack?: number }> = ({ d, keys, adf = 0, peel = 0, shake = 0, breathe = 0, adfCrack = 0 }) => {
+// ---------------------------------------------------------------- reusable scenes
+const SeaBelow: React.FC<{ y?: number; c?: string }> = ({ y = -40, c = '#2f6fb3' }) => (
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, -60]}>
+    <planeGeometry args={[600, 300]} />
+    <meshLambertMaterial color={c} map={tex('water', [30, 15], c)} />
+  </mesh>
+);
+
+// airliner cruising above clouds
+const Flight: React.FC<{ d: number; keys: K; sky?: string; peel?: number; adfMark?: number; adfCrack?: number; breathe?: number; burst?: number; shake?: number; cloudC?: string; dof?: [number, number, number]; sea?: boolean }> = ({
+  d, keys, sky = DAY, peel = 0, adfMark = 0, adfCrack = 0, breathe = 0, burst = -1, shake = 0, cloudC, dof, sea,
+}) => {
   const f = fr();
   return (
-    <>
+    <Stage sky={sky} dof={dof} blur={3} lights={<Lights dir={[6, 10, 8]} amb={0.4} sun={2.2} warm={sky === DAY ? '#fff3e0' : '#ffc89a'} />}>
       <Cam keys={keys} d={d} shake={shake} />
-      <Jet position={[0, Math.sin(f / 25) * 0.08, 0]} rot={[Math.sin(f / 31) * 0.02, 0, 0.02]} adfGlow={adf} peel={peel} breathe={breathe} adfCrack={adfCrack} />
-      <CloudSea y={-5} drift={0.12} />
-    </>
+      <JetV2 position={[0, Math.sin(f / 24) * 0.1, 0]} rot={[Math.sin(f / 33) * 0.025, 0, 0.02]} peel={peel} adfMark={adfMark} adfCrack={adfCrack} breathe={breathe} burst={burst} />
+      <Sky y={-9} drift={0.25} c={cloudC} />
+      {sea && <SeaBelow />}
+    </Stage>
   );
 };
 
-// passenger in the cabin
-const Passenger: React.FC<{ eyes?: any; mouth?: any; arms?: any; look?: [number, number]; shake?: number; sweat?: boolean }> = (p) => (
-  <Char position={[0.32, 0.66, -0.95]} rot={Math.PI / 2} pose="sit" shirt="#e8a33c" hat="hair" seed={2} hold={<Cup />} arms={p.arms ?? ['down', 'cup']} {...p} />
+// hero seat in the cabin (row index 2, window side)
+const HERO: [number, number, number] = [-1.7, 1.15, -1.25];
+const Hero: React.FC<Partial<CharProps>> = (p) => (
+  <Char position={HERO} rot={Math.PI / 2} pose="sit" shirt="#e8a33c" hat="hair" seed={2} arms={['down', 'cup']} hold={<CupV2 />} {...p} />
 );
-const CABIN_CAM: Parameters<typeof Cam>[0]['keys'] = [
-  [0, [3.9, 1.75, 2.1], [0.2, 1.45, -1.1], 48],
-  [1, [3.4, 1.75, 1.8], [0.2, 1.5, -1.1], 46],
-];
-
-const Engineer: React.FC<{ position?: [number, number, number]; rot?: number; arms?: any; eyes?: any; mouth?: any; sweat?: boolean; hold?: React.ReactNode; look?: [number, number] }> = (p) => (
-  <Char shirt="#2f6f8f" coat glasses hat="hairBlack" seed={7} skin="#f3e3cf" {...p} />
+const CabinScene: React.FC<{ d: number; keys: K; hero?: Partial<CharProps>; roofOpen?: number; breathe?: number; shake?: number; dof?: [number, number, number]; sky?: string; extra?: React.ReactNode }> = ({ d, keys, hero, roofOpen = 0, breathe = 0, shake = 0, dof, sky = '#9fd3ff', extra }) => (
+  <Stage sky="#2b2f3a" dof={dof} blur={3} lights={<Lights dir={[2, 9, -8]} amb={0.5} sun={1.4} warm="#fff1d8" fill="#fff8ec" ground="#a493b8" shadowSize={14} />}>
+    <Cam keys={keys} d={d} shake={shake} />
+    <CabinV2 rows={6} roofOpen={roofOpen} breathe={breathe} skyCol={sky} />
+    <Hero {...hero} />
+    <Motes box={[10, 3, 4]} center={[-1, 3.2, 0]} n={30} />
+    {extra}
+  </Stage>
 );
 
-const Q: React.FC = () => {
-  const f = fr();
-  const s = interpolate(f, [0, 6, 10], [0, 1.2, 1], { extrapolateRight: 'clamp' });
-  return (
-    <div style={{ position: 'absolute', top: '4%', width: '100%', textAlign: 'center' }}>
-      <span style={{ display: 'inline-block', transform: `scale(${s}) rotate(${Math.sin(f / 6) * 6}deg)`, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 300, color: '#ffd23f', WebkitTextStroke: '18px #17161c', paintOrder: 'stroke fill' }}>?</span>
-    </div>
-  );
+// engineers
+const Eng: React.FC<Partial<CharProps>> = (p) => <Char outfit="coat" shirt="#2f6f8f" pants="#2c3142" hat="hairBlack" glasses seed={7} {...p} />;
+const Mech: React.FC<Partial<CharProps>> = (p) => <Char outfit="uniform" shirt="#2f5d8a" pants="#2f5d8a" hat="hardhat" seed={11} legW={0.055} {...p} />;
+
+const HangarScene: React.FC<{ d: number; keys: K; children?: React.ReactNode; night?: number; shake?: number; dof?: [number, number, number] }> = ({ d, keys, children, night = 0, shake = 0, dof }) => (
+  <Stage sky="#6c7f95" dof={dof} blur={3} lights={<Lights dir={[-8, 16, 10]} amb={0.45 - night * 0.2} sun={1.8 - night * 1.1} warm={night > 0.5 ? '#9fb6ff' : '#fff1dc'} fill={night > 0.5 ? '#6f7fb8' : '#e8eeff'} ground="#7f7398" shadowSize={22} />}>
+    <Cam keys={keys} d={d} shake={shake} />
+    <HangarV2 />
+    {children}
+  </Stage>
+);
+
+// chalkboard drawings: plate with a hole/notch, chalk force lines that bunch up at sharp points
+type Mode = 'square' | 'round' | 'notch';
+const rN = (x: number, y: number, p: number) => Math.pow(Math.pow(Math.abs(x), p) + Math.pow(Math.abs(y), p), 1 / p);
+const stream = (c: number, p: number, a: number) => {
+  const pts: [number, number][] = [];
+  for (let x = -4.6; x <= 4.6; x += 0.08) {
+    let lo = 0.0001;
+    if (Math.abs(x) < a) {
+      let l = 0, h = a * 1.5;
+      for (let i = 0; i < 24; i++) { const m = (l + h) / 2; if (rN(x, m, p) < a) l = m; else h = m; }
+      lo = h + 1e-4;
+    }
+    const g = (y: number) => y * (1 - (a * a) / Math.pow(rN(x, y, p), 2)) - c;
+    let hi = 8;
+    if (g(lo) > 0) { pts.push([x, lo]); continue; }
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (g(m) < 0) lo = m; else hi = m; }
+    pts.push([x, (lo + hi) / 2]);
+  }
+  return pts;
 };
+const FLOW: Record<Mode, [number, number][][]> = (() => {
+  const out = {} as Record<Mode, [number, number][][]>;
+  (['square', 'round', 'notch'] as Mode[]).forEach((m) => {
+    const p = m === 'round' ? 2 : m === 'square' ? 7 : 1.15;
+    const a = m === 'notch' ? 1.25 : 1.15;
+    const lv = m === 'notch' ? [0.06, 0.25, 0.5, 0.8, 1.15, 1.55, 2.0] : [0.05, 0.22, 0.45, 0.75, 1.1, 1.5, 2.0];
+    const lines: [number, number][][] = [];
+    lv.forEach((c) => {
+      const s = stream(c, p, a);
+      if (m === 'notch') lines.push(s.map(([x, y]) => [x, 2.6 - y] as [number, number]).filter(([, y]) => y > -2.6));
+      else { lines.push(s); lines.push(s.map(([x, y]) => [x, -y] as [number, number])); }
+    });
+    out[m] = lines;
+  });
+  return out;
+})();
+const drawFlow = (mode: Mode, start = 6) => (g: CanvasRenderingContext2D, W: number, H: number, f: number) => {
+  const U = 95, CX = W / 2, CY = H / 2 + 10;
+  const prog = clamp01((f - start) / 26);
+  const X = (x: number) => CX + x * U, Y = (y: number) => CY - y * U;
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  // plate
+  g.strokeStyle = 'rgba(255,255,255,0.9)';
+  g.lineWidth = 7;
+  g.strokeRect(X(-4.6), Y(2.6), 9.2 * U, 5.2 * U);
+  // hole
+  const a = mode === 'notch' ? 1.25 : 1.15;
+  g.beginPath();
+  if (mode === 'round') g.arc(CX, CY, a * U, 0, 7);
+  else if (mode === 'square') { const s = a * Math.pow(2, -1 / 7) * U; g.rect(CX - s, CY - s, 2 * s, 2 * s); }
+  else { g.moveTo(X(-a * 0.9), Y(2.6)); g.lineTo(CX, Y(2.6 - a)); g.lineTo(X(a * 0.9), Y(2.6)); }
+  g.fillStyle = '#2f4a3c';
+  g.fill();
+  g.stroke();
+  // chalk force lines drawn left -> right
+  g.strokeStyle = 'rgba(160,215,255,0.95)';
+  g.lineWidth = 6;
+  FLOW[mode].forEach((ln) => {
+    const n = Math.floor(ln.length * prog);
+    if (n < 2) return;
+    g.beginPath();
+    ln.slice(0, n).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))));
+    g.stroke();
+  });
+  // pull arrows
+  g.fillStyle = 'rgba(255,255,255,0.9)';
+  [-1, 1].forEach((s) => {
+    g.beginPath();
+    g.moveTo(X(s * 4.95), CY);
+    g.lineTo(X(s * 4.65), CY - 22);
+    g.lineTo(X(s * 4.65), CY + 22);
+    g.fill();
+  });
+  // stress hot spots
+  if (prog > 0.6) {
+    const pulse = 0.65 + 0.35 * Math.sin(f / 3.5);
+    const hots: [number, number][] = mode === 'round' ? [[CX, CY - a * U], [CX, CY + a * U]] : mode === 'square'
+      ? [-1, 1].flatMap((sx) => [-1, 1].map((sy) => [CX + sx * a * Math.pow(2, -1 / 7) * U, CY + sy * a * Math.pow(2, -1 / 7) * U] as [number, number]))
+      : [[CX, Y(2.6 - a)]];
+    hots.forEach(([x, y]) => {
+      const r = (mode === 'round' ? 38 : 70) * pulse * clamp01((prog - 0.6) / 0.3);
+      const grd = g.createRadialGradient(x, y, 0, x, y, r);
+      const col = mode === 'round' ? '255,190,80' : '255,70,60';
+      grd.addColorStop(0, `rgba(${col},0.95)`);
+      grd.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(x, y, r, 0, 7);
+      g.fill();
+    });
+  }
+};
+const Office: React.FC<{ d: number; keys: K; mode: Mode; eng?: Partial<CharProps>; dof?: [number, number, number]; start?: number; children?: React.ReactNode }> = ({ d, keys, mode, eng, dof, start, children }) => (
+  <Stage sky="#cbb894" dof={dof} blur={3} lights={<Lights dir={[6, 10, 9]} amb={0.5} sun={1.6} />}>
+    <Cam keys={keys} d={d} />
+    <Room wall="#cdd8c4" floor="#9a6a3e" w={18} d={14} h={8}>
+      <Chalkboard position={[-1.2, 4.1, -6.85]} draw={drawFlow(mode, start)} />
+      <Desk position={[5.2, 0, -4]} rot={-0.3} />
+      {/* filing cabinet + plant */}
+      <M c="#7e8a96" o={0.03} position={[-7.2, 1.6, -5.9]}>
+        <boxGeometry args={[1.4, 3.2, 1.2]} />
+      </M>
+      {[0.8, 1.8, 2.8].map((y) => (
+        <M key={y} c="#c9ced4" o={0.01} position={[-7.2, y, -5.28]}>
+          <boxGeometry args={[0.6, 0.12, 0.06]} />
+        </M>
+      ))}
+      <M c="#4f8a3c" o={0.03} position={[7.6, 1.9, -6.0]}>
+        <sphereGeometry args={[0.9, 14, 12]} />
+      </M>
+      <M c="#b3653a" o={0.03} position={[7.6, 0.6, -6.0]}>
+        <cylinderGeometry args={[0.55, 0.45, 1.2, 14]} />
+      </M>
+    </Room>
+    <Eng position={[2.6, 0, -4.8]} rot={-0.5} arms={['down', 'point']} eyes="dot" mouth="smile" gaze={[-0.6, 0.2]} {...eng} />
+    {children}
+  </Stage>
+);
 
+// kitchen with the chips-bag analogy
+const KIT: React.FC<{ d: number; keys: K; tear?: number; notch?: boolean; stretch?: number; eyes?: CharProps['eyes']; mouth?: CharProps['mouth']; dof?: [number, number, number] }> = (p) => (
+  <Stage sky="#d8c6a0" dof={p.dof} blur={3} lights={<Lights dir={[5, 10, 9]} amb={0.5} sun={1.7} />}>
+    <Cam keys={p.keys} d={p.d} />
+    <Kitchen />
+    <Char position={[0, 0, 0]} shirt="#4a78b8" hat="hair" eyes={p.eyes ?? 'dot'} mouth={p.mouth ?? 'smile'} arms={[[-1.2, 0.85, 0.5], [-1.2, 0.85, 0.5]]} seed={4} />
+    <ChipBagV2 position={[0, 2.75, 0.95]} tear={p.tear} notch={p.notch} stretch={p.stretch} />
+  </Stage>
+);
+
+// ---------------------------------------------------------------- shots
 export const SHOTS: Record<string, React.FC<{ d: number }>> = {
   // A tiny hole in the roof tore the world's first jet airliner apart. In mid-air.
-  s01: ({ d }) => (
-    <Parts
-      d={d}
-      parts={[
-        [1.1, (d) => <Stage sky={DAY}><Flying d={d} keys={[[0, [10, 4.5, 8], [0.8, 0.3, 0], 38], [1, [3.6, 3.2, 3.2], [1.2, 0.7, 0], 36]]} adf={1} /></Stage>],
-        [1, (d) => <Stage sky={DAY}><Flying d={d} keys={[[0, [2.2, 2.1, 1.6], [1.3, 0.8, 0], 34], [1, [1.9, 1.7, 1.1], [1.4, 0.8, 0], 30]]} adf={1} /></Stage>],
-        [0.9, (d) => <Stage sky={DAY} overlay={<Flash at={2} len={10} />}><Flying d={d} keys={[[0, [5, 2.5, 7], [0.6, 0.6, 0], 40], [1, [6, 3, 8.5], [0.6, 0.8, 0], 42]]} peel={0.8} shake={0.08} /></Stage>],
-      ]}
-    />
-  ),
+  s01: ({ d }) => {
+    return (
+      <Parts
+        d={d}
+        parts={[
+          [1.0, (d) => <Flight d={d} keys={[[0, [9, 5.5, 11], [0.5, 0.4, 0], 36], [1, [6.5, 4.4, 8], [0.9, 0.6, 0], 34]]} adfMark={1} />],
+          [0.9, (d) => <Flight d={d} keys={[[0, [3.2, 2.6, 2.4], [1.6, 1.0, 0], 32], [1, [2.7, 2.2, 1.9], [1.7, 1.0, 0], 28]]} adfMark={1} dof={[1.7, 1.0, 0]} />],
+          [1.4, (d) => <Flight d={d} keys={[[0, [8, 3.4, 12], [0, 0.3, 0], 38], [1, [10, 3.8, 15], [0, 0.6, 0], 42]]} peel={clamp01((fr() - 2) / 18)} burst={fr() - 4} shake={fr() > 4 && fr() < 18 ? 0.3 : 0} />, 'cut'],
+        ]}
+      />
+    );
+  },
   // Imagine you're on board. It's 1954, the fastest airliner in service. Smooth, quiet, high above the clouds. You sip your tea.
   s02: ({ d }) => (
     <Parts
       d={d}
       parts={[
-        [1, (d) => <Stage sky={DAY}><Flying d={d} keys={[[0, [-7, 0.4, 7], [0, -0.6, 0], 40], [1, [-5.5, 0.9, 6], [1, -0.4, 0], 38]]} /></Stage>],
-        [1.3, (d) => <Stage sky="#e9e2d2" overlay={<Tag text="1954" top={6} />} lights={<Lights amb={0.9} dir={[2, 6, 4]} />}><Cam keys={CABIN_CAM} d={d} /><Cabin /><Passenger mouth="smile" eyes="happy" /></Stage>],
-        [1.2, (d) => <Stage sky="#e9e2d2" lights={<Lights amb={0.9} dir={[2, 6, 4]} />}><Cam keys={[[0, [2.9, 1.9, 1.0], [0.3, 1.7, -1.0], 40], [1, [2.7, 1.9, 0.8], [0.3, 1.72, -1.0], 38]]} d={d} /><Cabin /><Passenger mouth="smirk" eyes="closed" arms={['down', [-1.0, 0.3, 2.0]]} /></Stage>],
+        [1.1, (d) => <CabinScene d={d} keys={[[0, [6.5, 3.3, 1.4], [-2, 2.9, -0.6], 44], [1, [3.4, 3.1, 1.3], [-1.9, 2.9, -0.9], 42]]} hero={{ eyes: 'happy', mouth: 'smile', arms: ['down', 'down'], hold: undefined }} />],
+        [1.0, (d) => <Flight d={d} keys={[[0, [-14, 1.2, 9], [-4, 0.5, 0], 30], [1, [12, 1.8, 10], [5, 0.4, 0], 34]]} />],
+        [1.0, (d) => <CabinScene d={d} keys={[[0, [-0.9, 3.15, -0.2], [-1.6, 3.0, -2.6], 40], [1, [-0.6, 3.1, -0.5], [-1.6, 2.95, -2.6], 38]]} hero={{ eyes: 'bored', mouth: 'smile', look: [-0.9, 0], arms: ['down', 'down'], hold: undefined }} dof={[-1.6, 2.9, -2.4]} />],
+        [1.1, (d) => <CabinScene d={d} keys={[[0, [0.6, 3.1, 0.4], [-1.65, 2.75, -1.25], 32], [1, [0.3, 3.0, 0.2], [-1.65, 2.8, -1.25], 28]]} hero={{ eyes: 'closed', mouth: 'smile', arms: ['down', [-1.0 - 0.35 * Math.sin(fr() / 9), 0.25, 2.2]] }} dof={[-1.65, 2.8, -1.25]} />],
       ]}
     />
   ),
@@ -78,11 +230,8 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1, (d) => {
-          const p = clamp01((fr() - d * 0.15) / (d * 0.7));
-          return <Stage sky={DAY} overlay={<Flash at={Math.round(d * 0.15)} len={8} />}><Flying d={d} keys={[[0, [3.5, 2.8, 4.8], [0.9, 0.6, 0], 40], [1, [4.5, 3.4, 6.2], [0.9, 1.2, 0], 44]]} peel={easeOut(p)} shake={p > 0 ? 0.12 : 0} /></Stage>;
-        }],
-        [1, (d) => <Stage sky="#e9e2d2" overlay={<Flash at={3} len={6} />} lights={<Lights amb={0.95} dir={[2, 6, 4]} />}><Cam keys={[[0, [3.4, 1.4, 2.4], [0.3, 2.3, -0.8], 54], [1, [3.2, 1.3, 2.2], [0.3, 2.6, -0.8], 56]]} d={d} shake={0.07} /><Cabin sky="#ffffff" roofOpen={easeOut(fr() / (d * 0.6))} /><Passenger eyes="wide" mouth="o" look={[0, -0.35]} shake={0.02} arms={['up', 'cup']} /></Stage>],
+        [1, (d) => <Flight d={d} keys={[[0, [6, 7, 9], [1, 0, 0], 40], [1, [5, 6, 8], [1, 0.4, 0], 38]]} sea peel={clamp01((fr() - d * 0.55) / 14)} shake={fr() > d * 0.55 ? 0.25 : 0} />],
+        [1.3, (d) => <CabinScene d={d} keys={[[0, [1.2, 2.6, 0.9], [-1.6, 3.6, -1.1], 46], [1, [1.5, 2.3, 1.2], [-1.4, 4.4, -0.8], 52]]} hero={{ eyes: 'wide', mouth: 'open', look: [-0.3, -0.5], arms: ['up', 'up'], hold: undefined, shake: 0.02 }} roofOpen={clamp01(fr() / 16)} shake={0.12} sky="#7fbef5" />, 'cut'],
       ]}
     />
   ),
@@ -91,31 +240,16 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1, (d) => (
-          <Stage sky={LAB} overlay={<Tag text={'FIX ✓  FIX ✓  FIX ✓'} top={10} size={64} bg="#ffffff" />}>
-            <Cam keys={[[0, [7, 2.4, 8], [2.6, 1.4, 0], 40], [1, [6.4, 2.2, 7], [2.8, 1.4, 0], 38]]} d={d} />
-            <Hangar />
-            <Jet position={[0, 2.2, -1.5]} scale={0.9} />
-            <Char position={[2.6, 0, 1.6]} rot={0.25} hat="hardhat" shirt="#2c6fb7" arms={['down', 'hold']} mouth="flat" seed={4} />
-            <Char position={[4.2, 0, 0.4]} rot={-0.3} hat="hardhat" shirt="#2c6fb7" arms={['hips', 'point']} mouth="smile" seed={5} />
-          </Stage>
-        )],
         [1.2, (d) => (
-          <Stage sky={DUSK} overlay={<><Tag text={fr() < d * 0.4 ? 'JAN 1954' : 'APR 1954'} top={11} bg="#ffffff" /><Flash at={Math.round(d * 0.55)} len={8} /></>} lights={<Lights amb={0.7} warm="#ffc58a" dir={[-6, 4, 5]} />}>
-            <Flying d={d} keys={[[0, [10, 1.5, 10], [0, 0.3, 0], 40], [1, [7, 2, 8], [0.6, 0.5, 0], 38]]} peel={easeOut(clamp01((fr() - d * 0.55) / (d * 0.4)))} shake={fr() > d * 0.55 ? 0.1 : 0} />
-            <></>
-          </Stage>
+          <HangarScene d={d} keys={[[0, [12, 4, 13], [2, 3, 0], 40], [1, [9, 3.6, 10.5], [2, 3, 0], 38]]}>
+            <JetV2 position={[0, 3.3, -2]} rot={[0, 0.35, 0]} />
+            <Mech position={[5.5, 0, 2.2]} rot={-0.6} arms={['down', 'hold']} hold={<Wrench />} eyes="dot" mouth="flat" />
+            <Mech position={[2.5, 0, 3.4]} rot={0.4} arms={['up', 'down']} eyes="bored" mouth="smile" shirt="#8a5a2b" pants="#8a5a2b" seed={12} />
+            <Eng position={[7.6, 0, 4.4]} rot={-0.9} arms={['hold', 'down']} eyes="dot" mouth="flat" />
+            <Sparks at={[3.6, 2.4, 1.6]} t={(fr() % 18)} />
+          </HangarScene>
         )],
-        [0.9, (d) => (
-          <AbsoluteFill style={{ background: '#2b2b33', justifyContent: 'center', alignItems: 'center' }}>
-            <div style={{ transform: `rotate(${-6 + Math.min(1, fr() / 8) * 4}deg) scale(${interpolate(fr(), [0, 7], [2.2, 1], { extrapolateRight: 'clamp' })})`, background: '#f2ead6', width: 820, padding: 40, border: '8px solid #17161c', boxShadow: '0 20px 0 #111', marginTop: -200 }}>
-              <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 52, borderBottom: '6px solid #17161c', paddingBottom: 10, textAlign: 'center' }}>THE DAILY NEWS · 1954</div>
-              <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, lineHeight: 1.0, textAlign: 'center', marginTop: 20 }}>ALL COMETS GROUNDED</div>
-              <div style={{ height: 22, background: '#cfc6ad', marginTop: 24 }} />
-              <div style={{ height: 22, background: '#cfc6ad', marginTop: 14, width: '80%' }} />
-            </div>
-          </AbsoluteFill>
-        )],
+        [1, (d) => <Flight d={d} sky={DUSK} cloudC="#ffd9c4" keys={[[0, [10, 3, 13], [0, 0.3, 0], 38], [1, [11, 3.2, 15], [0, 0.6, 0], 40]]} peel={clamp01((fr() - d * 0.45) / 16)} burst={fr() - Math.round(d * 0.5)} shake={fr() > d * 0.5 ? 0.25 : 0} sea />],
       ]}
     />
   ),
@@ -124,113 +258,160 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [0.8, (d) => (
-          <Stage sky={LAB} overlay={<Q />}>
-            <Cam keys={[[0, [0, 2.2, 6.0], [-0.3, 1.9, 0], 38], [1, [0, 2.2, 5.2], [-0.3, 1.95, 0], 36]]} d={d} />
-            <Floor c="#8f9399" />
-            <Engineer arms={['shrug', 'shrug']} mouth="frown" eyes="worried" />
-            <Char position={[-1.0, 0, -0.6]} rot={0.3} hat="hardhat" shirt="#2c6fb7" arms={['head', 'down']} mouth="flat" eyes="worried" seed={6} />
-          </Stage>
+        [0.9, (d) => (
+          <Office d={d} mode="square" start={9999} keys={[[0, [1.5, 3.2, 3.5], [1.5, 3.0, -4.5], 36], [1, [1.3, 3.1, 2.8], [1.4, 3.0, -4.5], 33]]} eng={{ position: [2.4, 0, -4.4], rot: -0.2, arms: ['head', 'down'], eyes: 'worried', mouth: 'wavy', sweat: true }} dof={[2, 3, -4.5]}>
+            <Mech position={[-0.4, 0, -4.6]} rot={0.3} arms={['shrug', 'shrug']} eyes="worried" mouth="frown" />
+          </Office>
         )],
-        [1.3, (d) => {
-          const lift = 12 * (1 - easeOut(fr() / (d * 0.6)));
-          return <Stage sky={LAB}><Cam keys={[[0, [11, 6, 15], [-1, 3.5, 0], 40], [1, [10, 4.5, 13], [-1.5, 2.6, 0], 40]]} d={d} /><Hangar /><Tank lift={lift} bubbles={lift < 0.5 ? 1 : 0} /><Engineer position={[-5.2, 0, 3.2]} rot={0.6} arms={['down', 'hold']} hold={<Clipboard />} /></Stage>;
+        [1.4, (d) => {
+          const f = fr();
+          const drop = 1 - easeOut(clamp01(f / (d * 0.7)));
+          return (
+            <HangarScene d={d} keys={[[0, [17, 11, 24], [0, 4, 0], 40], [1, [14, 9.5, 20], [0, 3.5, 0], 40]]}>
+              <TankV2 level={1} lift={drop * 9} bubbles={f > d * 0.65 ? 1 : 0} />
+              <Puffs at={[0, 6.4, 0]} t={f - d * 0.68} n={10} s={1.8} c="#e6f5ff" rise={0.03} />
+              <Eng position={[-6, 6.5, 4.2]} rot={0.3} arms={['point', 'down']} eyes="wide" mouth="o" />
+              <Mech position={[11, 0, 5]} rot={-0.8} arms={['up', 'down']} eyes="dot" mouth="open" />
+            </HangarScene>
+          );
         }],
       ]}
     />
   ),
   // They pump the cabin up and down, like a flight. Again and again. Day and night.
-  s06: ({ d }) => {
-    const f = fr();
-    return (
-      <AbsoluteFill style={{ background: Math.floor(f / 18) % 2 ? NIGHT : LAB }}>
-        <Stage sky="transparent" overlay={<Counter label="FLIGHTS" from={0} to={1800} d={d} top={9} />} lights={Math.floor(f / 18) % 2 ? <Lights amb={0.35} warm="#8fa8ff" /> : <Lights />}>
-          <Cam keys={[[0, [14, 4, 14], [0, 2.3, 0], 38], [0.5, [0, 9, 13], [0, 2, 0], 34], [1, [-9, 2.5, 9], [0, 2.6, 0], 30]]} d={d} />
-          <Hangar />
-          <Tank breathe={Math.max(0, Math.sin(f / 5)) * 0.12} bubbles={1} />
-        </Stage>
-      </AbsoluteFill>
-    );
-  },
+  s06: ({ d }) => (
+    <Parts
+      d={d}
+      parts={[
+        [1, (d) => (
+          <HangarScene d={d} keys={[[0, [24.5, 3.2, 6], [21, 2, 1.2], 34], [1, [24, 3.0, 5], [21, 2, 1.2], 30]]} dof={[23, 1.8, 1.9]}>
+            <TankV2 breathe={0.03 * Math.max(0, Math.sin(fr() / 5))} bubbles={1} />
+            <Mech position={[25.8, 0, 3.0]} rot={-0.4} arms={['hold', 'down']} eyes="bored" mouth="flat" />
+          </HangarScene>
+        )],
+        [1.1, (d) => (
+          <HangarScene d={d} keys={[[0, [12, 8, 16], [0, 3, 0], 38], [1, [9, 7.5, 13], [0, 3, 0], 36]]}>
+            <TankV2 breathe={0.045 * Math.max(0, Math.sin(fr() / 4))} bubbles={1} />
+            <Eng position={[-3, 6.5, 4.2]} rot={0.2} arms={['hold', 'down']} eyes="bored" mouth="flat" />
+          </HangarScene>
+        )],
+        [1.1, (d) => (
+          <HangarScene d={d} night={1} keys={[[0, [-14, 7, 15], [0, 3, 0], 40], [1, [-11, 6.5, 12], [0, 3, 0], 38]]}>
+            <TankV2 breathe={0.045 * Math.max(0, Math.sin(fr() / 4))} bubbles={1} />
+            <Eng position={[-5, 6.5, 4.2]} rot={0.5} arms={['down', 'down']} eyes="bored" mouth="flat" />
+            <Eng position={[-3.4, 6.5, 4.4]} rot={-0.3} arms={['cup', 'down']} hold={<CupV2 />} eyes="closed" mouth="flat" seed={9} hat="hair" />
+          </HangarScene>
+        )],
+      ]}
+    />
+  ),
   // After about three thousand flights, real and simulated, the metal splits open.
   s07: ({ d }) => {
-    const hit = Math.round(d * 0.62);
-    const f = fr();
-    const b = clamp01((f - hit) / 8);
-    const inner = (
-        <>
-          <Cam keys={[[0, [12, 6, 15], [1, 2.4, 0], 38], [0.6, [6.6, 2.4, 8.6], [2.7, 1.9, 1.4], 34], [1, [6.2, 2.3, 8.0], [2.8, 1.8, 1.4], 34]]} d={d} shake={f > hit ? 0.1 : 0} />
-          <Hangar />
-          <Tank breathe={f < hit ? Math.max(0, Math.sin(f / 4)) * 0.05 : 0} burst={b} bubbles={f > hit ? 3 : 0.6} />
-        </>
+    return (
+      <Parts
+        d={d}
+        parts={[
+          [1.6, (d) => {
+            const f = fr();
+            const v = Math.round(3057 * easeOut(clamp01(f / (d - 4))));
+            return (
+              <HangarScene d={d} keys={[[0, [3, 7.6, 15], [0, 7.6, 2], 40], [1, [2.4, 7.4, 12.5], [0, 7.4, 2], 38]]} dof={[0, 8, 4]}>
+                <TankV2 breathe={0.04 * Math.max(0, Math.sin(f / 3))} bubbles={1} />
+                <CounterBoard label="PRESSURE FLIGHTS" value={v} position={[0, 8.6, 4.3]} s={1.15} />
+                <Eng position={[-3.4, 6.5, 4.4]} rot={0.4} arms={['hold', 'down']} eyes="bored" mouth="flat" />
+              </HangarScene>
+            );
+          }],
+          [1, (d) => (
+            <HangarScene d={d} keys={[[0, [5, 4.4, 8.5], [1.6, 3.4, 1], 36], [1, [4.4, 4.1, 7.2], [1.6, 3.4, 1], 30]]} shake={fr() > 2 && fr() < 14 ? 0.18 : 0}>
+              <TankV2 burst={fr() - 2} bubbles={1} />
+            </HangarScene>
+          ), 'cut'],
+        ]}
+      />
     );
-    return <Stage sky={LAB} overlay={<><Counter label="FLIGHTS" from={2700} to={3057} d={hit} top={9} ez /><Flash at={hit} len={7} /></>}>{inner}</Stage>;
   },
   // And the crack starts at a corner. The sharp corner of a square hatch.
-  s08: ({ d }) => {
-    const f = fr();
-    const inner = (
-        <>
-          <Cam keys={[[0, [0.3, 0.2, 5.2], [0.3, 0.1, 0], 40], [1, [0.7, -0.55, 3.2], [0.7, -0.45, 0], 40]]} d={d} />
-          <HatchPanel crack={clamp01(f / (d * 0.55))} glow={f > d * 0.5 ? 1 : 0} />
-        </>
-    );
-    return <Stage sky="#c9c6bf" lights={<Lights amb={1} dir={[3, 4, 8]} />}>{inner}</Stage>;
-  },
+  s08: ({ d }) => (
+    <Parts
+      d={d}
+      parts={[
+        [1, (d) => (
+          <Stage sky="#3b4656" dof={[0.8, -0.8, 0]} blur={2} lights={<Lights dir={[3, 6, 9]} amb={0.5} sun={1.8} />}>
+            <Cam keys={[[0, [2.2, -1.6, 6.5], [0.7, -0.7, 0], 34], [1, [1.6, -1.1, 4.6], [0.8, -0.8, 0], 30]]} d={d} />
+            <PanelClose crack={clamp01((fr() - 4) / 30)} />
+          </Stage>
+        )],
+        [1.1, (d) => (
+          <Stage sky="#3b4656" dof={[2.1, 3.3, 3.6]} blur={3} lights={<Lights dir={[3, 6, 9]} amb={0.5} sun={1.8} />}>
+            <Cam keys={[[0, [4.2, 3.4, 9], [1.4, 2.4, 2], 38], [1, [3.6, 3.2, 8], [1.2, 2.2, 2], 36]]} d={d} />
+            <group position={[0, 2.2, 0]}>
+              <PanelClose crack={1} mark={1} />
+            </group>
+            <Eng position={[2.6, -0.4, 3.0]} rot={-0.7} arms={['down', 'forward']} hold={<Magnifier />} eyes="wide" mouth="o" />
+          </Stage>
+        )],
+      ]}
+    />
+  ),
   // But how can one tiny corner bring down a jet?
   s09: ({ d }) => (
-    <Stage sky={LAB} overlay={<Q />}>
-      <Cam keys={[[0, [0.6, 2.5, 3.6], [0, 2.3, 0], 34], [1, [0.3, 2.45, 3.0], [0, 2.35, 0], 32]]} d={d} />
-      <Floor c="#8f9399" />
-      <Engineer arms={['down', 'head']} eyes="side" mouth="flat" sweat look={[0.15, 0.08]} />
-    </Stage>
+    <Office d={d} mode="square" start={-40} keys={[[0, [2.9, 3.2, -0.6], [2.4, 3.1, -4.6], 30], [1, [2.7, 3.15, -1.2], [2.4, 3.15, -4.6], 26]]} eng={{ position: [2.4, 0, -4.6], rot: -0.15, arms: ['head', 'down'], eyes: 'worried', mouth: 'wavy', gaze: [0, 0.3] }} dof={[2.4, 3.2, -4.6]} />
   ),
   // You see, think about a bag of chips. Pull on it all day, and it holds. Give it one tiny notch, and it rips in a second.
   s10: ({ d }) => {
-    const notchAt = 0.55, tearAt = 0.78;
-    const f = fr();
-    const t = f / d;
-    const pulling = t < notchAt ? Math.abs(Math.sin(f / 5)) : 0;
-    const tear = clamp01((t - tearAt) / 0.12);
-    const inner = (
-        <>
-          <Cam keys={[[0, [0, 2.1, 6.2], [0, 1.7, 0], 36], [notchAt, [0, 1.9, 4.8], [0, 1.6, 0], 34], [notchAt, [0.4, 1.95, 2.6], [0.1, 1.85, 0.6], 34], [tearAt, [0.4, 1.95, 2.8], [0.1, 1.85, 0.6], 36], [tearAt, [0.2, 1.9, 4.6], [0, 1.6, 0.5], 40], [1, [0.2, 1.9, 5.0], [0, 1.6, 0.5], 42]]} d={d} />
-          <Floor c="#c98a3d" />
-          <M c="#e9b65f" o={0} position={[0, 4, -3]}><boxGeometry args={[30, 10, 0.2]} /></M>
-          <Char position={[0, 0, 0]} hat="hair" shirt="#e8a33c" arms={[[-1.3, 0.3 + pulling * 0.1, 0.25], [-1.3, 0.3 + pulling * 0.1, 0.25]]} eyes={tear > 0 ? 'wide' : pulling > 0.5 ? 'angry' : 'dot'} mouth={tear > 0 ? 'open' : pulling > 0.5 ? 'teeth' : 'smirk'} seed={2} />
-          <group position={[0, 1.55, 0.6]} scale={[0.6 * (1 + pulling * 0.1), 0.6, 0.6]}>
-            <ChipBag notch={t > notchAt} tear={tear} stretch={pulling} />
-          </group>
-        </>
-    );
     return (
-      <Stage sky={ROOM} overlay={<>{t > notchAt && t < tearAt + 0.02 && <Tag text="NOTCH" top={12} bg="#ff6b5a" color="#fff" />}</>}>
-        {inner}
-      </Stage>
+      <Parts
+        d={d}
+        parts={[
+          [1.0, (d) => <KIT d={d} keys={[[0, [3.4, 3.4, 7.5], [0, 2.8, 0], 40], [1, [2.4, 3.2, 6.2], [0, 2.8, 0], 38]]} />],
+          [1.1, (d) => <KIT d={d} keys={[[0, [0.4, 3.0, 5.2], [0, 2.9, 0.5], 36], [1, [0.2, 3.0, 4.6], [0, 2.9, 0.5], 34]]} stretch={0.5 + 0.5 * Math.sin(fr() / 3)} eyes="angry" mouth="teeth" dof={[0, 2.9, 0.8]} />],
+          [0.8, (d) => <KIT d={d} keys={[[0, [0.3, 3.7, 2.8], [0, 3.4, 0.9], 30], [1, [0.2, 3.65, 2.5], [0, 3.45, 0.9], 28]]} notch eyes="side" mouth="smirk" dof={[0, 3.45, 1.0]} />],
+          [1.0, (d) => (
+            <>
+              <KIT d={d} keys={[[0, [1.2, 3.2, 5.6], [0, 2.9, 0.5], 38], [1, [1.6, 3.4, 6.6], [0, 2.9, 0.5], 42]]} tear={easeOut(clamp01((fr() - 2) / 12))} eyes="wide" mouth="o" />
+            </>
+          ), 'cut'],
+        ]}
+      />
     );
   },
   // Because the force rushes to the sharpest point.
-  s11: ({ d }) => <Schematic mode="notch" d={d} label="ALL FORCE HITS ONE POINT" />,
+  s11: ({ d }) => (
+    <Office d={d} mode="notch" start={2} keys={[[0, [-1.2, 4.1, 0.2], [-1.2, 4.1, -6.8], 40], [1, [-1.2, 4.1, -1.2], [-1.2, 4.0, -6.8], 38]]} eng={{ position: [3.2, 0, -5.2], rot: -0.6 }} />
+  ),
   // Every flight, the cabin puffs up like a balloon. And any sharp corner in the skin takes the most strain. Again and again. Until it cracks.
   s12: ({ d }) => (
     <Parts
       d={d}
       parts={[
-        [1, (d) => <Stage sky={DAY}><Flying d={d} keys={[[0, [0, 0.6, 9], [0, 0.2, 0], 36], [1, [0, 0.5, 7.5], [0, 0.2, 0], 34]]} breathe={Math.max(0, Math.sin(fr() / 4)) * 0.3} /></Stage>],
-        [1.2, (d) => <Schematic mode="square" d={d} label="SHARP = WEAK SPOT" />],
-        [1, (d) => <Stage sky="#c9c6bf" lights={<Lights amb={1} dir={[3, 4, 8]} />}><Cam keys={[[0, [0.6, -0.6, 3.4], [0.6, -0.6, 0], 40], [1, [0.75, -0.8, 2.6], [0.8, -0.8, 0], 40]]} d={d} /><HatchPanel crack={1} glow={1} /></Stage>],
+        [1.1, (d) => <Flight d={d} keys={[[0, [7, 3.6, 10], [0.5, 0.4, 0], 36], [1, [6, 3.2, 8.5], [0.7, 0.5, 0], 34]]} breathe={0.06 * Math.max(0, Math.sin(fr() / 5))} />],
+        [1.0, (d) => <Flight d={d} keys={[[0, [3.6, 3.4, 2.2], [1.7, 1.0, 0], 30], [1, [3.0, 3.0, 1.8], [1.7, 1.0, 0], 26]]} breathe={0.05 * Math.max(0, Math.sin(fr() / 4))} adfMark={1} dof={[1.7, 1.0, 0]} />],
+        [1.3, (d) => (
+          <Stage sky="#3b4656" dof={[0.8, -0.8, 0]} blur={2} lights={<Lights dir={[3, 6, 9]} amb={0.5} sun={1.8} />}>
+            <Cam keys={[[0, [1.9, -1.4, 5.6], [0.8, -0.8, 0], 32], [1, [1.5, -1.1, 4.2], [0.8, -0.8, 0], 28]]} d={d} shake={fr() > d * 0.8 ? 0.06 : 0} />
+            <group scale={1 + 0.02 * Math.max(0, Math.sin(fr() / 3.5))}>
+              <PanelClose mark={fr() < d * 0.75 ? 0.8 : 0} crack={clamp01((fr() - d * 0.78) / 8)} />
+            </group>
+          </Stage>
+        )],
       ]}
     />
   ),
   // A rounded corner has no sharp point. The force flows around it.
-  s13: ({ d }) => <Schematic mode="round" d={d} label="ROUND = STRESS SPREADS" />,
+  s13: ({ d }) => (
+    <Office d={d} mode="round" start={2} keys={[[0, [1.6, 4.4, 2.2], [-1.2, 4.0, -6.8], 40], [1, [0.4, 4.2, 0.6], [-1.2, 4.0, -6.8], 38]]} eng={{ position: [3.0, 0, -5.4], rot: -0.6, arms: ['down', 'point'], eyes: 'happy', mouth: 'smile' }} />
+  ),
   // Now, you've probably heard it was the square passenger windows. It wasn't. Those already had rounded corners.
   s14: ({ d }) => (
     <Parts
       d={d}
       parts={[
-        [1, (d) => <Stage sky="#e9e2d2" lights={<Lights amb={0.9} dir={[2, 6, 4]} />}><Cam keys={[[0, [2.3, 1.85, 1.0], [-0.3, 1.75, -1.6], 40], [1, [2.1, 1.85, 0.8], [-0.3, 1.75, -1.6], 38]]} d={d} /><Cabin /><Passenger eyes="side" mouth="flat" look={[-0.6, 0.1]} arms={['down', 'cup']} /></Stage>],
-        [1.4, (d) => <Stage sky={DAY} overlay={<Stamp text="MYTH" at={Math.round(d * 0.2)} top={14} />}><Flying d={d} keys={[[0, [0.8, 0.9, 3.4], [-0.2, 0.3, 0], 34], [1, [-0.6, 0.85, 3.1], [-1.2, 0.3, 0], 32]]} /></Stage>],
+        [1.0, (d) => <CabinScene d={d} keys={[[0, [-0.4, 3.2, 0.6], [-1.8, 3.0, -2.3], 40], [1, [-0.6, 3.1, 0.2], [-1.8, 3.0, -2.3], 36]]} hero={{ eyes: 'side', mouth: 'flat', look: [-0.8, 0.05], arms: ['down', 'down'], hold: undefined }} dof={[-1.8, 3.0, -2.2]} />],
+        [1.0, (d) => <Office d={d} mode="square" start={-40} keys={[[0, [1.0, 3.6, -1.2], [1.6, 3.2, -4.6], 34], [1, [1.2, 3.5, -1.8], [1.8, 3.2, -4.6], 30]]} eng={{ position: [2.0, 0, -4.6], rot: -0.3, arms: ['down', [0.2, 1.4, 1.2]], eyes: 'bored', mouth: 'frown' }} dof={[2, 3.2, -4.6]} />],
+        [1.1, (d) => (
+          <CabinScene d={d} keys={[[0, [-2.7, 2.95, -0.4], [-2.7, 2.9, -2.4], 34], [1, [-2.7, 2.9, -0.9], [-2.7, 2.9, -2.4], 30]]} hero={{ eyes: 'dot', mouth: 'smile' }} />
+        )],
       ]}
     />
   ),
@@ -239,8 +420,8 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1, (d) => <Stage sky={DAY}><Flying d={d} keys={[[0, [-4, 3.2, 3], [0, 0.8, 0], 40], [1, [0.2, 2.4, 1.8], [1.0, 0.8, 0], 36]]} adf={1} /></Stage>],
-        [1, (d) => <Stage sky={DAY} overlay={<Tag text={'ANTENNA\nCUT-OUT'} top={6} size={70} bg="#ff6b5a" color="#fff" />}><Flying d={d} keys={[[0, [2.3, 2.2, 1.3], [1.45, 0.8, 0.05], 34], [1, [2.0, 1.9, 1.0], [1.45, 0.8, 0.05], 32]]} adf={1} adfCrack={clamp01(fr() / (d * 0.6))} /></Stage>],
+        [1, (d) => <Flight d={d} keys={[[0, [2.5, 5.6, 4.5], [1.3, 1.0, 0], 36], [1, [2.2, 4.4, 2.8], [1.6, 1.0, 0], 30]]} adfMark={1} dof={[1.7, 1.0, 0]} />],
+        [1.2, (d) => <Flight d={d} keys={[[0, [1.75, 2.55, 0.85], [1.75, 1.0, 0.05], 34], [1, [1.75, 2.15, 0.6], [1.75, 1.0, 0.05], 30]]} adfCrack={clamp01((fr() - 8) / 30)} />],
       ]}
     />
   ),
@@ -249,9 +430,18 @@ export const SHOTS: Record<string, React.FC<{ d: number }>> = {
     <Parts
       d={d}
       parts={[
-        [1, (d) => <Stage sky="#e9e2d2" lights={<Lights amb={0.9} dir={[2, 6, 4]} />}><Cam keys={[[0, [-1.1, 1.85, 0.4], [-2, 1.75, -1.6], 36], [1, [-1.5, 1.8, -0.3], [-2, 1.75, -1.6], 30]]} d={d} /><Cabin /><Passenger eyes="happy" mouth="smile" look={[-0.6, 0.05]} /></Stage>],
-        [1.2, (d) => <Stage sky={DUSK} lights={<Lights amb={0.7} warm="#ffc58a" dir={[-6, 4, 5]} />}><Flying d={d} keys={[[0, [6, 3.2, 8.5], [0.6, 0.4, 0], 42], [1, [10, 4.5, 8], [0.8, -0.3, 0], 38]]} adf={0.6} /></Stage>],
+        [1, (d) => (
+          <Stage sky="#3b4656" dof={[0, 0, 0]} blur={2} lights={<Lights dir={[3, 6, 9]} amb={0.5} sun={1.8} />}>
+            <Cam keys={[[0, [1.4, 0.8, 5.2], [0, 0, 0], 34], [1, [0.8, 0.4, 4.2], [0, 0, 0], 30]]} d={d} />
+            <PanelClose hatch="round" />
+          </Stage>
+        )],
+        [1, (d) => <CabinScene d={d} sky="#ffc27a" keys={[[0, [0.2, 3.1, 0.9], [-1.65, 2.9, -1.25], 34], [1, [0.6, 3.2, 1.3], [-1.65, 2.9, -1.25], 38]]} hero={{ eyes: 'happy', mouth: 'smile' }} dof={[-1.65, 2.9, -1.25]} />],
+        [1.3, (d) => <Flight d={d} sky={SUNSET} cloudC="#ffe1cc" keys={[[0, [9, 2.4, 12], [0, 0.4, 0], 36], [1, [16, 4.5, 24], [-3, 0.4, 0], 40]]} />],
       ]}
     />
   ),
 };
+
+export const _r = rnd;
+export const _b = Burst;

@@ -3,6 +3,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing, delayRender, continueRender } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
+import { EffectComposer, DepthOfField, Vignette } from '@react-three/postprocessing';
 import timings from '../timings.json';
 import words from '../words.json';
 import script from '../../script.json';
@@ -13,6 +14,7 @@ export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
 const GAP = 0.1; // seconds of air after each line (references: almost none)
+export const XF = 7; // crossfade frames between shots and between parts (refs dissolve ~6–8 frames)
 
 const fontHandle = delayRender('font', { timeoutInMilliseconds: 60000 });
 let fontDone = false;
@@ -24,7 +26,13 @@ const finish = () => {
 };
 setTimeout(finish, 5000);
 const face = new FontFace('Montserrat', `url(${MONTSERRAT})`, { weight: '100 900' });
-face.load().then((f) => (document.fonts.add(f), finish())).catch(finish);
+const nunito = [
+  new FontFace('Nunito', `url(${staticFile('fonts/Nunito-latin.woff2')})`, { weight: '200 1000', unicodeRange: 'U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122' }),
+  new FontFace('Nunito', `url(${staticFile('fonts/Nunito-cyr.woff2')})`, { weight: '200 1000', unicodeRange: 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116' }),
+];
+Promise.all([face, ...nunito].map((x) => x.load().then((l) => document.fonts.add(l))))
+  .then(finish)
+  .catch(finish);
 
 type T = { id: string; dur: number; audio: boolean };
 const EXTRA: Record<string, number> = Object.fromEntries((script as { id: string; extra?: number }[]).map((x) => [x.id, x.extra ?? 0]));
@@ -39,38 +47,53 @@ export const TOTAL = acc + 12;
 const WORDS = words as unknown as Record<string, [string, number, number][]>;
 
 // ---------------------------------------------------------------- building blocks for shots
-export const Stage: React.FC<{ sky?: string; children: React.ReactNode; overlay?: React.ReactNode; lights?: React.ReactNode; fog?: [string, number, number] }> = ({
-  sky = 'linear-gradient(180deg,#4f9df0 0%,#8cc7ff 55%,#d7eeff 100%)',
+export const Stage: React.FC<{ sky?: string; children: React.ReactNode; overlay?: React.ReactNode; lights?: React.ReactNode; fog?: [string, number, number]; dof?: [number, number, number]; blur?: number }> = ({
+  sky = 'linear-gradient(180deg,#3d8be6 0%,#7fbcf5 55%,#cfe8ff 100%)',
   children,
   overlay,
   lights,
   fog,
+  dof,
+  blur = 4,
 }) => (
   <AbsoluteFill style={{ background: sky }}>
-    <ThreeCanvas width={W} height={H} shadows flat gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, near: 0.05, far: 300, position: [0, 2, 10] }}>
+    <ThreeCanvas width={W} height={H} shadows="soft" flat gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, near: 0.05, far: 300, position: [0, 2, 10] }}>
       {fog && <fog attach="fog" args={fog} />}
       {lights ?? <Lights />}
       {children}
+      {dof && (
+        <EffectComposer multisampling={0}>
+          <DepthOfField target={dof} focalLength={0.02} bokehScale={blur} />
+          <Vignette offset={0.35} darkness={0.3} />
+        </EffectComposer>
+      )}
     </ThreeCanvas>
     {overlay}
   </AbsoluteFill>
 );
 
-// split a shot into hard-cut parts by weight: parts=[[weight, (d)=><.../>], ...]
-export const Parts: React.FC<{ d: number; parts: [number, (d: number) => React.ReactNode][] }> = ({ d, parts }) => {
+// split a shot into parts by weight: parts=[[weight, (d)=><.../>, 'cut'?], ...]; parts dissolve into each other (XF frames)
+// unless marked 'cut' (hard cut for impacts) or 'whip' (fast blurred push).
+type Part = [number, (d: number) => React.ReactNode] | [number, (d: number) => React.ReactNode, 'cut' | 'whip'];
+export const Parts: React.FC<{ d: number; parts: Part[] }> = ({ d, parts }) => {
   const tot = parts.reduce((a, p) => a + p[0], 0);
   let st = 0;
   return (
     <>
-      {parts.map(([w, render], i) => {
+      {parts.map((p, i) => {
+        const [w, render] = p;
+        const mode = p[2];
         const len = i === parts.length - 1 ? d - st : Math.round((d * w) / tot);
         const from = st;
         st += len;
+        const last = i === parts.length - 1;
+        const nextMode = !last ? parts[i + 1][2] : 'cut';
+        const extra = last || nextMode === 'cut' ? 0 : XF;
         return (
-          <Sequence key={i} from={from} durationInFrames={len} layout="none">
-            <Punch>
-              <Render fn={render} d={len} />
-            </Punch>
+          <Sequence key={i} from={from} durationInFrames={len + extra} layout="none">
+            <In mode={i === 0 ? 'cut' : mode ?? 'fade'}>
+              <Render fn={render} d={len + extra} />
+            </In>
           </Sequence>
         );
       })}
@@ -81,11 +104,16 @@ export const Parts: React.FC<{ d: number; parts: [number, (d: number) => React.R
 // renders a part as its own component so useCurrentFrame() inside it is local to the part
 const Render: React.FC<{ fn: (d: number) => React.ReactNode; d: number }> = ({ fn, d }) => <>{fn(d)}</>;
 
-// tiny zoom-in at every cut, like the references' camera "settle"
-const Punch: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+// entrance of a part/shot: dissolve (default), hard cut, or whip (blurred slide)
+const In: React.FC<{ mode: 'fade' | 'cut' | 'whip'; children: React.ReactNode }> = ({ mode, children }) => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, 7], [1.045, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-  return <AbsoluteFill style={{ transform: `scale(${s})` }}>{children}</AbsoluteFill>;
+  if (mode === 'cut') return <AbsoluteFill>{children}</AbsoluteFill>;
+  if (mode === 'whip') {
+    const t = interpolate(f, [0, XF], [1, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+    return <AbsoluteFill style={{ transform: `translateX(${t * 70}%)`, filter: t > 0.02 ? `blur(${t * 24}px)` : undefined }}>{children}</AbsoluteFill>;
+  }
+  const o = interpolate(f, [0, XF], [0, 1], { extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 };
 
 // ---------------------------------------------------------------- HUD overlays (keep out of the caption band 52–66%)
@@ -158,7 +186,7 @@ export const Stamp: React.FC<{ text: string; at?: number; top?: number }> = ({ t
   );
 };
 
-// ---------------------------------------------------------------- captions: one word at a time, center, white + black stroke
+// ---------------------------------------------------------------- captions: one word at a time, white rounded font, thin black stroke (refs)
 const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -175,22 +203,22 @@ const Captions: React.FC = () => {
   if (!cur) return null;
   const c = cur as { w: string; s: number };
   const age = (t - c.s) * FPS;
-  const sc = interpolate(age, [0, 3, 6], [0.7, 1.12, 1], { extrapolateRight: 'clamp' });
+  const sc = interpolate(age, [0, 2, 4], [0.85, 1.06, 1], { extrapolateRight: 'clamp' });
   const word = c.w.replace(/^[,.]+/, '');
   return (
-    <div style={{ position: 'absolute', top: '56%', width: '100%', textAlign: 'center' }}>
+    <div style={{ position: 'absolute', top: '64%', width: '100%', textAlign: 'center' }}>
       <span
         style={{
           display: 'inline-block',
           transform: `scale(${sc})`,
-          fontFamily: 'Montserrat',
+          fontFamily: 'Nunito',
           fontWeight: 900,
-          fontSize: 104,
+          fontSize: 68,
           color: '#ffffff',
-          WebkitTextStroke: '16px #111',
+          WebkitTextStroke: '9px #0c0c14',
           paintOrder: 'stroke fill',
-          textShadow: '0 8px 0 rgba(0,0,0,.45)',
-          letterSpacing: 1,
+          textShadow: '0 5px 10px rgba(0,0,0,.45)',
+          letterSpacing: 0.5,
         }}
       >
         {word}
@@ -204,21 +232,23 @@ const Grain: React.FC = () => {
   return <Img src={staticFile(`fx/grain${f % 6}.png`)} style={{ position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', mixBlendMode: 'overlay', opacity: 0.1 }} />;
 };
 
-export const makeShort = (SHOTS: Record<string, React.FC<{ d: number }>>, opts: { music?: boolean } = {}) => {
+export const makeShort = (SHOTS: Record<string, React.FC<{ d: number }>>, opts: { music?: boolean; cuts?: string[] } = {}) => {
   const Short: React.FC = () => (
     <AbsoluteFill style={{ background: '#000' }}>
       {LINES.map((l, i) => {
         const S = SHOTS[l.id];
         const last = i === LINES.length - 1;
+        const hardIn = i === 0 || (opts.cuts ?? []).includes(l.id);
+        const nextHard = !last && (opts.cuts ?? []).includes(LINES[i + 1].id);
+        const d = l.frames + (last ? 12 : nextHard ? 0 : XF);
         return (
-          <Sequence key={l.id} from={STARTS[i]} durationInFrames={l.frames + (last ? 12 : 0)} name={l.id}>
-            <Punch>{S ? <S d={l.frames + (last ? 12 : 0)} /> : <AbsoluteFill style={{ background: '#333' }} />}</Punch>
+          <Sequence key={l.id} from={STARTS[i]} durationInFrames={d} name={l.id}>
+            <In mode={hardIn ? 'cut' : 'fade'}>{S ? <S d={d} /> : <AbsoluteFill style={{ background: '#333' }} />}</In>
             {l.audio && <Audio src={staticFile(`audio/fast/${l.id}.wav`)} />}
           </Sequence>
         );
       })}
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.28) 100%)' }} />
-      <Grain />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 65%, rgba(0,0,0,.18) 100%)' }} />
       <Captions />
       {opts.music && <Audio src={staticFile('bed.wav')} />}
     </AbsoluteFill>

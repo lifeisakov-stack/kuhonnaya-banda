@@ -1,21 +1,10 @@
-// Toon look for 3D shorts: 3-step cel shading + inverted-hull ink outline.
+// Look v2 for 3D shorts (matches refs v11–v14): soft lambert shading with lavender shadows,
+// navy inverted-hull outline, painted procedural textures (see tex.ts).
 // Usage: <M c="#e8a33c" o={0.03} position={[0,1,0]}><sphereGeometry args={[1, 32, 24]} /></M>
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 
-export const INK = '#17161c';
-
-const makeGrad = (steps: number[]) => {
-  const d = new Uint8Array(steps.length * 4);
-  steps.forEach((v, i) => d.set([v, v, v, 255], i * 4));
-  const t = new THREE.DataTexture(d, steps.length, 1, THREE.RGBAFormat);
-  t.minFilter = t.magFilter = THREE.NearestFilter;
-  t.generateMipmaps = false;
-  t.needsUpdate = true;
-  return t;
-};
-export const GRAD = makeGrad([172, 222, 255]);
-export const GRAD_SOFT = makeGrad([200, 236, 255]);
+export const INK = '#1b2142';
 
 // outline: push vertices along normal in view space -> constant-ish width, works with non-uniform scale
 const outlineMat = (color: string, w: number) =>
@@ -35,44 +24,49 @@ export const outline = (w: number, color = INK) => {
 type MP = JSX.IntrinsicElements['group'] & {
   c: string;
   o?: number; // outline width (world units); 0 = none
-  soft?: boolean;
+  soft?: boolean; // kept for compatibility (no-op)
   emissive?: string;
   ei?: number;
   basic?: boolean; // unlit flat color (faces, screens)
   opacity?: number;
   shadow?: boolean;
-  children: React.ReactElement; // geometry
+  map?: THREE.Texture;
+  side?: THREE.Side;
+  geo?: THREE.BufferGeometry; // shared geometry instead of a child
+  children?: React.ReactElement; // geometry
 };
-export const M: React.FC<MP> = ({ c, o = 0.025, soft, emissive, ei = 1, basic, opacity = 1, shadow = true, children, ...g }) => {
+export const M: React.FC<MP> = ({ c, o = 0.025, emissive, ei = 1, basic, opacity = 1, shadow = true, map, side, geo, children, soft: _s, ...g }) => {
   const mat = useMemo(() => {
-    const common = { color: new THREE.Color(c), transparent: opacity < 1, opacity };
+    const common = { color: new THREE.Color(c), transparent: opacity < 1, opacity, map: map ?? null, side: side ?? THREE.FrontSide };
     if (basic) return new THREE.MeshBasicMaterial(common);
-    return new THREE.MeshToonMaterial({ ...common, gradientMap: soft ? GRAD_SOFT : GRAD, emissive: new THREE.Color(emissive ?? '#000'), emissiveIntensity: emissive ? ei : 0 });
-  }, [c, soft, emissive, ei, basic, opacity]);
+    return new THREE.MeshLambertMaterial({ ...common, emissive: new THREE.Color(emissive ?? '#000'), emissiveIntensity: emissive ? ei : 0 });
+  }, [c, emissive, ei, basic, opacity, map, side]);
   return (
     <group {...g}>
-      <mesh material={mat} castShadow={shadow} receiveShadow>
+      <mesh material={mat} geometry={geo} castShadow={shadow} receiveShadow>
         {children}
       </mesh>
-      {o > 0 && <mesh material={outline(o)}>{children}</mesh>}
+      {o > 0 && <mesh material={outline(o)} geometry={geo}>{children}</mesh>}
     </group>
   );
 };
 
-// standard lighting rig: warm key with soft shadows, cool fill, ambient
-export const Lights: React.FC<{ amb?: number; dir?: [number, number, number]; warm?: string; fill?: string; shadowSize?: number }> = ({
-  amb = 0.75,
+// lighting rig: warm sun with soft shadows, lavender sky/ground bounce (shadows read purple-blue like the refs)
+export const Lights: React.FC<{ amb?: number; dir?: [number, number, number]; warm?: string; fill?: string; ground?: string; sun?: number; shadowSize?: number; target?: [number, number, number] }> = ({
+  amb = 0.35,
   dir = [5, 9, 6],
-  warm = '#fff1dc',
-  fill = '#bcd4ff',
+  warm = '#fff3e0',
+  fill = '#e4ecff',
+  ground = '#9a88b8',
+  sun = 2.1,
   shadowSize = 12,
 }) => (
   <>
     <ambientLight intensity={amb} color="#ffffff" />
-    <hemisphereLight args={[fill, '#a08060', 0.5]} />
+    <hemisphereLight args={[fill, ground, 1.15]} />
     <directionalLight
       position={dir}
-      intensity={2.2}
+      intensity={sun}
       color={warm}
       castShadow
       shadow-mapSize-width={2048}
@@ -82,7 +76,8 @@ export const Lights: React.FC<{ amb?: number; dir?: [number, number, number]; wa
       shadow-camera-top={shadowSize}
       shadow-camera-bottom={-shadowSize}
       shadow-bias={-0.0004}
-      shadow-radius={4}
+      shadow-normalBias={0.02}
+      shadow-radius={6}
     />
   </>
 );
