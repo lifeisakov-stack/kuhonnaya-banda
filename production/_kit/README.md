@@ -13,9 +13,13 @@ bash production/_kit/new_video.sh <slug>      # → production/<slug>/ c уст�
 | `src/lib/InBed.tsx` | Человек лежит в кровати: голова на подушке, одеяло по форме тела и «дышит», рука поверх, Z-Z-Z. `eyes="closed" \| "normal" \| "wide"`. |
 | `src/lib/World.tsx` | `Sky` (облака плывут, звёзды мерцают), `Cloud`, `Moon`, `Sun`, `Buildings`, `Ground`, `Road` (бегущая разметка), `Car` (`truck`, колёса крутятся по x), `StreetLamp`, `Room`, `Window`, `Bed`, `Door`, `Table`, `Plant`, `Palm`, `Lamp`, `TV`, `Plane`, `Globe`, `Spot`; HUD: `Badge`, `BigText`, `Counter` (не уезжают при наезде камеры). |
 | `src/lib/Crowd.tsx` | Толпа из `Woman` в несколько рядов с глубиной. |
+| `src/lib/Money.tsx` | Деньги и еда: `Pizza` (целая, `missing` съеденных кусков), `Slice`, `PizzaBox` (`open` 0..1), `Coin` (₿/$ крутится), `CoinRain`, `CoinPile`, `Monitor` (экран с содержимым), `Chart` (растущий график), `Thought` (облачко мысли), `Tag` (бирка). В руки: `holding="pizza" \| "coin"`. |
+| `src/format.ts` | Формат кадра: `SW×SH` = 1920×1080 (YouTube) или **1080×1920 (Shorts/Reels)** — сцены остаются в пространстве 1920×1080, камера показывает вертикальное окно. `Hud`/`Badge` раскладываются в пикселях кадра. |
+| `src/timeline.ts` + `scripts/words.py` | Тайминги сцен и **слов** (faster-whisper → `src/words.json`): `wordsOf(id)`, `atWord(id, 'миллиард')` — события и субтитры точно по голосу. |
 | `src/camera.ts` | Камера на сцену `[t, cx, cy, zoom, 'c'?]`, `cu()`/`ms()` для крупных/средних планов, переходы `whip/zoom/flash/cut`, тряска, леттербокс, цветокор `GRADE`. |
 | `src/Video.tsx` | Сборка: сцены по `timings.json`, переходы, пост (цветокор, блик, пыль, виньетка, зерно), озвучка, музыка и SFX. |
 | `src/CharSheet.tsx` | Лист персонажей для проверки дизайна одним кадром. |
+| `Overlay` (в `src/scenes/index.tsx`) | Слой поверх всего ролика в пикселях кадра: субтитры по словам, счётчик, финальная карточка. Пример — `production/pizza-billion/`. |
 | `script.json` | Реплики: `id`, `text`; опционально `extra` (доп. секунды сцены), `mood` (`calm`/`tense`/`quiet`), `sfx` (`[["knock"\|"scratch"\|"rise"\|"wind"\|"chime"\|"heli", доля_сцены]]`), `ins`/`seed` для TTS. |
 
 ## Конвейер (команды из папки проекта)
@@ -39,4 +43,10 @@ nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4
 7. **Пользователю** отправлять `out/video_720p.mp4` (~30 МБ): файл на 200 МБ с телефона не скачивается. Если и он не открывается — две части по ~16 МБ.
 8. Пока идёт TTS, не гонять стиллы и рендер: они делят 4 CPU.
 
-Полный пример проекта на этом наборе — `production/last-man/`.
+## Shorts (9:16)
+1. В `src/format.ts` поставить `SW = 1080; SH = 1920`.
+2. Камера: персонаж с ногами на `feet` → `fr(x, feet, zoom)` кладёт ноги на y=1350 кадра (под ними — субтитры на 1470, ниже — интерфейс YouTube). Зум ≥ 1.2: видимая ширина сцены = 608/zoom.
+3. Верхняя треть (y≈300) — счётчик/плашка, центр — герой, y≈1470 — субтитры по словам (`python3 scripts/words.py` после озвучки). Справа (x > 930) и снизу (y > 1650) кнопки YouTube — туда ничего важного.
+4. Русский диктор: `tts_ru.py` в `production/pizza-billion/` (VoiceDesign делает эталон, Base клонирует его на все реплики — тембр не скачет).
+
+Полный пример горизонтального проекта — `production/last-man/`, вертикального Shorts — `production/pizza-billion/`.

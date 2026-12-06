@@ -17,5 +17,5 @@ for ((s=0; s<TOTAL; s+=STEP)); do
 done
 python3 scripts/mix_audio.py
 ffmpeg -loglevel error -y -f concat -safe 0 -i out/chunks/list.txt -i out/audio.wav -c:v copy -c:a aac -b:a 192k -shortest out/video_raw.mp4
-ffmpeg -loglevel error -y -i out/video_raw.mp4 -vf scale=1280:720 -c:v libx264 -crf 28 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out/video_720p.mp4
+ffmpeg -loglevel error -y -i out/video_raw.mp4 -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -crf 28 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out/video_720p.mp4
 echo RENDER_OK

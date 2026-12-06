@@ -27,7 +27,7 @@ export type PersonProps = {
   cap?: string; // cap color
   phase?: number;
   look?: number; // pupil offset -1..1
-  holding?: 'cup' | 'phone' | 'clipboard' | 'coffee' | 'sign' | 'none';
+  holding?: 'cup' | 'phone' | 'clipboard' | 'coffee' | 'sign' | 'pizza' | 'coin' | 'none';
   opacity?: number;
   bob?: boolean;
   old?: boolean;
@@ -607,6 +607,24 @@ export const Person: React.FC<PersonProps> = ({
             <rect x={hx2 - 11} y={hy - 26} width={22} height={28} rx={4} fill="#f4f1ea" />
             <path d={`M ${hx2 + 11} ${hy - 20} q 9 0 9 7 q 0 7 -9 7`} stroke="#f4f1ea" strokeWidth={4} fill="none" />
             <path d={`M ${hx2 - 4} ${hy - 32} q 4 -8 0 -16 M ${hx2 + 4} ${hy - 32} q 4 -8 0 -16`} stroke="#fff" strokeOpacity={0.5} strokeWidth={3} fill="none" strokeLinecap="round" />
+          </g>
+        );
+      case 'pizza': // slice, tip up, crust in the fist
+        return (
+          <g transform={`translate(${hx2} ${hy - 4}) rotate(${facing * 12})`}>
+            <path d="M -22 0 Q 0 -7 22 0 L 0 -58 Z" fill="#f4c542" stroke="#e7a93a" strokeWidth={2} />
+            <path d="M -25 2 Q 0 -9 25 2 Q 27 10 22 11 Q 0 3 -22 11 Q -27 10 -25 2 Z" fill="#d98a3a" />
+            <circle cx={-5} cy={-19} r={5} fill="#c2362b" />
+            <circle cx={6} cy={-33} r={4.5} fill="#c2362b" />
+            <circle cx={4} cy={-8} r={4} fill="#c2362b" />
+          </g>
+        );
+      case 'coin':
+        return (
+          <g transform={`translate(${hx2} ${hy - 22})`}>
+            <circle r={20} fill="#c98a12" cx={2} cy={2} />
+            <circle r={20} fill="#f7b733" />
+            <text y={8} textAnchor="middle" fontFamily="Montserrat, Arial, sans-serif" fontWeight={900} fontSize={22} fill="#c98a12">₿</text>
           </g>
         );
       case 'phone':

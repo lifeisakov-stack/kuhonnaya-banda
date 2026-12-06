@@ -1,0 +1,85 @@
+{
+ "s01": {
+  "trans": "whip",
+  "cuts": [
+   0.36,
+   0.64
+  ],
+  "shakes": [
+   0.36
+  ]
+ },
+ "s02": {
+  "trans": "flash",
+  "cuts": [
+   0.5
+  ],
+  "shakes": []
+ },
+ "s03": {
+  "trans": "whip",
+  "cuts": [
+   0.5,
+   0.72
+  ],
+  "shakes": []
+ },
+ "s04": {
+  "trans": "zoom",
+  "cuts": [
+   0.55,
+   0.82
+  ],
+  "shakes": []
+ },
+ "s05": {
+  "trans": "whip",
+  "cuts": [
+   0.3,
+   0.56,
+   0.8
+  ],
+  "shakes": []
+ },
+ "s06": {
+  "trans": "flash",
+  "cuts": [
+   0.42,
+   0.72
+  ],
+  "shakes": []
+ },
+ "s07": {
+  "trans": "zoom",
+  "cuts": [
+   0.55,
+   0.76
+  ],
+  "shakes": [
+   0.76
+  ]
+ },
+ "s08": {
+  "trans": "whip",
+  "cuts": [
+   0.45,
+   0.82
+  ],
+  "shakes": []
+ },
+ "s09": {
+  "trans": "whip",
+  "cuts": [
+   0.55
+  ],
+  "shakes": []
+ },
+ "s10": {
+  "trans": "flash",
+  "cuts": [
+   0.45,
+   0.72
+  ],
+  "shakes": []
+ }
+}

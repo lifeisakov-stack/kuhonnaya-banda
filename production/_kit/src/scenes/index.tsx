@@ -35,6 +35,9 @@ const Street: React.FC<SceneProps> = ({ f, d }) => (
   </g>
 );
 
+// screen-space layer over the whole video (captions, counters, end card); see production/pizza-billion for a full example
+export const Overlay: React.FC = () => null;
+
 export const MAP: Record<string, React.FC<SceneProps>> = { s01: Bedroom, s02: Street, default: Street };
 // keep tree-shakers honest
 void Moon; void ease;

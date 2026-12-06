@@ -2,11 +2,13 @@ import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing, delayRender, continueRender } from 'remotion';
 import timings from './timings.json';
 import { MONTSERRAT } from './fontData';
-import { W, H, CamCtx, GlobalDefs } from './lib/World';
+import { CamCtx, GlobalDefs } from './lib/World';
+const W = SW, H = SH; // post-FX work in output-frame pixels
 import { rnd } from './lib/Person';
 import { camAt, TRANS, SHAKE, LETTERBOX, GRADE, cutTimes } from './camera';
 import script from '../script.json';
-import { MAP } from './scenes';
+import { MAP, Overlay } from './scenes';
+import { SW, SH, KS } from './format';
 
 const fontHandle = delayRender('Montserrat', { timeoutInMilliseconds: 180000 });
 let fontDone = false;
@@ -155,10 +157,10 @@ const Shot: React.FC<{ id: string; frames: number; idx: number; nextTrans?: stri
   return (
     <AbsoluteFill>
       <AbsoluteFill style={style}>
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }}>
+        <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{ position: 'absolute', inset: 0 }}>
           <GlobalDefs />
-          <g transform={`translate(${W / 2 + sx} ${H / 2 + sy}) scale(${z}) translate(${-cam.cx} ${-cam.cy})`}>
-            <CamCtx.Provider value={{ cx: cam.cx - sx / z, cy: cam.cy - sy / z, z }}>
+          <g transform={`translate(${SW / 2 + sx} ${SH / 2 + sy}) scale(${z * KS}) translate(${-cam.cx} ${-cam.cy})`}>
+            <CamCtx.Provider value={{ cx: cam.cx - sx / (z * KS), cy: cam.cy - sy / (z * KS), z }}>
               <Comp f={f} d={frames} />
             </CamCtx.Provider>
           </g>
@@ -188,6 +190,7 @@ export const Video: React.FC = () => (
         </Sequence>
       ) : null
     )}
+    <Overlay />
     {HAS_AUDIO && <Audio src={staticFile('music.wav')} volume={0.13} />}
     {HAS_AUDIO && <Audio src={staticFile('sfx.wav')} volume={0.55} />}
   </AbsoluteFill>

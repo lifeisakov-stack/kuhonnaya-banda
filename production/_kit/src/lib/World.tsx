@@ -10,6 +10,7 @@ const dark = (c: string, k = 0.25) => {
 
 export const W = 1920;
 export const H = 1080;
+import { SW, SH, KS } from '../format';
 export const FONT = 'Montserrat, Arial, sans-serif';
 
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -400,7 +401,8 @@ export type Cam = { cx: number; cy: number; z: number };
 export const CamCtx = React.createContext<Cam>({ cx: W / 2, cy: H / 2, z: 1 });
 export const Hud: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const c = React.useContext(CamCtx);
-  return <g transform={`translate(${c.cx} ${c.cy}) scale(${1 / c.z}) translate(${-W / 2} ${-H / 2})`}>{children}</g>;
+  // HUD children are laid out in output-frame pixels (SW x SH)
+  return <g transform={`translate(${c.cx} ${c.cy}) scale(${1 / (c.z * KS)}) translate(${-SW / 2} ${-SH / 2})`}>{children}</g>;
 };
 
 // spring-ish slam: 0 -> overshoot -> 1

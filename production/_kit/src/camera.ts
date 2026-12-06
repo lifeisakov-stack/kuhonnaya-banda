@@ -1,6 +1,7 @@
 // Camera plan per scene: keys [t (0..1 of scene), cx, cy, zoom, mode]
 // mode 'c' = hard cut at t, otherwise eased move from the previous key.
 // Coordinates are scene space (1920x1080). Helpers frame a character standing at (x, y) with scale s.
+import { SW, SH, KS } from './format';
 export type Key = [number, number, number, number, ('c' | 'e')?];
 export type Trans = 'whip' | 'zoom' | 'flash' | 'cut';
 
@@ -55,7 +56,7 @@ export const camAt = (id: string, t: number): { cx: number; cy: number; z: numbe
     z = a[3] * (1 + 0.05 * k);
   }
   z = Math.max(1, z);
-  const hw = 960 / z, hh = 540 / z;
+  const hw = SW / 2 / (z * KS), hh = SH / 2 / (z * KS);
   cx = Math.min(1920 - hw, Math.max(hw, cx));
   cy = Math.min(1080 - hh, Math.max(hh, cy));
   return { cx, cy, z };
