@@ -226,7 +226,7 @@ export const Rogue: React.FC<SceneProps> = ({ f, d }) => {
         return <circle key={i} cx={(x - f * 0.6 * (1 + rnd(i)) + W * 2) % W} cy={y} r={r} fill={['#5a6a8a', '#8a7a9a', '#4a5a6a'][i % 3]} opacity={others * 0.7} />;
       })}
       <DarkGlobe x={960 + Math.sin(f / 60) * 30} y={560} r={260} f={f} frost={1} id="rg" />
-      <BigText x={960} y={960} text="ROGUE PLANET" frame={f} start={d * 0.15} size={96} color="#bfe3ff" />
+      <BigText x={960} y={890} text="ROGUE PLANET" frame={f} start={d * 0.15} size={96} color="#bfe3ff" />
       {others > 0.3 && <Badge x={960} y={175} title="ROGUE PLANETS IN OUR GALAXY" value="BILLIONS?" frame={f} start={d * 0.6} color="#c9a8ff" />}
     </g>
   );

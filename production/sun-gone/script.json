@@ -1,53 +1,371 @@
 [
- {"id": "s01", "text": "Tomorrow, at exactly twelve o'clock noon, the Sun disappears.", "mood": "quiet", "sfx": [["sting", 0.75]], "extra": 0.4},
- {"id": "s02", "text": "No explosion. No warning. It's just gone. And for the next eight minutes and twenty seconds, you won't notice a thing.", "mood": "quiet", "sfx": [["rise", 0.55]]},
- {"id": "s03", "text": "By the end of this video, the air you're breathing will fall from the sky as snow. And the last warm place on Earth will be one tiny island near the Arctic Circle.", "mood": "tense", "sfx": [["wind", 0.1]]},
- {"id": "s04", "text": "So start the clock. Because from this second, every minute counts.", "mood": "tense", "sfx": [["chime", 0.15]], "extra": 0.6},
-
- {"id": "s05", "text": "Here's the trick. Sunlight needs eight minutes and twenty seconds to cross a hundred and fifty million kilometers of space.", "mood": "calm"},
- {"id": "s06", "text": "So the light warming your face right now left the Sun before it vanished. You're basking in the glow of a star that no longer exists.", "mood": "calm"},
- {"id": "s07", "text": "Gravity works the same way. It also travels at the speed of light. So for eight minutes, Earth keeps circling around absolutely nothing.", "mood": "calm"},
- {"id": "s08", "text": "You finish your sandwich. A dog chases a ball. Somebody laughs. Nobody on the planet knows.", "mood": "quiet", "extra": 0.3},
- {"id": "s09", "text": "Twelve oh eight, and twenty seconds.", "mood": "quiet", "sfx": [["heart", 0.2]], "extra": 0.5},
- {"id": "s10", "text": "Click.", "mood": "tense", "sfx": [["sting", 0.05]], "extra": 1.2},
-
- {"id": "s11", "text": "Noon becomes midnight in a single heartbeat. The sky turns black. And the Moon, which only shines with borrowed sunlight, goes dark a moment later.", "mood": "tense", "sfx": [["wind", 0.2]]},
- {"id": "s12", "text": "It's an eclipse, right? It's just an eclipse!", "voice": "serena", "ins": "A young woman on a city street, frightened and talking fast, trying to convince herself everything is fine, voice shaking.", "mood": "tense"},
- {"id": "s13", "text": "It's not. The longest total eclipse lasts about seven and a half minutes. This one will never end.", "mood": "tense", "sfx": [["sting", 0.85]]},
- {"id": "s14", "text": "But look up. One bright dot is still shining. That's Jupiter. Its reflected light takes so long to reach us, it keeps glowing for more than an hour. A ghost of a Sun that's already gone.", "mood": "calm"},
- {"id": "s15", "text": "Down on the street, it's chaos. Drivers slam the brakes. Billions of people grab their phones at the same moment, and the network collapses.", "mood": "tense", "sfx": [["knock", 0.3], ["heli", 0.6]]},
- {"id": "s16", "text": "The good news? The lights stay on. For now. Most of our electricity comes from gas, coal, nuclear and dams. Only the solar panels die instantly.", "mood": "tense"},
-
- {"id": "s17", "text": "Meanwhile, without the Sun to hold it, Earth stops orbiting. It flies off in a straight line at a hundred and seven thousand kilometers per hour. Straight into the dark.", "mood": "tense", "sfx": [["rise", 0.3]]},
- {"id": "s18", "text": "The Moon? It's tied to Earth's gravity, not the Sun's. So it comes with us, like a dog on a leash.", "mood": "calm"},
- {"id": "s19", "text": "And then the cold begins. Slowly at first, because the ground is still warm, like a stone after sunset.", "mood": "calm", "sfx": [["wind", 0.4]]},
-
- {"id": "s20", "text": "Within one week, the average temperature on Earth falls below minus eighteen degrees Celsius. That's colder than the inside of your freezer.", "mood": "tense", "sfx": [["wind", 0.1]]},
- {"id": "s21", "text": "Plants can't make food without light. Most small plants die within days. Crops die. Grass dies. And everything that eats plants is next.", "mood": "tense"},
- {"id": "s22", "text": "Supermarkets are empty in seventy-two hours.", "mood": "tense", "sfx": [["knock", 0.5]]},
- {"id": "s23", "text": "Hey! Put it down! That's the last one!", "voice": "eric", "ins": "An angry, desperate man in a supermarket shouting at a stranger, breathless and loud.", "mood": "tense"},
- {"id": "s24", "text": "Quick question before we go on: would you stay home and burn the furniture, or would you run? Tell me in the comments.", "mood": "calm", "sfx": [["ding", 0.2]]},
- {"id": "s25", "text": "Because staying is a death sentence. Nowhere on the surface of Earth is warm anymore.", "mood": "tense"},
- {"id": "s26", "text": "Except places where the heat comes from below. Volcanic places. Places like Iceland.", "mood": "tense", "sfx": [["rise", 0.3]]},
- {"id": "s27", "text": "About nine out of ten homes in Iceland are heated by hot water pumped straight out of the ground. The Sun can disappear. The heat inside the Earth doesn't care.", "mood": "calm"},
-
- {"id": "s28", "text": "So you run. The roads are sheets of ice. Abandoned cars everywhere. Your breath freezes on your scarf.", "mood": "tense", "sfx": [["wind", 0.1]]},
- {"id": "s29", "text": "Last flight north, boarding now! If you're coming, run!", "voice": "ryan", "ins": "A pilot shouting across a dark freezing airport over the wind, urgent, commanding, loud.", "mood": "tense"},
- {"id": "s30", "text": "And if you're enjoying this ride, hit subscribe, because tomorrow is only getting weirder.", "mood": "tense", "sfx": [["ding", 0.3]]},
- {"id": "s31", "text": "You take off into a sky with no sunrise, no sunset, and no northern lights. They were powered by the Sun too.", "mood": "calm", "sfx": [["rise", 0.2]]},
- {"id": "s32", "text": "Then, out of the darkness, you see it. Steam. Glowing greenhouses. A town running on the heat of a volcano.", "mood": "calm", "sfx": [["chime", 0.5]]},
- {"id": "s33", "text": "Iceland already grows tomatoes and even bananas in geothermal greenhouses. Now, those lamps are the only sunlight left.", "mood": "calm"},
-
- {"id": "s34", "text": "One year later, the surface of Earth sits at around minus seventy-three degrees.", "mood": "tense", "sfx": [["wind", 0.2]]},
- {"id": "s35", "text": "The oceans freeze. But only on top. Ice works like a blanket, and underneath it, the deep ocean stays liquid for a very, very long time.", "mood": "calm"},
- {"id": "s36", "text": "And at the very bottom, around volcanic vents, life barely notices. Tube worms and bacteria down there never needed the Sun in the first place.", "mood": "calm"},
- {"id": "s37", "text": "Humans survive the same way. On the planet's own heat. Tunnels. Domes. Lamps over every field.", "mood": "calm"},
-
- {"id": "s38", "text": "And eventually, far in the future, it gets so cold that the air itself freezes. Nitrogen and oxygen fall from the black sky as snow.", "mood": "tense", "sfx": [["wind", 0.1], ["chime", 0.6]]},
- {"id": "s39", "text": "Earth becomes a rogue planet. A frozen world drifting between the stars. And it wouldn't be alone. Scientists think our galaxy may already hold billions of them.", "mood": "tense"},
- {"id": "s40", "text": "At our speed, it would take about forty-two thousand years just to travel as far as the nearest star.", "mood": "calm", "extra": 0.4},
-
- {"id": "s41", "text": "Of course, the real Sun isn't going anywhere. It has about five billion years of fuel left.", "mood": "calm"},
- {"id": "s42", "text": "But remember this. Tomorrow, when you step outside and feel the sunlight on your face,", "mood": "quiet"},
- {"id": "s43", "text": "that light is already eight minutes old. You only ever see the Sun as it was in the past. So enjoy it. It's the only one we've got.", "mood": "quiet", "sfx": [["chime", 0.9]], "extra": 1.5}
+ {
+  "id": "s01",
+  "text": "Tomorrow, at exactly twelve o'clock noon, the Sun disappears.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "sting",
+    0.75
+   ]
+  ],
+  "extra": 0.4
+ },
+ {
+  "id": "s02",
+  "text": "No explosion. No warning. It's just gone. And for the next eight minutes and twenty seconds, you won't notice a thing.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "rise",
+    0.55
+   ]
+  ]
+ },
+ {
+  "id": "s03",
+  "text": "By the end of this video, the air you're breathing will fall from the sky as snow. And the last warm place on Earth will be one tiny island near the Arctic Circle.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "text": "So start the clock. Because from this second, every minute counts.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "chime",
+    0.15
+   ]
+  ],
+  "extra": 0.6
+ },
+ {
+  "id": "s05",
+  "text": "Here's the trick. Sunlight needs eight minutes and twenty seconds to cross a hundred and fifty million kilometers of space.",
+  "mood": "calm"
+ },
+ {
+  "id": "s06",
+  "text": "So the light warming your face right now left the Sun before it vanished. You're basking in the glow of a star that no longer exists.",
+  "mood": "calm"
+ },
+ {
+  "id": "s07",
+  "text": "Gravity works the same way. It also travels at the speed of light. So for eight minutes, Earth keeps circling around absolutely nothing.",
+  "mood": "calm"
+ },
+ {
+  "id": "s08",
+  "text": "You finish your sandwich. A dog chases a ball. Somebody laughs. Nobody on the planet knows.",
+  "mood": "quiet",
+  "extra": 0.3
+ },
+ {
+  "id": "s09",
+  "text": "Twelve oh eight, and twenty seconds.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "heart",
+    0.2
+   ]
+  ],
+  "extra": 0.5
+ },
+ {
+  "id": "s10",
+  "text": "Click.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "sting",
+    0.05
+   ]
+  ],
+  "extra": 1.2
+ },
+ {
+  "id": "s11",
+  "text": "Noon becomes midnight in a single heartbeat. The sky turns black. And the Moon, which only shines with borrowed sunlight, goes dark a moment later.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s12",
+  "text": "It's an eclipse, right? It's just an eclipse!",
+  "voice": "serena",
+  "ins": "A young woman on a city street, frightened and talking fast, trying to convince herself everything is fine, voice shaking.",
+  "mood": "tense"
+ },
+ {
+  "id": "s13",
+  "text": "It's not. The longest total eclipse lasts about seven and a half minutes. This one will never end.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "sting",
+    0.85
+   ]
+  ]
+ },
+ {
+  "id": "s14",
+  "text": "But look up. One bright dot is still shining. That's Jupiter. Its reflected light takes so long to reach us, it keeps glowing for more than an hour. A ghost of a Sun that's already gone.",
+  "mood": "calm"
+ },
+ {
+  "id": "s15",
+  "text": "Down on the street, it's chaos. Drivers slam the brakes. Billions of people grab their phones at the same moment, and the network collapses.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "knock",
+    0.3
+   ],
+   [
+    "heli",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s16",
+  "text": "The good news? The lights stay on. For now. Most of our electricity comes from gas, coal, nuclear and dams. Only the solar panels die instantly.",
+  "mood": "tense"
+ },
+ {
+  "id": "s17",
+  "text": "Meanwhile, without the Sun to hold it, Earth stops orbiting. It flies off in a straight line at a hundred and seven thousand kilometers per hour. Straight into the dark.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s18",
+  "text": "The Moon? It's tied to Earth's gravity, not the Sun's. So it comes with us, like a dog on a leash.",
+  "mood": "calm"
+ },
+ {
+  "id": "s19",
+  "text": "And then the cold begins. Slowly at first, because the ground is still warm, like a stone after sunset.",
+  "mood": "calm",
+  "sfx": [
+   [
+    "wind",
+    0.4
+   ]
+  ]
+ },
+ {
+  "id": "s20",
+  "text": "Within one week, the average temperature on Earth falls below minus eighteen degrees Celsius. That's colder than the inside of your freezer.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s21",
+  "text": "Plants can't make food without light. Most small plants die within days. Crops die. Grass dies. And everything that eats plants is next.",
+  "mood": "tense"
+ },
+ {
+  "id": "s22",
+  "text": "Supermarkets are empty in seventy-two hours.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "knock",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s23",
+  "text": "Hey! Put it down! That's the last one!",
+  "voice": "eric",
+  "ins": "An angry, desperate man in a supermarket shouting at a stranger, breathless and loud.",
+  "mood": "tense"
+ },
+ {
+  "id": "s24",
+  "text": "Quick question before we go on: would you stay home and burn the furniture, or would you run? Tell me in the comments.",
+  "mood": "calm",
+  "sfx": [
+   [
+    "ding",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s25",
+  "text": "Because staying is a death sentence. Nowhere on the surface of Earth is warm anymore.",
+  "mood": "tense"
+ },
+ {
+  "id": "s26",
+  "text": "Except places where the heat comes from below. Volcanic places. Places like Iceland.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s27",
+  "text": "About nine out of ten homes in Iceland are heated by hot water pumped straight out of the ground. The Sun can disappear. The heat inside the Earth doesn't care.",
+  "mood": "calm"
+ },
+ {
+  "id": "s28",
+  "text": "So you run. The roads are sheets of ice. Abandoned cars everywhere. Your breath freezes on your scarf.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s29",
+  "text": "Last flight north, boarding now! If you're coming, run!",
+  "voice": "ryan",
+  "ins": "A pilot shouting across a dark freezing airport over the wind, urgent, commanding, loud.",
+  "mood": "tense"
+ },
+ {
+  "id": "s30",
+  "text": "And if you're enjoying this ride, hit subscribe, because tomorrow is only getting weirder.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "ding",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s31",
+  "text": "You take off into a sky with no sunrise, no sunset, and no northern lights. They were powered by the Sun too.",
+  "mood": "calm",
+  "sfx": [
+   [
+    "rise",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s32",
+  "text": "Then, out of the darkness, you see it. Steam. Glowing greenhouses. A town running on the heat of a volcano.",
+  "mood": "calm",
+  "sfx": [
+   [
+    "chime",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s33",
+  "text": "Iceland already grows tomatoes and even bananas in geothermal greenhouses. Now, those lamps are the only sunlight left.",
+  "mood": "calm"
+ },
+ {
+  "id": "s34",
+  "text": "One year later, the surface of Earth sits at around minus seventy-three degrees.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s35",
+  "text": "The oceans freeze. But only on top. Ice works like a blanket, and underneath it, the deep ocean stays liquid for a very, very long time.",
+  "mood": "calm"
+ },
+ {
+  "id": "s36",
+  "text": "And at the very bottom, around volcanic vents, life barely notices. Tube worms and bacteria down there never needed the Sun in the first place.",
+  "mood": "calm"
+ },
+ {
+  "id": "s37",
+  "text": "Humans survive the same way. On the planet's own heat. Tunnels. Domes. Lamps over every field.",
+  "mood": "calm"
+ },
+ {
+  "id": "s38",
+  "text": "And eventually, far in the future, it gets so cold that the air itself freezes. Nitrogen and oxygen fall from the black sky as snow.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "wind",
+    0.1
+   ],
+   [
+    "chime",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s39",
+  "text": "Earth becomes a rogue planet. A frozen world drifting between the stars. And it wouldn't be alone. Scientists think our galaxy may already hold billions of them.",
+  "mood": "tense"
+ },
+ {
+  "id": "s40",
+  "text": "At our speed, it would take about forty-two thousand years just to travel as far as the nearest star.",
+  "mood": "calm",
+  "extra": 0.4
+ },
+ {
+  "id": "s41",
+  "text": "Of course, the real Sun isn't going anywhere. It has about five billion years of fuel left.",
+  "mood": "calm",
+  "seed": 3
+ },
+ {
+  "id": "s42",
+  "text": "But remember this. Tomorrow, when you step outside and feel the sunlight on your face,",
+  "mood": "quiet"
+ },
+ {
+  "id": "s43",
+  "text": "that light is already eight minutes old. You only ever see the Sun as it was in the past. So enjoy it. It's the only one we've got.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "chime",
+    0.9
+   ]
+  ],
+  "extra": 1.5
+ }
 ]

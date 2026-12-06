@@ -21,8 +21,8 @@ export const Slingshot: React.FC<SceneProps> = ({ f, d }) => {
       <line x1={sx} y1={sy} x2={ex} y2={ey} stroke="#7fd3ff" strokeWidth={8} opacity={0.35} />
       {Array.from({ length: 8 }).map((_, i) => <line key={i} x1={ex - 60 - i * 40} y1={ey - 30 + i * 8} x2={ex - 200 - i * 40} y2={ey - 30 + i * 8} stroke="#fff" strokeWidth={2} opacity={p > 0.05 ? 0.3 : 0} />)}
       <Globe x={ex} y={ey} r={60} frame={f} id="e17" />
-      <Counter x={1300} y={820} title="EARTH'S SPEED" from={0} to={107000} frame={f} start={d * 0.2} dur={d * 0.5} suffix=" KM/H" color="#7fd3ff" />
-      <BigText x={960} y={1010} text="INTO THE DARK" frame={f} start={d * 0.75} size={70} />
+      <Counter x={1400} y={330} title="EARTH'S SPEED" from={0} to={107000} frame={f} start={d * 0.2} dur={d * 0.5} suffix=" KM/H" color="#7fd3ff" />
+      <BigText x={960} y={900} text="INTO THE DARK" frame={f} start={d * 0.75} size={70} />
       <StoryClock f={f} value="+8:21" />
     </g>
   );
@@ -45,7 +45,7 @@ export const MoonLeash: React.FC<SceneProps> = ({ f, d }) => {
         <circle cx={mx} cy={my} r={50} fill="url(#headG)" opacity={0.5} />
       </g>
       <Label x={mx} y={my - 70} text="MOON" f={f} start={8} size={34} color="#cfcfe0" />
-      <Badge x={960} y={175} title="THE MOON" value="STAYS WITH US" frame={f} start={d * 0.4} color="#ff8a3d" />
+      <Badge x={960} y={900} title="THE MOON" value="STAYS WITH US" frame={f} start={d * 0.4} color="#ff8a3d" />
     </g>
   );
 };
@@ -157,14 +157,14 @@ export const LastCan: React.FC<SceneProps> = ({ f, d }) => {
   const tug = Math.sin(f / 5) * 18;
   return (
     <Store f={f}>
-      <Person x={720 + tug} y={960} frame={f} scale={1.1} shirt="#4f7fc9" hair="none" cap="#2a2535" arms="forward" talk eyes="angry" />
-      <Hero x={1250 + tug} y={960} frame={f} scale={1.1} facing={-1} arms="forward" eyes="wide" mouth="o" scarf="#3f6fd6" />
-      <g transform={`translate(${985 + tug} 830)`}>
+      <Person x={830 + tug} y={960} frame={f} scale={1.1} shirt="#4f7fc9" hair="none" cap="#2a2535" arms="forward" talk eyes="angry" />
+      <Hero x={1140 + tug} y={960} frame={f} scale={1.1} facing={-1} arms="forward" eyes="wide" mouth="o" scarf="#3f6fd6" />
+      <g transform={`translate(${985 + tug} 772)`}>
         <rect x={-22} y={-30} width={44} height={56} rx={6} fill="#b8bcc8" />
         <rect x={-22} y={-18} width={44} height={30} fill="#e0342a" />
         <text y={4} textAnchor="middle" fontSize={12} fontWeight={900} fill="#fff" fontFamily={FONT}>BEANS</text>
       </g>
-      <Bubble f={f} start={2} x={620} y={400} tx={720} ty={640} text="Hey! Put it down! That's the last one!" kind="speech" w={620} size={44} cps={1.5} />
+      <Bubble f={f} start={2} x={620} y={400} tx={830} ty={640} text="Hey! Put it down! That's the last one!" kind="speech" w={620} size={44} cps={1.5} />
     </Store>
   );
 };
@@ -177,20 +177,20 @@ export const Choice: React.FC<SceneProps> = ({ f, d }) => (
     <line x1={960} y1={150} x2={960} y2={1000} stroke="#fff" strokeWidth={4} opacity={0.3} />
     {/* stay: fireplace with furniture */}
     <g transform="translate(480 0)">
-      <rect x={-200} y={760} width={400} height={30} fill="#5a3b2c" />
+      <g transform="translate(60 230)"><rect x={-200} y={760} width={400} height={30} fill="#5a3b2c" />
       {Array.from({ length: 6 }).map((_, i) => {
         const h = 70 + Math.sin(f / 3 + i) * 20;
         return <path key={i} d={`M ${-90 + i * 36} 760 q 18 ${-h} 36 0`} fill={i % 2 ? '#ff8a2a' : '#ffcf4a'} opacity={0.9} />;
       })}
-      <rect x={-60} y={730} width={120} height={20} rx={4} fill="#7a5236" transform="rotate(-12)" />
-      <Hero x={0} y={1000} frame={f} scale={0.8} arms="forward" eyes="normal" mouth="flat" scarf="#3f6fd6" />
-      <BigText x={480} y={330} text="STAY" frame={f} start={d * 0.15} size={110} color="#ffb347" />
+      <rect x={-60} y={730} width={120} height={20} rx={4} fill="#7a5236" /></g>
+      <Hero x={-260} y={1000} frame={f} scale={0.8} arms="forward" eyes="normal" mouth="flat" scarf="#3f6fd6" />
     </g>
     <g transform="translate(1440 0)">
       <Plane x={0} y={620} s={0.6} rot={-12} />
       <Hero x={0} y={1000} frame={f} scale={0.8} run arms="run" eyes="wide" mouth="grin" scarf="#3f6fd6" />
-      <BigText x={1440} y={330} text="RUN" frame={f} start={d * 0.3} size={110} color="#7fd3ff" />
     </g>
+    <BigText x={480} y={400} text="STAY" frame={f} start={d * 0.1} size={110} color="#ffb347" />
+    <BigText x={1440} y={400} text="RUN" frame={f} start={d * 0.3} size={110} color="#7fd3ff" />
     <g transform="translate(960 175)" opacity={ease(f, d * 0.45, d * 0.55)}>
       <rect x={-330} y={-50} width={660} height={100} rx={50} fill="#fff" />
       <circle cx={-270} cy={0} r={30} fill="#e0342a" />
@@ -259,7 +259,7 @@ export const Geothermal: React.FC<SceneProps> = ({ f, d }) => {
         <rect x={-30} y={-110} width={60} height={110} fill="#5a3b2c" />
         <Steam x={120} y={-330} f={f} s={0.5} />
       </g>
-      <Counter x={960} y={175} title="ICELAND HOMES ON GEOTHERMAL" from={0} to={9} frame={f} start={d * 0.15} dur={d * 0.35} suffix=" / 10" color="#ffb347" />
+      <Counter x={1500} y={300} title="ICELAND HOMES ON GEOTHERMAL" from={0} to={9} frame={f} start={d * 0.15} dur={d * 0.35} suffix=" / 10" color="#ffb347" />
       <Label x={1360} y={640} text="HOT WATER" f={f} start={d * 0.3} size={44} color="#ff8a5a" />
     </g>
   );
@@ -315,7 +315,7 @@ export const LastFlight: React.FC<SceneProps> = ({ f, d }) => (
   <Airport f={f}>
     <Plane x={1250} y={680} s={1.5} />
     {/* stairs */}
-    <path d="M 1000 940 L 1130 700 L 1170 700 L 1060 940 Z" fill="#c8ccd8" />
+    <g><path d="M 1000 940 L 1130 700 L 1170 700 L 1060 940 Z" fill="#4a4f60" />{Array.from({ length: 8 }).map((_, i) => <line key={i} x1={1000 + i * 16} y1={940 - i * 30} x2={1060 + i * 14} y2={940 - i * 30} stroke="#9aa0b4" strokeWidth={4} />)}<path d="M 1060 940 L 1170 700 L 1170 650" stroke="#e0e4ee" strokeWidth={5} fill="none" /></g>
     <Person x={1140} y={705} frame={f} scale={0.8} shirt="#1f2b4a" cap="#1f2b4a" arms="wave" talk eyes="wide" facing={-1} />
     {[0, 1, 2, 3].map((i) => (
       <Woman key={i} seed={i * 7 + 2} x={((i * 300 + f * 6) % 1200) - 100} y={960 + (i % 2) * 30} frame={f} run arms="run" scale={0.75} scarf="#5a7ad6" eyes="wide" mouth="o" />
@@ -332,7 +332,7 @@ export const Subscribe: React.FC<SceneProps> = ({ f, d }) => {
   return (
     <Airport f={f}>
       <Plane x={1250} y={680} s={1.5} />
-      <path d="M 1000 940 L 1130 700 L 1170 700 L 1060 940 Z" fill="#c8ccd8" />
+      <g><path d="M 1000 940 L 1130 700 L 1170 700 L 1060 940 Z" fill="#4a4f60" />{Array.from({ length: 8 }).map((_, i) => <line key={i} x1={1000 + i * 16} y1={940 - i * 30} x2={1060 + i * 14} y2={940 - i * 30} stroke="#9aa0b4" strokeWidth={4} />)}<path d="M 1060 940 L 1170 700 L 1170 650" stroke="#e0e4ee" strokeWidth={5} fill="none" /></g>
       <Hero x={hx} y={hy} frame={f} scale={0.85} run={p < 1} arms="run" eyes="wide" mouth="grin" scarf="#3f6fd6" />
       <g transform={`translate(960 260) scale(${bell})`}>
         <rect x={-210} y={-50} width={420} height={100} rx={18} fill={f > d * 0.6 ? '#3a3846' : '#e0342a'} />

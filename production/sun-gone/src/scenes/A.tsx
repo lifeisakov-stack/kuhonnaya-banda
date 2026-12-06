@@ -199,7 +199,7 @@ export const Tick: React.FC<SceneProps> = ({ f, d }) => {
         <Hero x={1010} y={880} frame={f} scale={0.95} eyes="wide" mouth="o" look={0.6} />
       </Park>
       <rect width={W} height={H} fill="#000" opacity={0.35} />
-      <g transform={`translate(960 520) scale(${1 + beat * 0.03})`}>
+      <g transform={`translate(960 250) scale(${0.8 + beat * 0.03})`}>
         <rect x={-430} y={-130} width={860} height={260} rx={36} fill="#0d0b14" stroke="#ff5a4a" strokeWidth={6} />
         <text x={0} y={60} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={170} fill="#ff5a4a" style={{ filter: 'drop-shadow(0 0 20px #ff5a4a)' }}>
           12:08:{String(s).padStart(2, '0')}
