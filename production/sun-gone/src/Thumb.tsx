@@ -94,3 +94,127 @@ export const ThumbB: React.FC = () => {
   );
 };
 void Globe;
+
+// ---------------------------------------------------------------- C: the Sun vanishing, reflected in the hero's eyes
+export const ThumbC: React.FC = () => {
+  const f = 40;
+  const Eye: React.FC<{ x: number; lit?: boolean }> = ({ x, lit }) => (
+    <g>
+      <ellipse cx={x} cy={520} rx={250} ry={270} fill="#f4f6fb" stroke="#0a0812" strokeWidth={14} />
+      <circle cx={x + 20} cy={540} r={170} fill="#3d6e8f" />
+      <circle cx={x + 20} cy={540} r={95} fill="#05040c" />
+      {/* reflection: left eye still sees the Sun, right eye sees nothing */}
+      {lit ? (
+        <g><circle cx={x + 40} cy={510} r={62} fill="#ffcf4a" /><circle cx={x + 40} cy={510} r={88} fill="#ffcf4a" opacity={0.35} /></g>
+      ) : (
+        <circle cx={x + 40} cy={510} r={62} fill="none" stroke="#ff3b3b" strokeWidth={10} strokeDasharray="16 12" />
+      )}
+      <circle cx={x - 40} cy={450} r={30} fill="#fff" opacity={0.9} />
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ background: '#05040c' }}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        <GlobalDefs />
+        <Space f={f} id="tc" tint="#3a1020" />
+        <circle cx={960} cy={560} r={900} fill="#15131c" />
+        <circle cx={960} cy={560} r={900} fill="url(#headG)" />
+        <path d="M 330 230 Q 560 140 760 250" stroke="#0a0812" strokeWidth={34} fill="none" strokeLinecap="round" />
+        <path d="M 1160 250 Q 1360 140 1590 230" stroke="#0a0812" strokeWidth={34} fill="none" strokeLinecap="round" />
+        <Eye x={560} lit />
+        <Eye x={1360} />
+        <ellipse cx={960} cy={960} rx={110} ry={90} fill="#0a0812" />
+        <Txt x={960} y={170} t="IT'S GONE.." size={150} fill="#ff3b3b" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- D: hero frozen in an ice block, sandwich in hand
+export const ThumbD: React.FC = () => {
+  const f = 40;
+  return (
+    <AbsoluteFill style={{ background: '#000' }}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        <GlobalDefs />
+        <NightCity f={f} lights={0} frost={1}>
+          <Snow f={f} n={90} size={1.3} seed={9} />
+        </NightCity>
+        <circle cx={1500} cy={170} r={95} fill="none" stroke="#ff3b3b" strokeWidth={9} strokeDasharray="24 16" />
+        <Hero x={760} y={1250} frame={f} scale={2.4} eyes="wide" mouth="o" look={0.6} arms="hold" holding="sandwich" scarf="#3f6fd6" />
+        <g>
+          <path d="M 330 160 L 1180 120 L 1230 1080 L 290 1080 Z" fill="#bfe6ff" opacity={0.38} />
+          <path d="M 330 160 L 1180 120 L 1230 1080 L 290 1080 Z" fill="none" stroke="#eaf8ff" strokeWidth={12} />
+          <path d="M 400 220 L 520 200 L 380 560 Z" fill="#fff" opacity={0.35} />
+          <path d="M 1100 200 L 1150 600" stroke="#fff" strokeWidth={8} opacity={0.5} />
+          <path d="M 700 140 L 760 300 L 690 420 L 790 560" stroke="#eaf8ff" strokeWidth={5} fill="none" opacity={0.6} />
+        </g>
+        <g transform="translate(1560 560) rotate(-5)">
+          <rect x={-300} y={-150} width={600} height={300} rx={40} fill="#0a0812" stroke="#7fd3ff" strokeWidth={10} />
+          <text y={65} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={170} fill="#7fd3ff" style={{ filter: 'drop-shadow(0 0 22px #7fd3ff)' }}>−73°C</text>
+        </g>
+        <Txt x={1560} y={880} t="YEAR ONE" size={110} fill="#fff" rot={-5} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- E: phone notification "The Sun has stopped responding"
+export const ThumbE: React.FC = () => {
+  const f = 40;
+  return (
+    <AbsoluteFill style={{ background: '#000' }}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        <GlobalDefs />
+        <Park f={f} dark={1} sun={false} />
+        <Hero x={1500} y={1260} frame={f} scale={2.1} eyes="wide" mouth="o" look={-0.8} facing={-1} />
+        {/* phone glow + device */}
+        <circle cx={760} cy={560} r={620} fill="#7fd3ff" opacity={0.08} />
+        <g transform="translate(760 560) rotate(-6)">
+          <rect x={-330} y={-470} width={660} height={1000} rx={70} fill="#16151c" />
+          <rect x={-300} y={-440} width={600} height={940} rx={50} fill="#0d1a2e" />
+          <text y={-300} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={120} fill="#fff">12:08</text>
+          <rect x={-280} y={-200} width={560} height={300} rx={36} fill="#f4f6fb" />
+          <circle cx={-205} cy={-120} r={46} fill="#ffcf4a" />
+          <circle cx={-205} cy={-120} r={46} fill="none" stroke="#ff3b3b" strokeWidth={8} strokeDasharray="12 8" />
+          <text x={-140} y={-130} fontFamily={FONT} fontWeight={900} fontSize={40} fill="#1a1626">THE SUN</text>
+          <text x={-140} y={-88} fontFamily={FONT} fontWeight={600} fontSize={30} fill="#6a6878">8 min ago</text>
+          <text x={-250} y={-10} fontFamily={FONT} fontWeight={800} fontSize={44} fill="#1a1626">Has stopped</text>
+          <text x={-250} y={50} fontFamily={FONT} fontWeight={800} fontSize={44} fill="#e0342a">responding.</text>
+          <rect x={-280} y={140} width={560} height={90} rx={30} fill="#2a2e3a" />
+          <text y={198} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={40} fill="#ff6a5a">NO SIGNAL</text>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- F: a giant light switch turning off the Sun
+export const ThumbF: React.FC = () => {
+  const f = 40;
+  return (
+    <AbsoluteFill style={{ background: '#000' }}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        <GlobalDefs />
+        <Space f={f} id="tf" tint="#2a1a4a" />
+        <BigSun x={1420} y={330} r={170} f={f} gone={0.55} />
+        <g transform="translate(1420 760)">
+          <Globe x={0} y={0} r={190} frame={f} id="tfg" />
+          <path d="M 0 -190 A 190 190 0 0 1 0 190 Z" fill="#03030a" opacity={0.85} />
+        </g>
+        {/* switch plate */}
+        <g transform="translate(560 560) rotate(-4)">
+          <rect x={-230} y={-360} width={460} height={720} rx={50} fill="#f2efe6" stroke="#0a0812" strokeWidth={14} />
+          <rect x={-110} y={-230} width={220} height={460} rx={30} fill="#d8d3c4" stroke="#0a0812" strokeWidth={10} />
+          <rect x={-90} y={0} width={180} height={210} rx={22} fill="#fff" stroke="#0a0812" strokeWidth={10} />
+          <text y={-270} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={54} fill="#0a0812">SUN</text>
+          <text y={320} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill="#e0342a">OFF</text>
+          <circle cx={0} cy={-330} r={10} fill="#8a8578" />
+          <circle cx={0} cy={300 - 50} r={0} fill="#8a8578" />
+        </g>
+        <Hero x={250} y={1240} frame={f} scale={1.7} arms="point" eyes="wide" mouth="o" look={0.5} />
+        <Txt x={1100} y={150} t="CLICK." size={140} fill="#fff" rot={-4} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
