@@ -19,16 +19,16 @@ New scenario every week: you wake up tomorrow… and the world has changed.
 
 #whatif #sun #space #hypothetical #animation
 
-## Chapters (fill in after final render, from src/timings.json)
+## Chapters (точные, по timings.json)
 0:00 The Sun disappears
-0:30 8 minutes of borrowed light
-1:05 Darkness at noon
-1:55 Earth flies into the dark
-2:20 Week one
-3:15 The run north
-4:00 Year one
-4:40 The far future
-5:10 Tomorrow
+0:29 8 minutes of borrowed light
+1:08 Darkness at noon
+2:11 Earth flies into the dark
+2:37 Week one
+3:36 The run north
+4:23 Year one
+4:55 The far future
+5:23 Tomorrow
 
 ## Pinned comment
 Would you stay home and burn the furniture, or run for Iceland? 🔥✈️
