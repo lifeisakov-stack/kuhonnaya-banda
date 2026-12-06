@@ -5,7 +5,9 @@ W, H = 1080, 1920
 OUT = "#1e1e1e"
 LW = 10
 SUBFONT = "Open Sans"
-SUBFONT_FILE = "/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf"
+SUBFONT_FILE = next((p for p in ("/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf",
+                     "/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf") if __import__("os").path.exists(p)),
+                    "/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf")  # apt fonts-open-sans
 import os as _os
 if not _os.path.exists(SUBFONT_FILE):  # на чистом сервере: apt install fonts-open-sans
     SUBFONT_FILE = next((p for p in ("/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf",
@@ -161,11 +163,11 @@ def toast_slice(x, y, w, h, burnt=False):
             f'<path d="M{x+14},{y+h} L{x+14},{y+w*0.5} Q{x+14},{y+16} {x+w/2},{y+16} Q{x+w-14},{y+16} {x+w-14},{y+w*0.5} L{x+w-14},{y+h} Z" fill="{inner}"/>')
 
 
-def tosha(cx, base, ex, dy=0, s=1.0, toast_up=0, shine=False):
+def tosha(cx, base, ex, dy=0, s=1.0, toast_up=0, shine=False, burnt=False):
     """Серебристый тостер: два вертикальных тоста, рычаг справа, ручка-регулятор снизу справа."""
     g = f'<g transform="translate({cx},{base+dy}) scale({s})">'
-    g += toast_slice(-92, -355 - toast_up, 80, 160)
-    g += toast_slice(8, -355 - toast_up, 80, 160)
+    g += toast_slice(-92, -355 - toast_up, 80, 160, burnt)
+    g += toast_slice(8, -355 - toast_up, 80, 160, burnt)
     g += f'<rect x="-148" y="-215" width="296" height="215" rx="58" fill="#CBD3DA" stroke="{OUT}" stroke-width="{LW}"/>'
     g += f'<rect x="-122" y="-185" width="14" height="120" rx="7" fill="#fff" opacity="0.9"/>'
     # рычаг
@@ -588,3 +590,46 @@ def float_hearts(x, y, t, n=3, spread=90, seed=0):
         sc = (0.6 + 0.35 * math.sin(math.pi * ph)) * (1 - ph * 0.3)
         s += f'<g opacity="{max(0, 1 - ph):.2f}">' + heart(hx, hy, sc) + '</g>'
     return s
+
+
+def smoke(x, y, t, n=5, op=0.75, color="#6B6B6B"):
+    """клубы дыма, поднимаются вверх (горелый тост)"""
+    g = ""
+    for i in range(n):
+        ph = (t * 0.7 + i / n) % 1
+        cx = x + math.sin(i * 1.7 + t * 2) * 40 + (i - n / 2) * 12
+        cy = y - ph * 380
+        r = 30 + ph * 70
+        g += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{color}" opacity="{op * (1 - ph):.2f}"/>'
+    return g
+
+
+def sugar_cube(x, y, s=1.0, shine=True):
+    """кусочек сахара-рафинада (x, y — центр низа)"""
+    if s <= 0.02:
+        return ""
+    g = f'<g transform="translate({x},{y}) scale({s})">'
+    g += f'<path d="M-40,0 L-40,-70 L-10,-95 L60,-95 L60,-25 L30,0 Z" fill="#FFFFFF" stroke="{OUT}" stroke-width="7" stroke-linejoin="round"/>'
+    g += f'<path d="M-40,-70 L-10,-95 L60,-95 L30,-70 Z" fill="#F2F4F7" stroke="{OUT}" stroke-width="6" stroke-linejoin="round"/>'
+    g += f'<path d="M30,-70 L60,-95 L60,-25 L30,0 Z" fill="#DCE2EA" stroke="{OUT}" stroke-width="6" stroke-linejoin="round"/>'
+    for (dx, dy) in ((-25, -50), (-5, -25), (10, -55), (-22, -15)):
+        g += f'<circle cx="{dx}" cy="{dy}" r="3.5" fill="#C9D3DE"/>'
+    g += '</g>'
+    if shine:
+        g += sparkle(x - 60 * s, y - 120 * s, 22 * s) + sparkle(x + 80 * s, y - 100 * s, 16 * s)
+    return g
+
+
+def confetti(t, n=40, seed=3):
+    """конфетти по всему кадру (экранные координаты)"""
+    import random
+    rnd = random.Random(seed)
+    cols = ("#FF4F81", "#FFD43B", "#7ED1F2", "#5CB860", "#FFFFFF", "#E04A3A")
+    g = ""
+    for i in range(n):
+        x0, sp, ph, c = rnd.uniform(0, W), rnd.uniform(300, 600), rnd.uniform(0, 1), cols[i % len(cols)]
+        y = ((ph * 2200 + t * sp) % 2200) - 150
+        x = x0 + math.sin(t * 3 + i) * 40
+        a = (t * 300 + i * 37) % 360
+        g += f'<rect x="{x-10:.0f}" y="{y-6:.0f}" width="20" height="12" fill="{c}" stroke="{OUT}" stroke-width="2" transform="rotate({a:.0f} {x:.0f} {y:.0f})"/>'
+    return g

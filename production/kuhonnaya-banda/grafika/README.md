@@ -12,5 +12,9 @@
 - Серия «Тайный Санта» (`episodes.py santa`) — ночная кухня с гирляндой, снег в окне; новогодние `garland`, `gift`, `ribbon_bow`, `santa_hat` в `geroi.py`.
 - Серия «Пароль от Wi-Fi» (`episodes.py wifi`, 04.12.2026) — пример немого кадра с экраном телефона и двойного поворота в финале.
 
-Запуск на чистом сервере: `apt-get install -y librsvg2-bin fonts-open-sans && pip install soundfile scipy pillow numpy`.
+- Серия «Новенькая. Часть 2» (`episodes.py novenkaya2`, 06.12.2026) — `sugar_cube`, `smoke`, `confetti`, горелые тосты `tosha(burnt=True)`; звуки `drumroll`, `fizz`, `sip`.
+
+Уроки прогона 06.12: torch с CPU-индекса + torchaudio с PyPI падает (ищет libcudart) — ставить torchaudio тоже с `--index-url https://download.pytorch.org/whl/cpu`; перед apt нужен `apt-get update`; шрифт из `fonts-open-sans` лежит в `/usr/share/fonts/truetype/open-sans/` — `geroi.py` теперь находит его сам. faster-whisper: подавать numpy-массив 16 кГц, а не путь (новая версия av ломает decode_audio). Генерация одной реплики Qwen3-TTS на 4 CPU — ~8–10 с.
+
+Запуск на чистом сервере: `apt-get update && apt-get install -y librsvg2-bin fonts-open-sans sox && pip install soundfile scipy pillow numpy`.
 Пути к озвучке и рабочей папке — переменные `KB_AUDIO` и `KB_WORK` (по умолчанию /home/claude/...).
