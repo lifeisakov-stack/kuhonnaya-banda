@@ -13,6 +13,8 @@ bash production/_kit/new_video.sh <slug>      # → production/<slug>/ c уст�
 | `src/lib/InBed.tsx` | Человек лежит в кровати: голова на подушке, одеяло по форме тела и «дышит», рука поверх, Z-Z-Z. `eyes="closed" \| "normal" \| "wide"`. |
 | `src/lib/World.tsx` | `Sky` (облака плывут, звёзды мерцают), `Cloud`, `Moon`, `Sun`, `Buildings`, `Ground`, `Road` (бегущая разметка), `Car` (`truck`, колёса крутятся по x), `StreetLamp`, `Room`, `Window`, `Bed`, `Door`, `Table`, `Plant`, `Palm`, `Lamp`, `TV`, `Plane`, `Globe`, `Spot`; HUD: `Badge`, `BigText`, `Counter` (не уезжают при наезде камеры). |
 | `src/lib/Crowd.tsx` | Толпа из `Woman` в несколько рядов с глубиной. |
+| `src/lib/Romance.tsx` | Диалоги и романтика: `Bubble` (облачко мысли или реплики с печатающимся текстом, хвост к голове говорящего), `Hearts` (летящие сердечки), `Link` (розовая «телепатическая» волна между головами), `Clock` (HUD-таймер обратного отсчёта TIME LEFT, краснеет за 3 ч до конца), `ElevatorBack` + `ElevatorDoors` (кабина лифта с открывающимися дверями и табло этажа; людей рисовать между ними), `Railing` (перила крыши), `Rewind` (VHS-перемотка). |
+| `Person.tsx`: `Mia`, `talk`, `lashes`, `lips` | `Mia` — героиня (длинные рыжие волны, ресницы, помада, розовое платье). У любого персонажа `talk` — рот открывается в ритме речи (ставить на всё время реплики), `lashes` — ресницы и подводка, `lips="#цвет"` — помада. |
 | `src/camera.ts` | Камера на сцену `[t, cx, cy, zoom, 'c'?]`, `cu()`/`ms()` для крупных/средних планов, переходы `whip/zoom/flash/cut`, тряска, леттербокс, цветокор `GRADE`. |
 | `src/Video.tsx` | Сборка: сцены по `timings.json`, переходы, пост (цветокор, блик, пыль, виньетка, зерно), озвучка, музыка и SFX. |
 | `src/CharSheet.tsx` | Лист персонажей для проверки дизайна одним кадром. |
@@ -27,6 +29,8 @@ node scripts/stills_multi.mjs 0.15,0.5,0.85              # QA-кадры все�
 npx remotion still src/index.ts CharSheet stills/cs.png  # лист персонажей
 nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4 + out/video_720p.mp4 (для телефона)
 ```
+**Несколько голосов (диалоги):** пример — `scripts/tts_multi.py` + `scripts/post_fx.py` (пример — `production/crush-thoughts/`, в `script.json` у реплики поле `spk`). Рецепт: (1) `voice_design_f.py` — 2–3 пробы голоса через VoiceDesign по описанию (пол, возраст, тембр, «not high, not squeaky»), (2) выбрать по `ana.py` (медиана F0: мужской диктор ~100 Гц, приятный женский ~230 Гц; выше 280 Гц звучит пискляво) и Whisper (`asr_cand.py`), (3) все реплики клонировать моделью `Qwen3-TTS-12Hz-1.7B-Base` из выбранной пробы (`create_voice_clone_prompt` один раз на голос), так тембр одинаковый во всех сценах. Внутренний голос — CustomVoice `ryan` + реверберация в `post_fx.py`, там же выравнивается громкость и добавляется пауза `pre` (с) перед репликой. SFX в `script.json`: `heart`, `ding`, `sting`, `record` (+ старые); настроение `love` — мягкие maj7 без барабанов.
+
 Установка TTS в новой сессии: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts soundfile faster-whisper`, затем `pip install --force-reinstall --no-deps torchaudio --index-url https://download.pytorch.org/whl/cpu`.
 
 ## Правила качества (обязательно)

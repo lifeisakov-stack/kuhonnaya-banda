@@ -43,14 +43,17 @@ bar = 4 * beat
 # C major I-vi-IV-V  /  tense: Am - F - Dm - E
 PROG = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]
 TENSE = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]
+# love: Fmaj7 - Em7 - Dm7 - Cmaj7 (soft, no drums)
+LOVE = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]]
 
 def section_of(t):
     for sid, (st, du) in starts.items():
         if st <= t < st + du: return sid
     return T[-1]['id']
 
-# moods come from script.json: "mood": "calm" | "tense" | "quiet" (no drums) ; default = upbeat
-calm = {k for k, v in META.items() if v.get('mood') == 'calm'}
+# moods come from script.json: "mood": "calm" | "tense" | "quiet" (no drums) | "love" (soft maj7, no drums) ; default = upbeat
+love = {k for k, v in META.items() if v.get('mood') == 'love'}
+calm = {k for k, v in META.items() if v.get('mood') == 'calm'} | love
 tense = {k for k, v in META.items() if v.get('mood') == 'tense'}
 nodrums = calm | {k for k, v in META.items() if v.get('mood') == 'quiet'}
 
@@ -59,7 +62,7 @@ nbars = int(TOTAL / bar) + 1
 for b in range(nbars):
     t0 = b * bar
     sid = section_of(t0 + 0.01)
-    chords = TENSE if sid in tense else PROG
+    chords = TENSE if sid in tense else LOVE if sid in love else PROG
     ch = chords[b % 4]
     soft = sid in calm
     # pad chord
@@ -175,6 +178,26 @@ def wind(dur=2.0):
     n = int(dur * SR); t = np.arange(n) / SR
     x = np.convolve(rng.standard_normal(n), np.ones(30) / 30, 'same')
     return x * np.sin(np.pi * t / dur) * 4
+def heart(beats=4):  # lub-dub heartbeat
+    n = int(beats * 0.75 * SR); out = np.zeros(n)
+    for b in range(beats):
+        for dt, g in ((0, 1.0), (0.22, 0.7)):
+            m = int(0.18 * SR); t = np.arange(m) / SR
+            th = np.sin(2 * np.pi * (55 * np.exp(-t * 12) + 38) * t) * np.exp(-t * 22) * g
+            i = int((b * 0.75 + dt) * SR); out[i:i + m] += th[: n - i]
+    return out
+def ding():  # elevator bell
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1318 * t) + 0.5 * np.sin(2 * np.pi * 2637 * t) + 0.25 * np.sin(2 * np.pi * 3950 * t)) * np.exp(-t * 2.5) * 0.5
+def sting():  # dramatic hit: sub drop + noise burst + dissonant stab
+    n = int(1.8 * SR); t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(80 * np.exp(-t * 3) + 30) / SR) * np.exp(-t * 2.5)
+    stab = sum(np.sin(2 * np.pi * midi(m) * t) for m in (45, 51, 57)) * np.exp(-t * 3) * 0.25
+    return sub + stab + rng.standard_normal(n) * np.exp(-t * 30) * 0.4
+def record():  # record scratch
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 900 * (1 - t / 0.5) ** 2 + 120
+    return (np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + rng.standard_normal(n) * 0.4) * np.exp(-t * 4)
 def chime(m):
     return tone(midi(m), 0.8, 'pluck', d=0.4, r=0.1)
 def heli(dur):
@@ -195,6 +218,10 @@ for sid, meta in META.items():
         elif name == 'wind': add(sfx, wind(), t0, 0.6)
         elif name == 'chime':
             for k, m in enumerate([72, 76, 79, 84]): add(sfx, chime(m), t0 + k * 0.08, 0.25)
+        elif name == 'heart': add(sfx, heart(), t0, 1.0)
+        elif name == 'ding': add(sfx, ding(), t0, 0.5)
+        elif name == 'sting': add(sfx, sting(), t0, 0.9)
+        elif name == 'record': add(sfx, record(), t0, 0.7)
         elif name == 'heli': add(sfx, heli(du * (1 - at)), t0, 0.35)
 
 sfx /= np.max(np.abs(sfx)) + 1e-9

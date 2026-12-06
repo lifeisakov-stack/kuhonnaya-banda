@@ -27,7 +27,7 @@ export type PersonProps = {
   cap?: string; // cap color
   phase?: number;
   look?: number; // pupil offset -1..1
-  holding?: 'cup' | 'phone' | 'clipboard' | 'coffee' | 'sign' | 'none';
+  holding?: 'cup' | 'phone' | 'clipboard' | 'coffee' | 'sign' | 'sandwich' | 'can' | 'torch' | 'tomato' | 'none';
   opacity?: number;
   bob?: boolean;
   old?: boolean;
@@ -38,6 +38,9 @@ export type PersonProps = {
   hairTint?: string;
   sweat?: boolean;
   blush?: boolean;
+  lashes?: boolean; // feminine lashes + eyeliner
+  lips?: string; // lipstick colour (smile/talk mouth)
+  talk?: boolean; // animated speaking mouth (overrides mouth)
 };
 
 const SKIN0 = '#15131c';
@@ -90,6 +93,9 @@ export const Person: React.FC<PersonProps> = ({
   hairTint,
   sweat = false,
   blush,
+  lashes = false,
+  lips,
+  talk = false,
 }) => {
   const SKIN = skin ?? SKIN0;
   const statue = skin !== undefined;
@@ -289,6 +295,12 @@ export const Person: React.FC<PersonProps> = ({
         <circle cx={px} cy={py} r={pr} fill="#0b0a10" />
         <circle cx={px - pr * 0.5} cy={py - pr * 0.55} r={pr * 0.48} fill="#fff" />
         <circle cx={px + pr * 0.55} cy={py + pr * 0.5} r={pr * 0.2} fill="#fff" opacity={0.8} />
+        {lashes && (
+          <g>
+            <path d={`M ${cx - w - 1} ${cy - 3} Q ${cx} ${cy - h - 7} ${cx + w + 1} ${cy - 3}`} stroke="#0b0a10" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+            <path d={dx < 0 ? `M ${cx - w + 1} ${cy - 6} l -9 -5 M ${cx - w + 6} ${cy - h + 1} l -6 -7 M ${cx - 2} ${cy - h - 2} l -3 -7` : `M ${cx + w - 1} ${cy - 6} l 9 -5 M ${cx + w - 6} ${cy - h + 1} l 6 -7 M ${cx + 2} ${cy - h - 2} l 3 -7`} stroke="#0b0a10" strokeWidth={3.2} strokeLinecap="round" />
+          </g>
+        )}
         {/* upper lid shadow */}
         <path d={`M ${cx - w} ${cy - 2} Q ${cx} ${cy - h - 6} ${cx + w} ${cy - 2} Q ${cx} ${cy - h + 2} ${cx - w} ${cy - 2} Z`} fill="#000" opacity={0.12} />
         {eyes === 'angry' && (
@@ -336,7 +348,18 @@ export const Person: React.FC<PersonProps> = ({
   const mouthEl = () => {
     const my = headY + 26;
     const mx = turn * 1.4 + pupil * 3;
-    const ink = '#fff';
+    const ink = lips ?? '#fff';
+    if (talk) {
+      // speaking: jaw opens/closes with a quasi-random syllable rhythm
+      const a = Math.max(0, Math.sin(t * 0.85) * 0.6 + Math.sin(t * 0.37 + 1.3) * 0.4);
+      const ry = 2.5 + a * 10;
+      return (
+        <g>
+          <ellipse cx={mx} cy={my + 2 + ry * 0.3} rx={10 - a * 1.5} ry={ry} fill="#4a1424" stroke={ink} strokeWidth={lips ? 3.5 : 2.5} />
+          {a > 0.35 && <ellipse cx={mx} cy={my + 2 + ry * 0.9} rx={5} ry={ry * 0.32} fill="#ff6f7e" />}
+        </g>
+      );
+    }
     switch (mouth) {
       case 'o':
         return (
@@ -363,7 +386,7 @@ export const Person: React.FC<PersonProps> = ({
       default:
         return (
           <g>
-            <path d={`M ${mx - 11} ${my - 3} Q ${mx} ${my + 9} ${mx + 11} ${my - 3}`} stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round" />
+            <path d={`M ${mx - 11} ${my - 3} Q ${mx} ${my + 9} ${mx + 11} ${my - 3}`} stroke={ink} strokeWidth={lips ? 5.5 : 4} fill="none" strokeLinecap="round" />
             <path d={`M ${mx - 13} ${my - 5} q 2 1 3 3 M ${mx + 13} ${my - 5} q -2 1 -3 3`} stroke={ink} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.7} />
           </g>
         );
@@ -628,6 +651,40 @@ export const Person: React.FC<PersonProps> = ({
             ))}
           </g>
         );
+      case 'sandwich':
+        return (
+          <g>
+            <path d={`M ${hx2 - 22} ${hy - 6} L ${hx2 + 22} ${hy - 6} L ${hx2 + 18} ${hy - 30} Q ${hx2} ${hy - 40} ${hx2 - 18} ${hy - 30} Z`} fill="#e8c27a" />
+            <rect x={hx2 - 24} y={hy - 16} width={48} height={6} rx={3} fill="#6fbf4f" />
+            <rect x={hx2 - 22} y={hy - 12} width={44} height={5} rx={2} fill="#e0605a" />
+            <path d={`M ${hx2 - 22} ${hy - 6} L ${hx2 + 22} ${hy - 6} L ${hx2 + 20} ${hy + 2} L ${hx2 - 20} ${hy + 2} Z`} fill="#d9a85a" />
+          </g>
+        );
+      case 'can':
+        return (
+          <g>
+            <rect x={hx2 - 14} y={hy - 34} width={28} height={36} rx={4} fill="#b8bcc8" />
+            <rect x={hx2 - 14} y={hy - 26} width={28} height={20} fill="#e0342a" />
+            <text x={hx2} y={hy - 11} textAnchor="middle" fontSize={10} fontWeight={900} fill="#fff" fontFamily="Montserrat, Arial">BEANS</text>
+            <ellipse cx={hx2} cy={hy - 34} rx={14} ry={4} fill="#dfe2ea" />
+          </g>
+        );
+      case 'torch':
+        return (
+          <g>
+            <path d={`M ${hx2 + 10} ${hy - 14} L ${hx2 + 420} ${hy - 120} L ${hx2 + 420} ${hy + 90} Z`} fill="#fff4c4" opacity={0.18} />
+            <rect x={hx2 - 16} y={hy - 20} width={34} height={14} rx={4} fill="#2a2a34" transform={`rotate(-8 ${hx2} ${hy})`} />
+            <circle cx={hx2 + 18} cy={hy - 15} r={6} fill="#fff8d0" />
+          </g>
+        );
+      case 'tomato':
+        return (
+          <g>
+            <circle cx={hx2} cy={hy - 14} r={16} fill="#e0342a" />
+            <circle cx={hx2 - 5} cy={hy - 19} r={5} fill="#fff" opacity={0.35} />
+            <path d={`M ${hx2 - 8} ${hy - 30} l 8 4 l 8 -4 l -4 6 z`} fill="#4f9a3a" />
+          </g>
+        );
       default:
         return null;
     }
@@ -767,4 +824,9 @@ export const Woman: React.FC<Omit<PersonProps, 'hair' | 'dress' | 'shirt'> & { s
 
 export const Hero: React.FC<Omit<PersonProps, 'hair' | 'shirt'> & { shirt?: string }> = (p) => (
   <Person hair={p.old ? 'grey' : 'spiky'} shirt="#e0342a" hoodie={!p.old} pants={p.old ? '#3a3a48' : '#2a3350'} {...p} />
+);
+
+// Female lead: long auburn waves, lashes, lipstick, rose dress (first used in crush-thoughts)
+export const Mia: React.FC<Omit<PersonProps, 'hair' | 'shirt'> & { shirt?: string; hair?: Hair }> = (p) => (
+  <Person hair="long" hairTint="#9a3b26" shirt="#e0607e" dress lashes lips="#ff5a7a" blush phase={7} {...p} />
 );
