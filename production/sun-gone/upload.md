@@ -5,10 +5,9 @@
 2. The Sun Disappears at Noon. You Have 8 Minutes.
 3. What If You Woke Up and the Sun Was Gone?
 
-## Thumbnail
-- **A:** bright noon park on the left half, pitch-black frozen street on the right; hero in red hoodie in the middle looking up; the Sun replaced by a red dashed outline; big red timer `8:20`; text **IT'S GONE..**
-- **B:** dark frozen Earth flying through space with a speed trail, tiny glowing Iceland; text **NO SUN..**
-
+## Thumbnail (готово: `src/Thumb.tsx`, `npx remotion still src/index.ts ThumbA out/thumb/thumb_A.png`)
+- **A (основная):** кадр разрезан по диагонали прямо через лицо героя: слева солнечный полдень в парке и половина Солнца, справа та же секунда — чёрная замёрзшая ночь, иней на лице, вместо Солнца красный пунктир. Таймер **8:20** + **LEFT..**, в углу **12:00 PM**. Честно: в ролике ровно 8:20 «света в долг» после исчезновения.
+- **B (A/B-тест):** пустой пунктирный контур Солнца с «?», замёрзшая Земля улетает со следом скорости, светится только Исландия; герой показывает на пустоту; **NO SUN..**
 ## Description
 Tomorrow at 12:00 noon, the Sun disappears. For 8 minutes and 20 seconds, nothing happens. Then the lights go out.
 Minute by minute, day by day, year by year: what happens to the sky, the Moon, the power grid, food, the oceans, and to YOU. And why the last warm place on Earth might be Iceland.
