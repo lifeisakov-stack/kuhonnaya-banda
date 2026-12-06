@@ -6,7 +6,8 @@ from geroi import *
 
 FPS = 30
 SR = 24000
-AUD = "/home/claude/tts/audio"
+AUD = os.environ.get("KB_AUDIO", "/home/claude/tts/audio")  # папка с W01.wav… от ozvuchka_lokalno.py
+WORK = os.environ.get("KB_WORK", "/home/claude/work")       # куда класть кадры и mp4
 
 
 # ------------------------------------------------------------ аудио-утилиты
@@ -24,6 +25,28 @@ def load(name):
     if len(idx):
         a = a[max(0, idx[0] - 600): idx[-1] + 1200]
     return a / max(0.05, np.abs(a).max()) * 0.85
+
+
+# Обработка голосов (включается в серии: anim.FX.update(...)); старые серии не меняются.
+# rate > 1 — голос выше и быстрее (мультяшнее), < 1 — ниже и медленнее (солиднее).
+FX = {}
+FX_DEFAULT = {"kipish": 1.07, "tosha": 1.03, "puzya": 1.06, "palych": 0.95, "kapa": 1.0}
+
+
+def voice_fx(a, who):
+    if who not in FX:
+        return a
+    import scipy.signal as ss
+    rate = FX[who]
+    if abs(rate - 1) > 1e-3:
+        up, down = 1000, int(round(1000 * rate))
+        a = ss.resample_poly(a, up, down).astype(np.float32)
+    b, c = ss.butter(2, 90 / (SR / 2), "high")          # убрать гул
+    a = ss.lfilter(b, c, a)
+    b, c = ss.butter(2, [2500 / (SR / 2), 5000 / (SR / 2)], "band")
+    a = a + 0.35 * ss.lfilter(b, c, a)                    # «присутствие» — голос ближе и разборчивее
+    a = np.tanh(a / max(1e-6, np.abs(a).max()) * 1.8) / np.tanh(1.8)  # мягкая компрессия: тихие слоги громче
+    return (a * 0.85).astype(np.float32)
 
 
 def rms_track(a):
@@ -90,14 +113,108 @@ def whoosh(dur=0.35):
     return s.astype(np.float32)
 
 
+# ------------------------------------------------------------ музыка (сочиняется кодом)
+NOTE = lambda n: 440.0 * 2 ** ((n - 69) / 12)
+
+
+def _pluck(f, dur, vol, bright=3.0):
+    t = np.arange(int(SR * dur)) / SR
+    w = sum(np.sin(2 * np.pi * f * k * t) / k ** bright for k in (1, 2, 3, 4))
+    return (w * np.exp(-t * 7) * vol).astype(np.float32)
+
+
+def _harp(f, dur, vol):
+    t = np.arange(int(SR * dur)) / SR
+    w = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) + 0.1 * np.sin(2 * np.pi * 3 * f * t)
+    return (w * np.exp(-t * 2.2) * np.minimum(1, t / 0.005) * vol).astype(np.float32)
+
+
+def _pad(fs, dur, vol):
+    t = np.arange(int(SR * dur)) / SR
+    w = sum(np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 5 * t)) for f in fs) / len(fs)
+    env = np.minimum(1, np.minimum(t / 0.4, (dur - t) / 0.4))
+    return (w * env * vol).astype(np.float32)
+
+
+def _kick(vol=0.5):
+    t = np.arange(int(SR * 0.25)) / SR
+    return (np.sin(2 * np.pi * (50 + 90 * np.exp(-t * 30)) * t) * np.exp(-t * 14) * vol).astype(np.float32)
+
+
+def _hat(vol=0.08):
+    n = int(SR * 0.05)
+    return (np.random.RandomState(7).randn(n) * np.exp(-np.linspace(0, 9, n)) * vol).astype(np.float32)
+
+
+def music_track(total, sections, bpm=112):
+    """sections: [(t0, t1, style)]. play — озорные щипки + бочка; romance — арфа и пэд; drama — тремоло и литавры."""
+    out = np.zeros(int(SR * (total + 2)), np.float32)
+    beat = 60 / bpm
+    PLAY = [(60, [64, 67, 72]), (57, [64, 69, 72]), (53, [65, 69, 72]), (55, [62, 67, 71])]   # C Am F G
+    ROM = [(53, [64, 69, 72, 76]), (52, [62, 67, 71, 74]), (50, [60, 65, 69, 72]), (48, [59, 64, 67, 71])]  # Fmaj7 Em7 Dm7 Cmaj7
+
+    def put(clip, t):
+        i = int(t * SR)
+        if 0 <= i < len(out):
+            out[i:i + len(clip)] += clip[:len(out) - i]
+    for (t0, t1, style) in sections:
+        t = t0
+        k = 0
+        while t < t1 - 0.05:
+            if style == "play":
+                bass, ch = PLAY[(k // 8) % 4]
+                if k % 2 == 0:
+                    put(_pluck(NOTE(bass - 12 + (7 if k % 4 == 2 else 0)), beat, 0.16, 1.5), t)
+                    put(_kick(0.35), t)
+                else:
+                    for j, n in enumerate(ch):
+                        put(_pluck(NOTE(n), beat * 0.6, 0.05), t + j * 0.012)
+                put(_hat(0.05), t + beat / 2)
+                t += beat
+            elif style == "romance":
+                bass, ch = ROM[(k // 8) % 4]
+                if k % 8 == 0:
+                    put(_pad([NOTE(n) for n in ch], min(beat * 8, t1 - t), 0.05), t)
+                    put(_harp(NOTE(bass - 12), beat * 4, 0.14), t)
+                arp = ch + [ch[1] + 12]
+                put(_harp(NOTE(arp[k % len(arp)] + 12), beat * 2, 0.05), t)
+                t += beat / 2
+            elif style == "drama":
+                if k % 8 == 0:
+                    put(_kick(0.6), t)
+                    tt = np.arange(int(SR * min(beat * 4, t1 - t))) / SR
+                    trem = (0.5 + 0.5 * np.sin(2 * np.pi * 12 * tt)) * np.minimum(1, tt / 0.3)
+                    put((sum(np.sin(2 * np.pi * NOTE(n) * tt) for n in (38, 45, 50)) / 3 * trem * 0.12).astype(np.float32), t)
+                t += beat / 2
+            else:
+                break
+            k += 1
+        # мягкое затухание в конце секции
+        a, b = int(max(t0, t1 - 0.15) * SR), int(t1 * SR)
+        if style != "none" and b > a:
+            out[a:b] *= np.linspace(1, 0, b - a)
+            out[b:b + int(SR * 1.5)] *= 0  # хвосты не залезают в следующую секцию
+    return out
+
+
+def duck(music, voice, depth=0.65):
+    """приглушить музыку под речью"""
+    env = np.abs(voice)
+    k = int(SR * 0.12)
+    env = np.convolve(env, np.ones(k) / k, mode="same")
+    env = np.minimum(1, env / max(1e-6, np.percentile(env[env > 1e-4], 90) if np.any(env > 1e-4) else 1))
+    return music[:len(voice)] * (1 - depth * env)
+
+
 # ------------------------------------------------------------ движок
 class Shot:
-    def __init__(self, build, line=None, who=None, text=None, hi_words=None, dur=None, sfx=(), lead=0.15, tail=0.4, sub_pos="top", sub_text=None):
+    def __init__(self, build, line=None, who=None, text=None, hi_words=None, dur=None, sfx=(), lead=0.15, tail=0.4, sub_pos="top", sub_text=None, music=None):
         self.build, self.line, self.who, self.text = build, line, who, text
         self.sfx, self.lead, self.tail, self.sub_pos = list(sfx), lead, tail, sub_pos
         self.sub_text = sub_text  # (text, word, who) для немой реплики
+        self.music = music        # стиль музыки с этого кадра: play | romance | drama | none (None — как раньше)
         if line:
-            self.a = load(line)
+            self.a = voice_fx(load(line), who)
             self.rms = rms_track(self.a)
             self.speech = len(self.a) / SR
             self.dur = dur or (lead + self.speech + tail)
@@ -118,19 +235,30 @@ def word_times(text, start, speech):
 
 
 def build_episode(name, shots, end_text, end_hi, end_build):
-    outdir = f"/home/claude/work/render/{name}"
+    outdir = f"{WORK}/render/{name}"
     if os.path.exists(outdir):
         shutil.rmtree(outdir)
     os.makedirs(outdir + "/png")
     shots = shots + [Shot(end_build, dur=3.6, sfx=[(0.0, pop(700))])]
     total = sum(s.dur for s in shots)
     audio = np.zeros(int(SR * (total + 0.5)), np.float32)
+    voice = np.zeros_like(audio)
+    sections, cur, cur_t, tt = [], None, 0.0, 0.0
+    for sh in shots:
+        if sh.music is not None and sh.music != cur:
+            if cur:
+                sections.append((cur_t, tt, cur))
+            cur, cur_t = sh.music, tt
+        tt += sh.dur
+    if cur:
+        sections.append((cur_t, total, cur))
     frames_svg = []
     t0 = 0.0
     for si, sh in enumerate(shots):
         if sh.line:
             st = int((t0 + sh.lead) * SR)
             audio[st: st + len(sh.a)] += sh.a
+            voice[st: st + len(sh.a)] += sh.a
         for (off, clip) in sh.sfx:
             st = int((t0 + off) * SR)
             audio[st: st + len(clip)] += clip[: max(0, len(audio) - st)]
@@ -173,15 +301,19 @@ def build_episode(name, shots, end_text, end_hi, end_build):
             open(f"{outdir}/png/u{uniq[h]:05d}.svg", "w").write(s)
         order.append(uniq[h])
     print(name, "frames", len(order), "unique", len(uniq), flush=True)
-    subprocess.run(f"ls {outdir}/png/*.svg | xargs -P 2 -I{{}} sh -c 'rsvg-convert -w {W} -h {H} \"{{}}\" -o \"${{0%.svg}}.png\"' {{}}", shell=True, check=True)
+    subprocess.run(f"ls {outdir}/png/*.svg | xargs -P 4 -I{{}} sh -c 'rsvg-convert -w {W} -h {H} \"{{}}\" -o \"${{0%.svg}}.png\"' {{}}", shell=True, check=True)
     lst = open(f"{outdir}/list.txt", "w")
     for i in order:
         lst.write(f"file 'png/u{i:05d}.png'\nduration {1/FPS:.6f}\n")
     lst.write(f"file 'png/u{order[-1]:05d}.png'\n")
     lst.close()
-    audio = np.clip(audio[: int(SR * total)], -1, 1)
+    if sections:
+        audio += duck(music_track(total + 0.5, sections), voice) * 0.8
+    audio = audio[: int(SR * total)]
+    audio = audio / max(1.0, np.abs(audio).max() / 0.95)
+    audio = np.clip(audio, -1, 1)
     sf.write(f"{outdir}/audio.wav", audio, SR)
-    out = f"/home/claude/work/{name}.mp4"
+    out = f"{WORK}/{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{outdir}/list.txt", "-i", f"{outdir}/audio.wav",
                     "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", out], check=True)
