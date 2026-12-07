@@ -12,5 +12,8 @@
 - Серия «Тайный Санта» (`episodes.py santa`) — ночная кухня с гирляндой, снег в окне; новогодние `garland`, `gift`, `ribbon_bow`, `santa_hat` в `geroi.py`.
 - Серия «Пароль от Wi-Fi» (`episodes.py wifi`, 04.12.2026) — пример немого кадра с экраном телефона и двойного поворота в финале.
 
-Запуск на чистом сервере: `apt-get install -y librsvg2-bin fonts-open-sans && pip install soundfile scipy pillow numpy`.
+- Серия «Новенькая 2» (`episodes.py novenkaya2`, 07.12.2026) — Капа выбирает Пузю; в `geroi.py`: `puzya(milk=…)`, `toast_heart`, `bubble_heart`, `rain_cloud`, `big_cup`.
+
+Запуск на чистом сервере: `apt-get update && apt-get install -y librsvg2-bin fonts-open-sans && pip install soundfile scipy pillow numpy`.
+Озвучка на CPU: `pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts openai-whisper` — версии torch и torchaudio должны совпадать, иначе qwen_tts падает на `_torchaudio.so`. 14 реплик ≈ 3 мин на 4 ядрах.
 Пути к озвучке и рабочей папке — переменные `KB_AUDIO` и `KB_WORK` (по умолчанию /home/claude/...).

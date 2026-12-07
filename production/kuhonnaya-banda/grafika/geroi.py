@@ -5,7 +5,9 @@ W, H = 1080, 1920
 OUT = "#1e1e1e"
 LW = 10
 SUBFONT = "Open Sans"
-SUBFONT_FILE = "/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf"
+SUBFONT_FILE = next((f for f in ("/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf",
+                                  "/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf")  # apt: fonts-open-sans
+                     if __import__("os").path.exists(f)), "/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf")
 import os as _os
 if not _os.path.exists(SUBFONT_FILE):  # на чистом сервере: apt install fonts-open-sans
     SUBFONT_FILE = next((p for p in ("/usr/share/fonts/truetype/open-sans/OpenSans-Bold.ttf",
@@ -190,7 +192,7 @@ def sparkle(x, y, r):
     return f'<polygon points="{" ".join(pts)}" fill="#FFF3A0" stroke="{OUT}" stroke-width="5" stroke-linejoin="round"/>'
 
 
-def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True):
+def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True, milk=0.0):
     """Губка-брусок: жёлтая пористая часть, зелёный абразивный слой с зигзагом, боковая грань, пена сверху."""
     g = f'<g transform="translate({cx},{base+dy}) scale({s})">'
     L, R, D = -120, 120, 40       # перед: x от L до R; глубина D
@@ -214,7 +216,14 @@ def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True):
     if bubbles:
         for (bx, by, br) in ((-80, -205, 26), (-38, -222, 34), (2, -238, 22), (8, -200, 26), (62, -215, 30), (100, -200, 20)):
             g += f'<circle cx="{bx}" cy="{by}" r="{br}" fill="#fff" stroke="#7FB2DB" stroke-width="7"/>'
-    g += face(0, -60, 22, 40, ex, "#F4D154", mw=50, mdy=40, blush_dx=70)
+    if milk > 0:  # Пузя впитала молоко: белая, с подтёками и лужицей (серия «Новенькая 2»)
+        g += f'<rect x="{L}" y="{yg}" width="{R-L}" height="{-yg}" fill="#FFFFFF" opacity="{0.7*milk:.2f}"/>'
+        g += f'<path d="M{R},{yg} L{R+D},{yg-D} L{R+D},{-D} L{R},0 Z" fill="#FFFFFF" opacity="{0.6*milk:.2f}"/>'
+        for (dx, ln) in ((-90, 40), (-30, 62), (40, 34), (95, 55)):
+            g += (f'<path d="M{dx-11},-8 L{dx-11},{ln*milk-8:.0f} Q{dx},{ln*milk+12:.0f} {dx+11},{ln*milk-8:.0f} L{dx+11},-8 Z" '
+                  f'fill="#fff" stroke="#9FB8C8" stroke-width="4" opacity="{milk:.2f}"/>')
+        g += f'<ellipse cx="10" cy="8" rx="{170*milk:.0f}" ry="{20*milk:.0f}" fill="#fff" stroke="#9FB8C8" stroke-width="5" opacity="{milk:.2f}"/>'
+    g += face(0, -60, 22, 40, ex, "#F4D154" if milk < 0.5 else "#FBF3D9", mw=50, mdy=40, blush_dx=70)
     g += '</g>'
     return g
 
@@ -588,3 +597,45 @@ def float_hearts(x, y, t, n=3, spread=90, seed=0):
         sc = (0.6 + 0.35 * math.sin(math.pi * ph)) * (1 - ph * 0.3)
         s += f'<g opacity="{max(0, 1 - ph):.2f}">' + heart(hx, hy, sc) + '</g>'
     return s
+
+
+# ------------------------------------------------------------ серия «Новенькая 2»: тост-сердечко, пузыри-сердечки, тучка, латте
+def toast_heart(x, y, w=110, h=150, rot=0):
+    """Тост с выжженным сердечком; (x, y) — центр."""
+    g = f'<g transform="translate({x},{y}) rotate({rot})">' + toast_slice(-w / 2, -h / 2, w, h)
+    g += f'<path transform="translate(0,{h*0.12:.0f}) scale({w/150:.2f})" d="M0,30 C-60,-10 -40,-60 0,-30 C40,-60 60,-10 0,30 Z" fill="#7A4524" opacity="0.9"/>'
+    return g + '</g>'
+
+
+def bubble_heart(x, y, s=1.0):
+    return (f'<g transform="translate({x:.0f},{y:.0f}) scale({s:.2f})">'
+            f'<path d="M0,30 C-60,-10 -40,-60 0,-30 C40,-60 60,-10 0,30 Z" fill="#E8F6FF" fill-opacity="0.55" stroke="#7FB2DB" stroke-width="6"/>'
+            f'<path d="M-30,-22 Q-34,-36 -20,-40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>')
+
+
+def rain_cloud(x, y, t, w=260):
+    """Грустная тучка с дождиком над головой."""
+    g = ""
+    for i in range(6):
+        dx = -w * 0.35 + i * w * 0.14
+        ph = (t * 1.6 + i * 0.37) % 1
+        g += f'<line x1="{x+dx:.0f}" y1="{y+40+ph*170:.0f}" x2="{x+dx-6:.0f}" y2="{y+70+ph*170:.0f}" stroke="#6FA8DC" stroke-width="8" stroke-linecap="round" opacity="{1-ph:.2f}"/>'
+    g += (f'<path d="M{x-w/2},{y+40} Q{x-w/2-30},{y} {x-w/2+20},{y-20} Q{x-w/4},{y-80} {x},{y-50} Q{x+w/4},{y-90} {x+w/2-10},{y-25} '
+          f'Q{x+w/2+40},{y+5} {x+w/2},{y+40} Z" fill="#8E9AA6" stroke="{OUT}" stroke-width="{LW*0.8}" stroke-linejoin="round"/>')
+    return g
+
+
+def big_cup(cx, cy, s=1.0, fill=0.0, art=0.0):
+    """Крупная чашка Капы: fill 0..1 — уровень кофе с пенкой, art 0..1 — проявляется латте-сердечко."""
+    g = f'<g transform="translate({cx},{cy}) scale({s})">'
+    g += f'<ellipse cx="0" cy="250" rx="330" ry="50" fill="#fff" stroke="{OUT}" stroke-width="{LW}"/>'
+    g += f'<path d="M260,-20 q150,0 130,130 q-20,100 -170,80" fill="none" stroke="{OUT}" stroke-width="56"/>'
+    g += f'<path d="M260,-20 q150,0 130,130 q-20,100 -170,80" fill="none" stroke="#fff" stroke-width="34"/>'
+    g += f'<path d="M-270,-80 L270,-80 L230,200 Q222,232 190,232 L-190,232 Q-222,232 -230,200 Z" fill="#fff" stroke="{OUT}" stroke-width="{LW}" stroke-linejoin="round"/>'
+    g += f'<ellipse cx="0" cy="-80" rx="270" ry="58" fill="#5D3A22" stroke="{OUT}" stroke-width="{LW}"/>'
+    if fill > 0:
+        g += f'<ellipse cx="0" cy="-80" rx="{250*min(1, fill*1.3):.0f}" ry="{50*min(1, fill*1.3):.0f}" fill="#C89F74"/>'
+    if art > 0:
+        g += f'<path transform="translate(0,-82) scale({1.6*art:.2f},{0.55*art:.2f})" d="M0,30 C-60,-10 -40,-60 0,-30 C40,-60 60,-10 0,30 Z" fill="#fff" stroke="#C9A27E" stroke-width="4"/>'
+    g += f'<path transform="translate(0,90) scale(1.4)" d="M0,30 C-60,-10 -40,-60 0,-30 C40,-60 60,-10 0,30 Z" fill="#E8344E" stroke="{OUT}" stroke-width="5"/>'
+    return g + '</g>'
