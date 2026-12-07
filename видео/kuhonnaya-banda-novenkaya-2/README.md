@@ -7,7 +7,7 @@
 - **Сценарий:** `scripts/2026-12-07-kuhonnaya-banda-novenkaya-2.md` (script-critic 4,9)
 - **Пересобрать** (из `production/kuhonnaya-banda/`):
   `SEED=7 python3 ozvuchka_lokalno.py novenkaya2_lines.json /tmp/kb/a7 && cd grafika && KB_AUDIO=/tmp/kb/a7 KB_WORK=/tmp/kb/work python3 episodes.py novenkaya2`
-  (все дубли — SEED 7; SEED 21 тоже чистый, но в J07 хуже «Палыч»)
+  (все дубли — SEED 7; SEED 21 тоже чистый, но в J07 хуже «Палыч»). J14 в json записан фонетически — «Дабро пажаловать»: с обычным написанием TTS говорил «ПОжаловать»; субтитры при этом остаются «Добро пожаловать».
 
 ## Для публикации
 **Название:** Она выбрала… ЕЁ?! 😱 Новенькая, часть 2
