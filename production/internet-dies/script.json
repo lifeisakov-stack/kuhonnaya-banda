@@ -1,0 +1,401 @@
+[
+ {
+  "id": "s01",
+  "text": "At three twelve in the morning, six billion people lose the internet. All of them. At the exact same second.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.05
+   ]
+  ]
+ },
+ {
+  "id": "s02",
+  "text": "You're one of them. And you're fast asleep.",
+  "mood": "quiet"
+ },
+ {
+  "id": "s03",
+  "text": "By lunch, a crumpled twenty dollar bill will be worth more than your credit card.",
+  "sfx": [
+   [
+    "chime",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "text": "By day four, the most important man on your street will be a seventy one year old named Frank, with a radio in his garage.",
+  "sfx": [
+   [
+    "scratch",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s05",
+  "text": "And on day thirty eight, you'll get one text message that makes an entire street laugh until they cry.",
+  "mood": "tense"
+ },
+ {
+  "id": "s06",
+  "text": "So what would actually happen if the internet died tomorrow? Let's play it out. Hour by hour.",
+  "extra": 0.6,
+  "sfx": [
+   [
+    "rise",
+    0.4
+   ]
+  ]
+ },
+ {
+  "id": "s07",
+  "text": "Seven A M. Your alarm goes off. That still works, because the clock on your phone doesn't need the internet.",
+  "sfx": [
+   [
+    "chime",
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "s08",
+  "text": "You open your messages. Nothing. You refresh. Nothing. So you restart your phone, which, let's be honest, is what you always do."
+ },
+ {
+  "id": "s09",
+  "text": "No Wi-Fi. No 5G. You try to call your mom, and the call won't even connect, because modern phone networks run on internet technology too."
+ },
+ {
+  "id": "s10",
+  "text": "And here's what you don't know yet. It's not your router. It's not your street. It's every country on Earth, at once.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "text": "How is that even possible? Well, it already happened once. Just to one company."
+ },
+ {
+  "id": "s12",
+  "text": "October twenty twenty one. Facebook, Instagram and WhatsApp vanished for about six hours. One routine command erased the directions that told the rest of the internet how to find them."
+ },
+ {
+  "id": "s13",
+  "text": "It got so bad that, according to the New York Times, some employees couldn't even get into their own buildings. Their badges needed the network that had just disappeared.",
+  "sfx": [
+   [
+    "knock",
+    0.55
+   ]
+  ]
+ },
+ {
+  "id": "s14",
+  "text": "Now imagine that same mistake, but for the whole internet. Every road still exists. The map is just gone.",
+  "mood": "tense"
+ },
+ {
+  "id": "s15",
+  "text": "Eight A M. You step outside, and your whole street is doing the exact same thing. Holding their phones up to the sky. As if that has ever helped."
+ },
+ {
+  "id": "s16",
+  "text": "You need coffee. The cafe is open. But the card machine just says: connection error.",
+  "sfx": [
+   [
+    "chime",
+    0.7
+   ]
+  ]
+ },
+ {
+  "id": "s17",
+  "text": "Card payments need the internet to check that your money is real. So the owner shrugs. Cash only."
+ },
+ {
+  "id": "s18",
+  "text": "Cash? You check your wallet. Two dollars, a gym card, and a receipt from twenty nineteen.",
+  "seed": 2
+ },
+ {
+  "id": "s19",
+  "text": "The A T M across the street says out of service. And there's still a line of forty people in front of it."
+ },
+ {
+  "id": "s20",
+  "text": "Welcome to rule number one of a world without internet. Whoever has paper money is suddenly rich.",
+  "sfx": [
+   [
+    "chime",
+    0.4
+   ]
+  ]
+ },
+ {
+  "id": "s21",
+  "text": "Noon. The traffic lights still work, they run on timers. But your map app doesn't."
+ },
+ {
+  "id": "s22",
+  "text": "Your G P S still knows exactly where you are, because it listens to satellites, not the internet. So you get a little blue dot, on a completely empty grey screen."
+ },
+ {
+  "id": "s23",
+  "text": "Delivery drivers sit in their trucks, staring at that blue dot, with no idea where they're supposed to go."
+ },
+ {
+  "id": "s24",
+  "text": "At the airport, everything stops. Bookings, check in, flight plans. It's all online."
+ },
+ {
+  "id": "s25",
+  "text": "We know how fast this goes. In July twenty twenty four, one bad software update crashed about eight and a half million Windows computers. Airlines grounded flights. Hospitals postponed surgeries.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.5
+   ]
+  ]
+ },
+ {
+  "id": "s26",
+  "text": "That was one company. On one morning. This is everything. And it doesn't come back by dinner."
+ },
+ {
+  "id": "s27",
+  "text": "By evening, something strange happens. People start knocking on doors. Not for help. Just to ask: do you know anything?",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "knock",
+    0.3
+   ]
+  ]
+ },
+ {
+  "id": "s28",
+  "text": "You've lived here for three years, and you've never once talked to the woman next door. Her name is Maya. She's a nurse. Her hospital is back on paper charts."
+ },
+ {
+  "id": "s29",
+  "text": "And for the first time in your life, you go to bed with absolutely no idea what is happening in the world.",
+  "mood": "quiet",
+  "extra": 0.5
+ },
+ {
+  "id": "s30",
+  "text": "Day two. The power is still on. And the old radio in your kitchen just became the most important thing you own.",
+  "sfx": [
+   [
+    "scratch",
+    0.5
+   ]
+  ],
+  "seed": 2
+ },
+ {
+  "id": "s31",
+  "text": "A local station repeats one message every hour. This is a global network failure. Stay calm. Engineers are working on it."
+ },
+ {
+  "id": "s32",
+  "text": "And they are. By driving. To rebuild the map, people have to physically go to data centers and reset machines by hand. In twenty twenty one, Facebook had to send engineers to its servers in person. Now multiply that by the entire planet."
+ },
+ {
+  "id": "s33",
+  "text": "Day three. The supermarket is getting thin. Most stores only keep a few days of stock on hand, and every new order is sent online.",
+  "mood": "tense"
+ },
+ {
+  "id": "s34",
+  "text": "So trucks wait at warehouses with no orders, and stores wait for trucks they can't call. Everyone is ready. Nobody can talk."
+ },
+ {
+  "id": "s35",
+  "text": "People don't riot. Mostly they just panic buy weird stuff. The guy in front of you is carrying eleven bags of rice and one birthday cake."
+ },
+ {
+  "id": "s36",
+  "text": "Day four. You hear a strange noise from the garage across the street. Beeping. Crackling. A voice from very, very far away.",
+  "mood": "quiet",
+  "sfx": [
+   [
+    "scratch",
+    0.4
+   ]
+  ]
+ },
+ {
+  "id": "s37",
+  "text": "That's Frank. Seventy one. Retired electrician. The guy everybody thought was a little weird because of the giant antenna on his roof.",
+  "seed": 2
+ },
+ {
+  "id": "s38",
+  "text": "Ham radio, kid. No internet, no cell towers. The signal just bounces off the sky.",
+  "spk": "ryan",
+  "ins": "Speak as a warm, gravelly seventy year old man, amused and proud, slow and relaxed, like a grandpa telling a secret.",
+  "extra": 0.3
+ },
+ {
+  "id": "s39",
+  "text": "And he's right. Shortwave radio can bounce off a layer high in the atmosphere called the ionosphere, and cross entire oceans. There are over seven hundred thousand licensed ham operators in the U S alone."
+ },
+ {
+  "id": "s40",
+  "text": "Frank is talking to a man in Ohio, a woman in Chile, and a kid in Japan. Right now, he is more connected than you have ever been with full bars of 5G."
+ },
+ {
+  "id": "s41",
+  "text": "By sunset there's a line outside his garage. People hand him little paper notes. Tell my daughter in Denver I'm okay.",
+  "mood": "quiet"
+ },
+ {
+  "id": "s42",
+  "text": "Quick question, and be honest in the comments. If this happened tomorrow, who on your street would be your Frank? And subscribe, because this is about to get weird.",
+  "sfx": [
+   [
+    "chime",
+    0.6
+   ]
+  ]
+ },
+ {
+  "id": "s43",
+  "text": "Week one. Your street starts to change. Maya makes a list on a clipboard. Who has medicine. Who has a car. Who has kids."
+ },
+ {
+  "id": "s44",
+  "text": "The guy from the third floor who never says hello? Turns out he bakes bread. Really, really good bread.",
+  "seed": 2
+ },
+ {
+  "id": "s45",
+  "text": "Nobody is scrolling. Nobody is streaming. So in the evenings, people just sit outside, and talk.",
+  "mood": "quiet"
+ },
+ {
+  "id": "s46",
+  "text": "Your screen time used to be seven hours a day. Now it's zero. And the weirdest part? You're sleeping better than you have in years.",
+  "mood": "quiet"
+ },
+ {
+  "id": "s47",
+  "text": "But don't get romantic about it. Week two is hard.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.2
+   ]
+  ]
+ },
+ {
+  "id": "s48",
+  "text": "Pharmacies struggle to check prescriptions. Paychecks don't arrive, because payroll runs online. A lot of shops just lock the doors and wait.",
+  "mood": "tense"
+ },
+ {
+  "id": "s49",
+  "text": "Your city starts printing a newspaper again. One page, handed out for free on street corners, like it's nineteen twenty five."
+ },
+ {
+  "id": "s50",
+  "text": "Week three. Bit by bit, the map gets rebuilt. First the banks. Then the hospitals. Then the airports.",
+  "sfx": [
+   [
+    "chime",
+    0.3
+   ],
+   [
+    "chime",
+    0.6
+   ],
+   [
+    "chime",
+    0.85
+   ]
+  ]
+ },
+ {
+  "id": "s51",
+  "text": "You walk past the A T M and it works. People actually clap."
+ },
+ {
+  "id": "s52",
+  "text": "But your phone? Still nothing. The ordinary internet, your internet, is last in line."
+ },
+ {
+  "id": "s53",
+  "text": "If that sounds too slow to be real, it isn't. In January twenty twenty two, an underwater volcano near Tonga tore apart the cable that connected the whole country to the internet.",
+  "mood": "tense",
+  "sfx": [
+   [
+    "rise",
+    0.4
+   ]
+  ]
+ },
+ {
+  "id": "s54",
+  "text": "A repair ship needed ten days just to get there. Tonga stayed offline for thirty eight days."
+ },
+ {
+  "id": "s55",
+  "text": "And on day thirty eight, so do you.",
+  "mood": "tense",
+  "extra": 0.4
+ },
+ {
+  "id": "s56",
+  "text": "You're sitting on Frank's porch, eating bread from the third floor, when every pocket on the street buzzes at the same time.",
+  "sfx": [
+   [
+    "chime",
+    0.75
+   ]
+  ]
+ },
+ {
+  "id": "s57",
+  "text": "Thirty eight days of notifications, all at once. Two hundred emails. A group chat with nine hundred messages. Your phone gets hot in your hand."
+ },
+ {
+  "id": "s58",
+  "text": "And right at the top is the very first text. Sent at three twelve A M on day one, the second everything went dark. It's from your phone company."
+ },
+ {
+  "id": "s59",
+  "text": "We are aware of minor service disruptions. We apologize for any inconvenience.",
+  "spk": "ryan",
+  "ins": "Speak in a flat, cheerful, robotic customer service voice, completely calm, like an automated announcement.",
+  "extra": 0.6
+ },
+ {
+  "id": "s60",
+  "text": "The whole porch explodes. Frank laughs so hard he cries. And then, one by one, people look down at their glowing screens, and the street goes quiet again.",
+  "mood": "quiet"
+ },
+ {
+  "id": "s61",
+  "text": "You look at your phone. Then at Frank. And you put it back in your pocket.",
+  "mood": "quiet",
+  "extra": 0.4
+ },
+ {
+  "id": "s62",
+  "text": "Tomorrow morning, you'll wake up and reach for your phone. It'll work. It always does. But now you know how thin the wire is. So maybe learn your neighbor's name, while it's still optional.",
+  "mood": "quiet",
+  "extra": 1.5
+ }
+]

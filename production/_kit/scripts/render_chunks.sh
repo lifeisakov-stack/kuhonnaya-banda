@@ -1,5 +1,6 @@
 #!/bin/bash
-# chunked render (resumable): bash scripts/render_chunks.sh  -> out/video_raw.mp4
+# chunked render (resumable): bash scripts/render_chunks.sh  -> out/video_raw.mp4 + out/video_720p.mp4
+# SCALE=0.6667 renders straight to 1280x720 (~2x faster; the 720p file is then just a re-encode)
 set -e
 TOTAL=$(node -e "const t=require('./src/timings.json');const E=Object.fromEntries(require('./script.json').map(x=>[x.id,x.extra||0]));console.log(t.reduce((a,x)=>a+Math.ceil((x.dur+.35+(E[x.id]||0))*30)+4,0))")
 STEP=400
@@ -10,7 +11,7 @@ for ((s=0; s<TOTAL; s+=STEP)); do
   echo "file '$(basename $f)'" >> out/chunks/list.txt
   [ -s $f ] && continue
   for try in 1 2 3; do
-    npx remotion render out/bundle Main $f --frames=$s-$e --browser-executable=/opt/pw-browsers/chromium --concurrency=3 --timeout=180000 --crf=18 --muted --log=error && break
+    npx remotion render out/bundle Main $f --frames=$s-$e --browser-executable=/opt/pw-browsers/chromium --concurrency=3 --timeout=180000 --crf=18 --scale=${SCALE:-1} --muted --log=error && break
     rm -f $f
   done
   echo "chunk $s-$e done"

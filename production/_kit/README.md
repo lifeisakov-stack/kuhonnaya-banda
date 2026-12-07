@@ -12,11 +12,12 @@ bash production/_kit/new_video.sh <slug>      # → production/<slug>/ c уст�
 | `src/lib/Person.tsx` | Риг персонажа: `Person`, `Hero` (красное худи, «ёжик»), `Woman` (по `seed`: причёска, цвет, платье или брюки). Ноги на IK с коленями и ботинками; руки из двух частей с рукавами и кистями; худи, платье, халат, каска, кепка, корона, шарф; глаза с радужкой и плавным морганием, брови, нос, 6 ртов; дыхание, наклон головы. Позы рук: `down up wave hold cheer point forward bat hips run`; предметы: `cup coffee phone clipboard`; `walk`, `run`, `facing`, `look`, `old`, `skin` (статуя). |
 | `src/lib/InBed.tsx` | Человек лежит в кровати: голова на подушке, одеяло по форме тела и «дышит», рука поверх, Z-Z-Z. `eyes="closed" \| "normal" \| "wide"`. |
 | `src/lib/World.tsx` | `Sky` (облака плывут, звёзды мерцают), `Cloud`, `Moon`, `Sun`, `Buildings`, `Ground`, `Road` (бегущая разметка), `Car` (`truck`, колёса крутятся по x), `StreetLamp`, `Room`, `Window`, `Bed`, `Door`, `Table`, `Plant`, `Palm`, `Lamp`, `TV`, `Plane`, `Globe`, `Spot`; HUD: `Badge`, `BigText`, `Counter` (не уезжают при наезде камеры). |
+| `src/lib/Tech.tsx` | Гаджеты (из «Internet Dies»): `BigPhone` (телефон крупно в руке, экран — children), `StatusBar`, `WifiIcon`/`Bars` (с `off`), `Spinner`, `Notif`, `Bubble`, `CardTerminal`, `ATM`, `Radio` (`ham`), `Antenna`, `ServerRack`, `Shelves` (`fill` 0..1), `NetMap` (`alive` 0..1 — сеть гаснет/оживает), `Banknote`, `CreditCard`, `Wallet`, `Coin`, `Sign`, `Newspaper`, `Note`, `BlueDot`, `Speech` (облачко реплики, строки через `|`), `TypeLine` (печатающийся текст). |
 | `src/lib/Crowd.tsx` | Толпа из `Woman` в несколько рядов с глубиной. |
 | `src/camera.ts` | Камера на сцену `[t, cx, cy, zoom, 'c'?]`, `cu()`/`ms()` для крупных/средних планов, переходы `whip/zoom/flash/cut`, тряска, леттербокс, цветокор `GRADE`. |
 | `src/Video.tsx` | Сборка: сцены по `timings.json`, переходы, пост (цветокор, блик, пыль, виньетка, зерно), озвучка, музыка и SFX. |
 | `src/CharSheet.tsx` | Лист персонажей для проверки дизайна одним кадром. |
-| `script.json` | Реплики: `id`, `text`; опционально `extra` (доп. секунды сцены), `mood` (`calm`/`tense`/`quiet`), `sfx` (`[["knock"\|"scratch"\|"rise"\|"wind"\|"chime"\|"heli", доля_сцены]]`), `ins`/`seed` для TTS. |
+| `script.json` | Реплики: `id`, `text`; опционально `spk` (второй голос для реплики персонажа, напр. `ryan` + `ins` «old man»), `extra` (доп. секунды сцены), `mood` (`calm`/`tense`/`quiet`), `sfx` (`[["knock"\|"scratch"\|"rise"\|"wind"\|"chime"\|"heli", доля_сцены]]`), `ins`/`seed` для TTS. |
 
 ## Конвейер (команды из папки проекта)
 ```bash
@@ -25,7 +26,7 @@ python3 scripts/verify_asr.py                            # Whisper сверяе�
 python3 scripts/timings.py && node scripts/export_cuts.mjs && python3 scripts/music.py
 node scripts/stills_multi.mjs 0.15,0.5,0.85              # QA-кадры всех сцен → stills/
 npx remotion still src/index.ts CharSheet stills/cs.png  # лист персонажей
-nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4 + out/video_720p.mp4 (для телефона)
+SCALE=0.6667 nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → сразу 1280×720 (вдвое быстрее), + out/video_720p.mp4
 ```
 Установка TTS в новой сессии: `pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts soundfile faster-whisper`, затем `pip install --force-reinstall --no-deps torchaudio --index-url https://download.pytorch.org/whl/cpu`.
 
@@ -40,3 +41,9 @@ nohup bash scripts/render_chunks.sh > render.log 2>&1 &  # → out/video_raw.mp4
 8. Пока идёт TTS, не гонять стиллы и рендер: они делят 4 CPU.
 
 Полный пример проекта на этом наборе — `production/last-man/`.
+
+## Уроки «Internet Dies» (07.12.2026)
+- Облачко `Speech` над головой на крупном плане `cu()` уходит за верх кадра: для сцен с репликой брать zoom ≤ 2.2 и центр ~на 150 px выше головы.
+- `LETTERBOX` закрывает плашки `Badge` на y≈110 — леттербокс только в сценах без верхних плашек.
+- Предметы на «столе» перед персонажами ставить ниже линии плеч (y ног − 100·scale), иначе закрывают лицо.
+- QA-кадры можно гонять и во время TTS (50 с на 62 сцены) — замедление TTS заметно только на эту минуту.
