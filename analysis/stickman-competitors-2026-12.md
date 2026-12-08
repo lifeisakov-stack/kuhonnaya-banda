@@ -360,3 +360,42 @@ plus 2x3 expressions: SMIRK, LAUGHING, SHOCKED, ANNOYED, FLIRTY WINK, SIDE-EYE. 
 ### 11.3 Позы, которые продают характер
 сидит на краю стола нога на ногу; идёт «от бедра» мимо паникующих стикменов; облокотилась на стену, листает телефон;
 опускает очки и смотрит искоса; посылает воздушный поцелуй-«пистолетик» с подмигиванием; уходит, не оборачиваясь, а сзади — взрыв.
+
+## 12. Акира — итоговый баланс: дерзкая, но тёплая и милая
+
+Формула: **дерзость в бровях, позе и ухмылке, тепло в глазах.** Дерзкая снаружи, добрая внутри. Зритель её
+любит, потому что видит, что за колкостью она за своих горой.
+- Глаза крупнее, с тёплым бликом и стрелкой: острые, но живые и искрящиеся. Не полуприкрытые постоянно, а только в «дерзких» эмоциях.
+- Ухмылка + клык (дерзость), лёгкий румянец (милота), мягкие округлые линии лица.
+- Волосы пышные, мягкие, в движении: одна прядь выбивается и падает на лицо.
+- Одежда уютная и стильная: оверсайз-куртка, тёплый свитер-топ, мягкие формы.
+- Фирменный жест: щёлкает по лбу того, кто ноет, а потом молча помогает.
+
+### 12.1 Правка поверх листа (Flow / Nano Banana)
+```
+Redraw this character sheet as a stick-figure version of the same character: an adult young woman (about 25), very pretty, charismatic,
+playfully sassy but warm and cute. Keep the same layout, header, 3 views and 6 expression panels.
+Perfectly round soft off-white head, no nose; large bright crimson eyes with a warm sparkle highlight and a sharp little winged lash flick,
+expressive arched eyebrows, light pink blush, playful confident smirk with one tiny fang that easily turns into a genuine warm smile.
+Voluminous soft messy black hair with purple ends, one loose strand falling over her face, red lightning-bolt hair clip.
+Stick-figure body with a feminine graceful silhouette: thin black stick arms with round hands, slim waist and soft curves, legs tapering to thin stick lower legs.
+Outfit: cozy oversized black jacket with red trim and long sleeves, warm dark knit top, black shorts, black tights, chunky black-and-red sneakers, red wristband.
+Front view: hand on hip, head tilted, confident smile. Side view: relaxed. Back view: glancing back with a wink.
+Flat 2D vector stickman cartoon, clean thin outlines, soft flat colors, charming and appealing, 16:9
+```
+
+### 12.2 Эмоции, где видны обе стороны
+```
+Expression sheet of the same stick-figure girl AKIRA (round head, bright crimson eyes with warm sparkle, black-purple messy hair, red lightning clip,
+black jacket with red trim), 2x3 grid with labels:
+SMIRK (DEFAULT) — confident playful smirk with fang; "SERIOUSLY?" — one eyebrow up, unimpressed; WARM SMILE — soft genuine smile, eyes closed, light blush;
+LAUGHING — head back, big happy laugh; FLUSTERED — caught being kind, blushing, looking away, pouting; WINK — confident wink with a finger-gun.
+Same design in every panel, flat 2D vector, thin outlines
+```
+Негатив: `child, teen, cold, evil, angry villain, anime body, realistic anatomy, nose, 3D, revealing clothes, extra limbs`
+
+### 12.3 Характер для сценариев
+- Снаружи: остроумная, язвит, закатывает глаза, всегда уверена в себе.
+- Внутри: заботливая, первой бросается помогать, но никогда не признаётся. «Я не ради тебя. Мне просто скучно было».
+- Слабость: смущается от комплиментов (FLUSTERED — лучший кадр для обложки и концовки).
+- Голос: молодой, звонкий, с насмешливой интонацией, но тёплый. Смеётся легко.
