@@ -320,3 +320,43 @@ Using the attached character sheet as the exact reference, draw AKIRA the stick-
 Same round head, same messy black-purple hair, red lightning clip, red eyes, smirk with fang, oversized black jacket with red trim, stick limbs.
 2D flat vector stickman cartoon, muted simple background so she stands out, she is calm and confident while chaos happens around her, 16:9, no text
 ```
+
+## 11. Акира: фигура «песочные часы», взрослая, эффектная
+
+Как совместить стикмен и фигуру: руки и ноги остаются палочками, а **торс рисуется силуэтом-формой**
+(узкая талия, пышная грудь, широкие бёдра). Ноги можно сделать чуть толще к бёдрам (тонкая «морковка»).
+Она **явно взрослая (25–28 лет)**. Одежда облегающая, но не откровенная: так проходит фильтры Nano Banana и не режет монетизацию
+YouTube (откровенные обложки получают возрастное ограничение и меньше рекламы).
+Генераторы лучше слушаются слов «curvy hourglass figure, full bust, wide hips, narrow waist», чем «sexy».
+
+### 11.1 Правка поверх листа (Flow / Nano Banana)
+```
+Redraw this character sheet as a stylish adult stick-figure woman (about 27 years old) with a curvy hourglass figure. Keep the same layout, header and the 6 expression panels.
+Her arms are thin black stick lines, but her torso is a solid flat silhouette shape: full bust, very narrow cinched waist, wide rounded hips and a full round backside;
+legs taper from fuller thighs to thin stick-like lower legs. Exaggerated cartoon hourglass proportions, elegant and confident.
+Perfectly round off-white head, no nose; long messy spiky black hair with purple ends, red lightning-bolt hair clip,
+half-lidded sultry red eyes with a sharp winged lash flick, one eyebrow arched, playful smug smirk with one small fang.
+Outfit: cropped oversized black jacket with red trim worn open and slipping off one shoulder, fitted dark crop top, high-waisted black shorts,
+black tights, chunky black-and-red sneakers, red wristband.
+Poses: front view with hand on popped hip, side view showing the S-curve silhouette, back view glancing over her shoulder with a smirk.
+Flat 2D vector cartoon, clean thin outlines, flat colors, tasteful, not revealing, 16:9
+```
+Если сделала слишком худой — второй проход:
+`Make her curves more pronounced: fuller bust, narrower waist, wider hips and rounder backside, while keeping stick arms and a round head.`
+
+### 11.2 С нуля
+```
+Character sheet of an original stick-figure woman named AKIRA, adult (27 years old), charming, playful and a bit bitchy, 2D flat vector YouTube stickman cartoon.
+Round off-white head, no nose, half-lidded sultry crimson eyes with sharp winged lashes, one arched eyebrow, playful smug smirk with a tiny fang.
+Long messy spiky black hair with purple ends, red lightning-bolt hair clip.
+Body: thin black stick arms with round hands; torso drawn as a solid curvy hourglass silhouette — full bust, very narrow waist, wide hips, full round backside;
+legs taper from fuller thighs to thin stick lower legs.
+Outfit: cropped oversized black jacket with red trim, slipping off one shoulder; fitted dark crop top; high-waisted black shorts; black tights; chunky black-and-red sneakers; red wristband.
+Layout: header "AKIRA CHARACTER SHEET", front view (hand on popped hip), side view (S-curve), back view (glancing over shoulder),
+plus 2x3 expressions: SMIRK, LAUGHING, SHOCKED, ANNOYED, FLIRTY WINK, SIDE-EYE. Off-white background, thin dark-red frame, flat colors, tasteful, 16:9
+```
+Негатив: `child, teen, young-looking, nudity, cleavage window, lingerie, realistic anatomy, 3D, anime body, extra limbs`
+
+### 11.3 Позы, которые продают характер
+сидит на краю стола нога на ногу; идёт «от бедра» мимо паникующих стикменов; облокотилась на стену, листает телефон;
+опускает очки и смотрит искоса; посылает воздушный поцелуй-«пистолетик» с подмигиванием; уходит, не оборачиваясь, а сзади — взрыв.
