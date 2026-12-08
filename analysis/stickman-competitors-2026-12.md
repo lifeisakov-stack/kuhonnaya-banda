@@ -275,3 +275,48 @@ with blunt bangs, long dark grey trench coat with belt, black turtleneck, gloves
 (вставлять в шаблон 9.1 вместо описания внешности; фон и правила те же)
 
 Негатив для всех: `cute, kawaii, innocent, wide open eyes, big smile, blush, childish, bright saturated colors, neon, anime sparkle eyes, sexualized, revealing clothes`
+
+## 10. Акира: аниме-референс пользователя → стикмен (Google Flow / Nano Banana)
+
+Что берём из референса: длинные растрёпанные чёрные волосы с фиолетовыми концами, красная заколка-молния,
+красные глаза, ухмылка с клыком, оверсайз чёрная куртка с красной окантовкой и красным знаком на спине, тёмный топ,
+чёрные шорты, чёрные колготки, чёрно-красные кроссовки, красный браслет. Лист: 3 ракурса + 6 эмоций.
+Что меняем: тело становится палочками, голова — идеальным кругом, нос и детальная анатомия уходят.
+
+### 10.1 Правка поверх референса (картинка Акиры прикреплена)
+```
+Redraw this exact character sheet as a STICK-FIGURE version of the same character. Keep the same layout, the same "AKIRA CHARACTER SHEET" header,
+the same 3 full-body views (front, side, back) and the same 6 expression panels with the same labels.
+Convert her body to a stick figure: a perfectly round off-white head, the torso and limbs become thin black stick lines of equal thickness,
+simple round hands without fingers, no nose, no realistic anatomy, chibi proportions with the head about one third of her height.
+Keep everything that makes her recognizable, simplified into flat shapes: long messy spiky black hair with purple ends framing the round head,
+red lightning-bolt hair clip, sharp half-lidded red eyes with thick lashes as simple shapes, smug smirk with one small fang,
+oversized black jacket with red trim drawn as a simple flat shape over the stick body, red symbol on the back, black shorts as a small shape,
+stick legs drawn in black, chunky black-and-red sneakers, red wristband.
+Flat 2D vector style, clean thin black outlines, flat colors, no shading gradients, same off-white background and red accent frame.
+```
+Если генератор оставил слишком «аниме» — второй проход:
+`Make it simpler: even thinner stick limbs, bigger perfectly round head, eyes as simple shapes, fewer hair strands, less detail, like a YouTube stickman cartoon.`
+Если «потерял» её — `Keep the hair shape, the red lightning clip, the red eyes and the smirk with a fang exactly as in the original.`
+
+### 10.2 С нуля (без референса)
+```
+Character sheet of an original stick-figure girl named AKIRA, 2D flat vector YouTube stickman cartoon style, clean thin black outlines, flat colors.
+Header "AKIRA CHARACTER SHEET" in bold black italic letters with red accents, off-white background with a thin dark-red tech frame.
+Design: perfectly round off-white head; long messy spiky black hair with purple ends falling past the shoulders; red lightning-bolt hair clip;
+sharp half-lidded crimson eyes, thick lash flick, one eyebrow raised; smug one-sided smirk with one small fang; no nose.
+Body is a stick figure: thin black stick torso, arms and legs, simple round hands; oversized black jacket with red trim and a popped red-lined collar,
+sleeves too long, hands in pockets; red jagged symbol on the back; small black shorts; chunky black-and-red sneakers; red wristband.
+Head is one third of total height.
+Left side: front view (hands in jacket pockets, hip popped, smirk), side view, back view showing the red symbol, labels under each.
+Right side: 2x3 grid of head-and-shoulders expressions with labels: SMIRK (DEFAULT), LAUGHING, SHOCKED, ANNOYED (arms crossed), CONFUSED, WINK (CONFIDENT, peace sign).
+Same design in every panel, consistent line weight, 16:9
+```
+Негатив: `anime, realistic anatomy, detailed body, fingers, nose, shading, 3D, sexualized, extra limbs, different hairstyle between panels`
+
+### 10.3 Шаблон сцены (с прикреплённым листом-эталоном)
+```
+Using the attached character sheet as the exact reference, draw AKIRA the stick-figure girl [ДЕЙСТВИЕ И ЭМОЦИЯ] in [МЕСТО].
+Same round head, same messy black-purple hair, red lightning clip, red eyes, smirk with fang, oversized black jacket with red trim, stick limbs.
+2D flat vector stickman cartoon, muted simple background so she stands out, she is calm and confident while chaos happens around her, 16:9, no text
+```
