@@ -202,3 +202,76 @@ Front, three-quarter, side, back views, neutral pose, dark slate background (#2B
 ```
 
 Подбор под жанр: истории и юмор — V2 или V3; психология и драма — V4; загадки и тру-крайм — V5; универсальный «авторский» стиль — V1.
+
+## 9. Мила-стерва: харизма через позу и мимику, цвет остаётся сдержанным
+
+**Откуда харизма у стикмена** (цвет тут ни при чём):
+1. **Глаза:** полуприкрытые веки (тяжёлая верхняя линия), острая стрелка подводки, зрачки смотрят искоса. Это главное.
+2. **Брови:** одна всегда чуть выше другой. Тонкие, острые, «домиком» вверх.
+3. **Рот:** асимметричная ухмылка одним уголком. Широко не улыбается никогда.
+4. **Поза:** подбородок вверх, бедро в сторону (contrapposto), руки скрещены или одна на бедре. Смотрит на собеседника сверху вниз, даже если ниже ростом.
+5. **Силуэт:** острые формы — каре с косым срезом или хвост-«хлыст», куртка с острыми плечами, тёмные очки на голове.
+6. **Реквизит-маркер:** жвачка (пузырь лопается в паузе), телефон в руке, стаканчик кофе.
+7. **Анимация:** двигается медленно и мало (статус), остальные суетятся. Пауза, взгляд в камеру, бровь вверх — и это панчлайн.
+
+**Характер:** самоуверенная, язвительная, никогда не признаёт, что не права, но в итоге всегда оказывается права. Под бронёй
+у неё скрытая доброта: показывать её раз в серию, на секунду, и сразу отрицать. Фразы-маркеры: «Серьёзно?», «Милый, нет.», «Я же говорила».
+Голос: низкий, медленный, ленивый, с паузами и лёгким фырканьем.
+
+### 9.1 Мастер-лист (основной вариант)
+```
+Character turnaround sheet of an original sassy stick-figure girl with a confident, sharp-tongued diva attitude, 2D flat vector, thin black outlines, muted palette.
+Perfectly round off-white head, half-lidded heavy-lidded eyes with a sharp winged eyeliner flick, pupils glancing sideways, one thin arched eyebrow raised higher than the other,
+asymmetric smug one-sided smirk, chin tilted up, no nose, no blush.
+Sleek jet-black asymmetric bob haircut with a sharp diagonal cut, longer on one side, covering part of one eyebrow.
+Dark sunglasses pushed up on top of her head. Cropped black leather jacket with sharp pointed shoulders and the collar popped, over a plain grey top;
+thin black stick limbs, slim black trousers, small black ankle boots with a heel.
+Poses: front view with arms crossed and hip popped to one side, three-quarter view with one hand on hip, side profile with chin up looking down her nose, back view glancing over her shoulder.
+Muted colors only: black, charcoal, off-white, warm grey; single small accent: a dark wine-red lipstick line (#7A1F2B).
+Plain warm-grey background (#E6E2DC), flat colors, soft floor shadow, strong readable silhouettes, 16:9, no text
+```
+
+### 9.2 Лист эмоций: вся харизма здесь
+```
+Expression sheet of the same sassy stick-figure girl (round off-white head, half-lidded eyes with sharp winged eyeliner, arched brows, sleek asymmetric black bob,
+sunglasses on her head, cropped black leather jacket), 2D flat vector, thin black outlines, plain warm-grey background, 3x3 grid, head and shoulders:
+1 unimpressed deadpan stare at the viewer, 2 one eyebrow raised "seriously?", 3 smug one-sided smirk with eyes closed, 4 eye-roll looking up,
+5 blowing a chewing-gum bubble with a bored look, 6 lowering sunglasses with a judging side-eye, 7 fake sweet smile with a dangerous glint,
+8 rare genuine surprise she is trying to hide, 9 victorious "told you so" smirk with chin up. Same design in every panel, no text
+```
+
+### 9.3 Лист поз
+```
+Pose sheet of the same sassy stick-figure girl (exact same design), 2D flat vector, warm-grey background, 8 full-body poses:
+arms crossed with hip popped, walking slowly and confidently like on a runway while others rush past, leaning against a wall scrolling a phone without looking up,
+holding a coffee cup with pinky up, flicking her bob hair back, pointing a finger at someone with a smirk, sitting with legs crossed and one foot bouncing,
+dramatically lowering sunglasses. Minimal movement, strong attitude, readable silhouettes, consistent proportions, no text
+```
+
+### 9.4 Шаблон сцены
+```
+2D flat vector cartoon still, sassy stick-figure girl — round off-white head, half-lidded eyes with sharp winged eyeliner, one eyebrow raised,
+smug one-sided smirk, sleek asymmetric black bob, sunglasses on her head, cropped black leather jacket, thin black stick limbs, black ankle boots —
+[ДЕЙСТВИЕ, напр.: stands with arms crossed, unimpressed, while a panicking caveman runs around her]. Setting: [МЕСТО], muted paint-style background.
+She is calm and still while everything around her is chaos. Medium shot, she is slightly lower angle to look dominant, flat colors, thin outlines, 16:9, no text
+```
+
+### 9.5 Ещё 3 архетипа дерзкой героини
+**A. «Королева офиса»** — для историй про работу и деньги:
+```
+...sassy stick-figure girl, half-lidded eyes with winged eyeliner, arched brow, smug smirk, sleek high ponytail pulled tight like a whip,
+sharp charcoal blazer with padded shoulders, thin gold-ish hoop earrings (muted), holding an iced coffee and a phone, chin up...
+```
+**B. «Уличная бунтарка»** — для выживания, приключений, «что если»:
+```
+...rebellious stick-figure girl, narrowed confident eyes, one eyebrow slit, crooked grin showing a little attitude, messy half-shaved undercut with longer
+choppy top flopping to one side, oversized olive bomber jacket with sleeves pushed up, band-aid on cheek, hands in pockets, chewing gum...
+```
+**C. «Ледяная»** — для загадок, тру-крайма, психологии:
+```
+...cold elegant stick-figure girl, calm half-lidded eyes, perfectly straight thin brows, barely-there closed-mouth smirk, long straight black hair
+with blunt bangs, long dark grey trench coat with belt, black turtleneck, gloves, stands perfectly still and upright, slightly looking down at the viewer...
+```
+(вставлять в шаблон 9.1 вместо описания внешности; фон и правила те же)
+
+Негатив для всех: `cute, kawaii, innocent, wide open eyes, big smile, blush, childish, bright saturated colors, neon, anime sparkle eyes, sexualized, revealing clothes`
