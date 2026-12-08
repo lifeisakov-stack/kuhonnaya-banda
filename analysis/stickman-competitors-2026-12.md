@@ -146,3 +146,59 @@ small amused smile in the voice, sounds like she's telling a friend about the ab
 - https://facelesslab.video/blog/en/faceless-2d-stickman-channel , https://www.autoclips.app/guides/how-to-start-a-stickman-youtube-channel , https://varg.ai/how-to/skills/stickman-video-director (советы по формату, блоги продавцов)
 - https://en.wikipedia.org/wiki/Animator_vs._Animation , https://en.wikipedia.org/wiki/TheOdd1sOut
 - https://www.youtube.com/@daxterru
+
+## 8. Приглушённые варианты Милы (первая версия вышла слишком яркой)
+
+Общие правки для всех вариантов: убрать румянец, глаза меньше (точки или маленькие овалы), без бликов-«аниме»,
+цвета с низкой насыщенностью, один акцент максимум. В негатив добавить:
+`bright saturated colors, neon, glossy, anime eyes, blush, kawaii, pastel candy colors`
+
+### V1 «Чернила» — почти монохром, один маленький акцент
+```
+Character turnaround sheet of an original stick-figure girl, minimalist hand-inked 2D line art, black ink on warm off-white paper.
+Round white head with a slightly uneven black ink outline, two small black dot eyes, thin eyebrows, tiny line mouth, no nose, no blush.
+Shoulder-length messy black hair with a short fringe, drawn with a few confident ink strokes.
+Plain white oversized t-shirt drawn only as an outline, thin black stick arms and legs, simple round hands, small outlined shoes.
+The ONLY color: a thin dusty-rose scarf (#C98B8B) around her neck.
+Front, three-quarter, side, back views, neutral pose, plain paper background, no gradients, subtle paper grain, 16:9, no text
+```
+
+### V2 «Пыльная пастель» — мягко и спокойно
+```
+Character turnaround sheet of an original stick-figure girl, 2D flat vector, thin dark-grey outlines (#3A3A3A), muted desaturated palette.
+Round off-white head (#F2EFE9), small black oval eyes, thin eyebrows, tiny line mouth, no nose, no blush.
+Low loose ponytail in dark chocolate brown (#4A3B32), short side-swept bangs.
+Relaxed sage-green hoodie (#9CAF9A), not oversized, hem at the hips; thin dark-grey stick limbs, simple round hands, grey sneakers.
+Front, three-quarter, side, back views, neutral pose, plain light-beige background (#EDE8DF), flat colors, soft small floor shadow, 16:9, no text
+```
+
+### V3 «Карандаш» — как в тетради, под стиль Paint/скетч-каналов
+```
+Character turnaround sheet of an original stick-figure girl, pencil sketch on lined notebook paper, graphite lines, slightly wobbly hand-drawn feel.
+Round head left white, two small dot eyes, simple eyebrows, tiny mouth, no nose.
+Hair in a high messy bun with a pencil stuck through it, a few loose strands, shaded in soft graphite.
+Grey hatched-shaded sweater, thin pencil stick limbs, simple round hands, sketchy sneakers.
+Single color accent: a small red hair tie on the bun (#B03A2E).
+Front, three-quarter, side, back views, neutral pose, notebook paper background, no digital gradients, 16:9, no text
+```
+
+### V4 «Тёплый уют» — для жизненных историй и драмы
+```
+Character turnaround sheet of an original stick-figure girl, cozy 2D storybook style, soft warm muted palette, thin brown outlines (#5A4636).
+Round cream-white head, small black eyes, gentle eyebrows, small calm mouth, no nose, no blush.
+Long chestnut hair (#7A5236) in a low side braid over one shoulder.
+Chunky oatmeal knit sweater (#D9CBB3) with slightly long sleeves, dark brown stick limbs, simple round hands, brown ankle boots.
+Front, three-quarter, side, back views, neutral pose, plain warm beige background (#EFE6D8), soft lighting, flat colors, 16:9, no text
+```
+
+### V5 «Ночь» — тёмный, для загадок, тру-крайма, «что если»
+```
+Character turnaround sheet of an original stick-figure girl, 2D flat vector noir style, dark muted palette, thin light-grey outlines.
+Round pale-grey head (#D8D8D8), two small white-rimmed dark eyes, thin eyebrows, small line mouth, no nose.
+Short black bob haircut with straight bangs.
+Long dark navy coat (#1F2A3A) to the knees, collar up; thin light-grey stick limbs, simple round hands, black boots.
+Single accent: a muted amber scarf (#B8863B).
+Front, three-quarter, side, back views, neutral pose, dark slate background (#2B2F36), soft rim light, flat colors, 16:9, no text
+```
+
+Подбор под жанр: истории и юмор — V2 или V3; психология и драма — V4; загадки и тру-крайм — V5; универсальный «авторский» стиль — V1.
