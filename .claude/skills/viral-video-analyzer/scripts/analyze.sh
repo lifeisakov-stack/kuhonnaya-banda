@@ -38,6 +38,7 @@ print(f"{b}\tdur={d:.0f}s\tcuts={n}\tcuts/min={n/d*60:.1f}\tavg_shot={d/max(n,1)
 EOF
 done
 
+python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
 python3 -I "$HERE/transcribe.py" "$MODEL" "$OUT/tr" "$OUT"/audio/*.wav
 python3 -I "$HERE/text_stats.py" "$OUT/tr" >> "$OUT/stats/summary.txt"
 echo "DONE. Summary:"; cat "$OUT/stats/summary.txt"

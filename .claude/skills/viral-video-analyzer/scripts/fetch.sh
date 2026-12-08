@@ -7,7 +7,12 @@ set -euo pipefail
 URL="$1"; OUT="$2"; mkdir -p "$OUT"
 if [[ "$URL" == *drive.google.com* ]]; then
   python3 -c "import gdown" 2>/dev/null || pip install -q gdown
-  if [[ "$URL" == */folders/* ]]; then gdown --folder "$URL" -O "$OUT"; else gdown --fuzzy "$URL" -O "$OUT/"; fi
+  if [[ "$URL" == */folders/* ]]; then gdown --folder "$URL" -O "$OUT"
+  else
+    # new gdown has no --fuzzy: pass the bare file id
+    ID=$(sed -nE 's#.*(/d/|id=)([A-Za-z0-9_-]+).*#\2#p' <<<"$URL")
+    (cd "$OUT" && gdown "${ID:-$URL}")
+  fi
 else
   command -v yt-dlp >/dev/null || pip install -q yt-dlp
   yt-dlp -f "bv*[height<=720]+ba/b[height<=720]" -o "$OUT/%(title).80s.%(ext)s" --write-info-json "$URL"
