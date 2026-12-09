@@ -994,7 +994,7 @@ const Brain: React.FC<SP & { variant: 'why' | 'april' | 'psy' }> = ({ f, d, vari
           </g>
         </g>
         {variant === 'why' && <Title y={160} text="ПОЧЕМУ ГЕНИЙ ПРОИГРАЛ?" f={f} start={d * 0.05} size={70} color={GOLD} />}
-        {variant === 'psy' && <Stamp x={1250} y={960} text="ПСИХОЛОГИЯ ПОБЕДИЛА" f={f} start={Math.round(d * 0.5)} rot={-4} size={54} />}
+        {variant === 'psy' && <Stamp x={1150} y={920} text="ПСИХОЛОГИЯ ПОБЕДИЛА" f={f} start={Math.round(d * 0.5)} rot={-4} size={54} />}
       </g>
     )}
   </g>
