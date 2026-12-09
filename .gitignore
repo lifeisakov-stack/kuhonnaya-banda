@@ -18,3 +18,9 @@ production/*/video_gotovoe/
 !production/kuhonnaya-banda/golosa_obrazcy/*.wav
 # готовые ролики (720p, до ~50 МБ — лимит GitHub 100 МБ на файл)
 !видео/*/*.mp4
+# «Чужая земля»: образцы голосов героев (для клонирования) — в git; кадры, вырезки и листы героев — нет
+!production/chuzhaya-zemlya/golosa/*.wav
+production/chuzhaya-zemlya/work/
+production/chuzhaya-zemlya/refs/
+production/chuzhaya-zemlya/sprites/*.png
+production/chuzhaya-zemlya/*.log

@@ -1,0 +1,182 @@
+{
+ "alina_front": [
+  215,
+  525
+ ],
+ "alina_side": [
+  228,
+  512
+ ],
+ "alina_back": [
+  182,
+  521
+ ],
+ "alina_e_scared": [
+  181,
+  150
+ ],
+ "alina_e_confused": [
+  182,
+  150
+ ],
+ "alina_e_happy": [
+  181,
+  149
+ ],
+ "alina_e_annoyed": [
+  178,
+  150
+ ],
+ "alina_e_surprised": [
+  181,
+  151
+ ],
+ "alina_e_laughing": [
+  178,
+  152
+ ],
+ "amani_front": [
+  251,
+  547
+ ],
+ "amani_side": [
+  198,
+  546
+ ],
+ "amani_back": [
+  244,
+  543
+ ],
+ "amani_e_serious": [
+  153,
+  147
+ ],
+ "amani_e_suspicious": [
+  153,
+  147
+ ],
+ "amani_e_smirk": [
+  154,
+  140
+ ],
+ "amani_e_surprised": [
+  154,
+  140
+ ],
+ "amani_e_shy": [
+  154,
+  143
+ ],
+ "amani_e_laughing": [
+  153,
+  143
+ ],
+ "kito_front": [
+  229,
+  517
+ ],
+ "kito_side": [
+  197,
+  510
+ ],
+ "kito_back": [
+  217,
+  516
+ ],
+ "kito_e_grinning": [
+  186,
+  147
+ ],
+ "kito_e_mischievous": [
+  192,
+  147
+ ],
+ "kito_e_laughing": [
+  183,
+  167
+ ],
+ "kito_e_curious": [
+  187,
+  164
+ ],
+ "kito_e_surprised": [
+  181,
+  162
+ ],
+ "kito_e_proud": [
+  186,
+  163
+ ],
+ "neema_front": [
+  228,
+  522
+ ],
+ "neema_side": [
+  179,
+  505
+ ],
+ "neema_back": [
+  236,
+  510
+ ],
+ "neema_e_smile": [
+  132,
+  146
+ ],
+ "neema_e_laughing": [
+  137,
+  146
+ ],
+ "neema_e_strict": [
+  132,
+  143
+ ],
+ "neema_e_skeptical": [
+  137,
+  143
+ ],
+ "neema_e_surprised": [
+  133,
+  136
+ ],
+ "neema_e_wink": [
+  137,
+  136
+ ],
+ "douglas_front": [
+  259,
+  528
+ ],
+ "douglas_side": [
+  190,
+  525
+ ],
+ "douglas_back": [
+  259,
+  527
+ ],
+ "douglas_e_fake": [
+  167,
+  138
+ ],
+ "douglas_e_smug": [
+  157,
+  139
+ ],
+ "douglas_e_angry": [
+  167,
+  139
+ ],
+ "douglas_e_scheming": [
+  166,
+  142
+ ],
+ "douglas_e_shocked": [
+  158,
+  148
+ ],
+ "douglas_e_sweat": [
+  167,
+  124
+ ]
+}
