@@ -84,3 +84,15 @@ cinematic realistic, vertical 9:16, East African savanna, warm golden light, sha
 - Neema: `2D cartoon character sheet, front view, side view, back view and face close-up, kind elderly East African woman, short grey hair, warm wise smile, colorful orange-blue wrap dress, bead necklaces, white background`
 - Douglas: `2D cartoon character sheet, front view, side view, back view and face close-up, sly middle-aged man, sunglasses, safari hat, khaki suit, gold watch, fake smile, white background`
 Промпты серии 1 в 2D — см. ответ в чате 2026-12-09 (те же 8 клипов + стиль-хвост).
+
+---
+
+# СТИЛЬ «STICK-FIGURE CHARACTER SHEET» (финальный, с 2026-12-09)
+Референс пользователя: Google Flow / Nano Banana — большая круглая голова, огромные выразительные глаза, румянец,
+маленькое тело в объёмной одежде, тонкие ноги-палочки, массивная обувь, чёткий чёрный контур, кремовый фон,
+рукописные подписи, 3 ракурса + 6 эмоций.
+Стиль-хвост для видео:
+```
+cute stick-figure cartoon style, big round head, huge expressive eyes, pink blush cheeks, small body, thin stick legs and arms, clean black ink outlines, flat colors, soft cream tones, 2D animation
+```
+Промпты героев — в ответе в чате 2026-12-09 (формат: CHARACTER SHEET + FRONT/SIDE/BACK VIEW + 6 EXPRESSIONS).
