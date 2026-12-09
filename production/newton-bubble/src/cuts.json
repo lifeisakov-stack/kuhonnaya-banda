@@ -1,0 +1,381 @@
+{
+ "apple": {
+  "trans": "whip",
+  "cuts": [
+   0.32,
+   0.62
+  ],
+  "shakes": [
+   0.32
+  ]
+ },
+ "orbits": {
+  "trans": "zoom",
+  "cuts": [],
+  "shakes": []
+ },
+ "genius": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "hero": {
+  "trans": "zoom",
+  "cuts": [],
+  "shakes": []
+ },
+ "newton77": {
+  "trans": "whip",
+  "cuts": [
+   0.5
+  ],
+  "shakes": []
+ },
+ "crash_hook": {
+  "trans": "flash",
+  "cuts": [],
+  "shakes": [
+   0.7
+  ]
+ },
+ "promise": {
+  "trans": "cut",
+  "cuts": [
+   0.45,
+   0.55
+  ],
+  "shakes": []
+ },
+ "gravity": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "title": {
+  "trans": "flash",
+  "cuts": [],
+  "shakes": [
+   0.05
+  ]
+ },
+ "london": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "war": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "debts": {
+  "trans": "whip",
+  "cuts": [
+   0.5
+  ],
+  "shakes": []
+ },
+ "company": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "monopoly": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "problem": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "spain": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "ships": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "story": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "coffee": {
+  "trans": "whip",
+  "cuts": [
+   0.5
+  ],
+  "shakes": []
+ },
+ "alley": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "coachman": {
+  "trans": "whip",
+  "cuts": [
+   0.4,
+   0.7
+  ],
+  "shakes": []
+ },
+ "mint": {
+  "trans": "whip",
+  "cuts": [
+   0.45
+  ],
+  "shakes": []
+ },
+ "sells": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": [
+   0.3,
+   0.55
+  ]
+ },
+ "textbook": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "breaks": {
+  "trans": "flash",
+  "cuts": [],
+  "shakes": [
+   0.25,
+   0.6
+  ]
+ },
+ "but": {
+  "trans": "flash",
+  "cuts": [],
+  "shakes": []
+ },
+ "fomo": {
+  "trans": "zoom",
+  "cuts": [
+   0.62
+  ],
+  "shakes": [
+   0.62
+  ]
+ },
+ "watching": {
+  "trans": "cut",
+  "cuts": [
+   0.5
+  ],
+  "shakes": []
+ },
+ "september": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": [
+   0.1
+  ]
+ },
+ "ruined": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": [
+   0.1
+  ]
+ },
+ "newton_loss": {
+  "trans": "whip",
+  "cuts": [
+   0.35
+  ],
+  "shakes": []
+ },
+ "quote": {
+  "trans": "zoom",
+  "cuts": [],
+  "shakes": []
+ },
+ "attributed": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "fell": {
+  "trans": "zoom",
+  "cuts": [
+   0.45
+  ],
+  "shakes": []
+ },
+ "next_time": {
+  "trans": "whip",
+  "cuts": [
+   0.56
+  ],
+  "shakes": []
+ },
+ "cta": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": []
+ },
+ "people_same": {
+  "trans": "whip",
+  "cuts": [
+   0.25,
+   0.45
+  ],
+  "shakes": []
+ },
+ "gravity_on": {
+  "trans": "flash",
+  "cuts": [],
+  "shakes": [
+   0.3
+  ]
+ },
+ "p350": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "p600": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "p950": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "p1050": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": [
+   0.7
+  ]
+ },
+ "quarter": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": [
+   0.7
+  ]
+ },
+ "p124": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "step2": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "step3": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "must_rise": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": [
+   0.5
+  ]
+ },
+ "unknown": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "profit": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "income": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "neighbors": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "ask": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "slide": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "lost_all": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "lesson2": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "lesson3": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "lesson4": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": [
+   0.65
+  ]
+ },
+ "rules": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "legend": {
+  "trans": "zoom",
+  "cuts": [],
+  "shakes": []
+ },
+ "they_paid": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": []
+ },
+ "psychology": {
+  "trans": "cut",
+  "cuts": [],
+  "shakes": [
+   0.5
+  ]
+ },
+ "not_war": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": [
+   0.58
+  ]
+ },
+ "parliament": {
+  "trans": "whip",
+  "cuts": [],
+  "shakes": [
+   0.35
+  ]
+ }
+}

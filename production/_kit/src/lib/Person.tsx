@@ -38,6 +38,8 @@ export type PersonProps = {
   hairTint?: string;
   sweat?: boolean;
   blush?: boolean;
+  wig?: string; // 18th-century periwig colour (long curls to the shoulders)
+  tricorn?: string; // 18th-century three-cornered hat colour
 };
 
 const SKIN0 = '#15131c';
@@ -90,6 +92,8 @@ export const Person: React.FC<PersonProps> = ({
   hairTint,
   sweat = false,
   blush,
+  wig,
+  tricorn,
 }) => {
   const SKIN = skin ?? SKIN0;
   const statue = skin !== undefined;
@@ -674,6 +678,16 @@ export const Person: React.FC<PersonProps> = ({
           </g>
           <g transform={`rotate(${headTilt} 0 ${headY + 40})`}>
             {hair === 'pony' || hair === 'bob' ? hairBack() : null}
+            {wig && (
+              <g>
+                <path d={`M ${-R - 4} ${headY - 10} Q ${-R - 22} ${headY + 60} ${-R - 12} ${headY + 96} Q 0 ${headY + 110} ${R + 12} ${headY + 96} Q ${R + 22} ${headY + 60} ${R + 4} ${headY - 10} Z`} fill={dark(wig, 0.12)} />
+                {[-1, 1].map((sd) =>
+                  [0, 1, 2, 3, 4].map((k) => (
+                    <circle key={`${sd}${k}`} cx={sd * (R + 6 - (k % 2) * 5)} cy={headY - 6 + k * 24} r={17} fill={k % 2 ? wig : light(wig, 0.06)} stroke={dark(wig, 0.22)} strokeWidth={2} />
+                  ))
+                )}
+              </g>
+            )}
             {/* neck */}
             <rect x={-9} y={headY + 38} width={18} height={18} rx={6} fill={dark(SKIN, 0.2)} />
             {/* head */}
@@ -683,6 +697,21 @@ export const Person: React.FC<PersonProps> = ({
             <path d={`M ${facing * 20} ${headY - 45} A ${R} ${R} 0 0 ${facing > 0 ? 1 : 0} ${facing * 45} ${headY + 22}`} stroke="#ffe2b8" strokeOpacity={statue ? 0.6 : 0.32} strokeWidth={4} fill="none" strokeLinecap="round" />
             <ellipse cx={-facing * 14} cy={headY - 26} rx={14} ry={8} fill={skinHi} opacity={statue ? 0.5 : 0.35} transform={`rotate(-25 ${-facing * 14} ${headY - 26})`} />
             {hairFront()}
+            {wig && (
+              <g>
+                {[-46, -30, -12, 6, 24, 40].map((cx, k) => (
+                  <circle key={k} cx={cx} cy={headY - R + 6 + Math.abs(cx) * 0.28} r={k === 2 || k === 3 ? 19 : 17} fill={light(wig, 0.08)} stroke={dark(wig, 0.2)} strokeWidth={2} />
+                ))}
+                <path d={`M -26 ${headY - R + 2} q 10 -6 20 0 M 8 ${headY - R + 2} q 10 -6 20 0`} stroke="#fff" strokeOpacity={0.45} strokeWidth={3} fill="none" strokeLinecap="round" />
+              </g>
+            )}
+            {tricorn && (
+              <g transform={`translate(0 ${headY - R + 4})`}>
+                <path d="M -78 6 Q -40 -16 0 -48 Q 40 -16 78 6 Q 40 -4 0 4 Q -40 -4 -78 6 Z" fill={tricorn} stroke={dark(tricorn, 0.35)} strokeWidth={3} strokeLinejoin="round" />
+                <path d="M -70 2 Q -36 -12 0 -40 Q 36 -12 70 2" stroke="#e8c46a" strokeWidth={3} fill="none" />
+                <circle cx={facing * 26} cy={-14} r={7} fill="#e8c46a" />
+              </g>
+            )}
             {eyeEl(-19)}
             {eyeEl(19)}
             {brows()}
