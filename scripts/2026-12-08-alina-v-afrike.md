@@ -69,3 +69,18 @@ cinematic realistic, vertical 9:16, East African savanna, warm golden light, sha
 
 ## Самопроверка (по script-critic)
 Крючок 5 · клиффхэнгер 5 · юмор 4 · дуга героини 5 · уважение к персонажам 5 · визуальность 5 · темп 4. **Среднее 4.7.**
+
+---
+
+# 2D-ВЕРСИЯ (основная, с 2026-12-09)
+Весь сериал делается в 2D. Стиль-хвост (в конец КАЖДОГО промпта, картинки и видео):
+```
+2D cartoon animation style, flat colors, clean bold outlines, cel shading, expressive faces, big eyes, vibrant warm palette, hand-drawn look, smooth animation, vertical 9:16
+```
+Герои (референсы, Create Image):
+- Alina: `2D cartoon character sheet, front view, side view, back view and face close-up, young woman with long light-blonde hair in a ponytail, big blue eyes, freckles, white linen shirt, beige shorts, brown hiking boots, small gold necklace, white background`
+- Amani: `2D cartoon character sheet, front view, side view, back view and face close-up, tall athletic young East African man, short hair, calm confident eyes, red-checked cloak over one shoulder, beaded bracelets, wooden staff, white background`
+- Kito: `2D cartoon character sheet, front view, side view, back view and face close-up, cheerful East African boy aged 8, big smile with a gap in his teeth, oversized faded yellow football t-shirt, barefoot, white background`
+- Neema: `2D cartoon character sheet, front view, side view, back view and face close-up, kind elderly East African woman, short grey hair, warm wise smile, colorful orange-blue wrap dress, bead necklaces, white background`
+- Douglas: `2D cartoon character sheet, front view, side view, back view and face close-up, sly middle-aged man, sunglasses, safari hat, khaki suit, gold watch, fake smile, white background`
+Промпты серии 1 в 2D — см. ответ в чате 2026-12-09 (те же 8 клипов + стиль-хвост).
