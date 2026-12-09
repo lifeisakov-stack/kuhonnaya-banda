@@ -123,6 +123,12 @@ def face(cx, cy, r, gap, ex, lid, mw=None, mdy=None, blush_dx=None, brow_k=1.7):
         vx, vy = cx + gap + r * 1.6, cy - r * 2.4
         s += (f'<g transform="translate({vx},{vy}) rotate(20)"><path d="M-14,-4 L-4,-4 L-4,-14 M4,-14 L4,-4 L14,-4 M14,4 L4,4 L4,14 M-4,14 L-4,4 L-14,4" '
               f'fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>')
+    if ex.get("tear"):  # слёзы: капли под глазами (ex["tear"] — длина дорожки 0..1)
+        k = float(ex["tear"]) if not isinstance(ex["tear"], bool) else 1.0
+        for x in (lx, rx):
+            y0 = cy + r * 0.9
+            s += f'<path d="M{x-r*0.25},{y0} L{x-r*0.25},{y0+r*1.6*k} " stroke="#7EC8F2" stroke-width="{r*0.35}" stroke-linecap="round" opacity="0.85"/>'
+            s += f'<path d="M{x-r*0.25},{y0+r*1.6*k-14} q12,16 0,26 q-12,-10 0,-26 Z" fill="#9CD6F6" stroke="{OUT}" stroke-width="3"/>'
     if ex.get("sweat"):
         sx, sy = cx - gap - r * 1.7, cy - r * 1.2
         s += f'<path d="M{sx},{sy-22} Q{sx+14},{sy} {sx},{sy+8} Q{sx-14},{sy} {sx},{sy-22} Z" fill="#9CCFF0" stroke="{OUT}" stroke-width="4"/>'
@@ -190,8 +196,9 @@ def sparkle(x, y, r):
     return f'<polygon points="{" ".join(pts)}" fill="#FFF3A0" stroke="{OUT}" stroke-width="5" stroke-linejoin="round"/>'
 
 
-def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True):
-    """Губка-брусок: жёлтая пористая часть, зелёный абразивный слой с зигзагом, боковая грань, пена сверху."""
+def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True, bald=False):
+    """Губка-брусок: жёлтая пористая часть, зелёный абразивный слой с зигзагом, боковая грань, пена сверху.
+    bald — потёртая «лысинка» на зелёном слое (серия «Операция „Пузя“»)."""
     g = f'<g transform="translate({cx},{base+dy}) scale({s})">'
     L, R, D = -120, 120, 40       # перед: x от L до R; глубина D
     yt, yg = -170, -115           # верх зелёного, граница зелёный/жёлтый
@@ -207,6 +214,9 @@ def puzya(cx, base, ex, dy=0, s=1.0, bubbles=True):
     g += f'<rect x="{L}" y="{yt}" width="{R-L}" height="{yg-yt}" fill="#4CAF50" stroke="{OUT}" stroke-width="{LW}"/>'
     zz = " ".join(f"l{12},{-26 if i%2==0 else 26}" for i in range(18))
     g += f'<path d="M{L+12},{yg-14} {zz}" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>'
+    if bald:
+        g += f'<path d="M-20,{yt+2} Q-40,{yt+30} -10,{yg-8} Q30,{yg-2} 45,{yt+28} Q50,{yt+4} 20,{yt+2} Z" fill="#E9D27A" stroke="#2E7D32" stroke-width="4"/>'
+        g += f'<path d="M-30,{yt-6} L{-30+D*0.5},{yt-D*0.5-6} L{40+D*0.5},{yt-D*0.5-6} L40,{yt-6} Z" fill="#CFE9A9" opacity="0.9"/>'
     # перед: жёлтая губка
     g += f'<rect x="{L}" y="{yg}" width="{R-L}" height="{-yg}" fill="#F4D154" stroke="{OUT}" stroke-width="{LW}"/>'
     for (hx, hy, rx, ry) in ((-95, -92, 10, 7), (-60, -22, 8, 6), (85, -95, 9, 6), (95, -30, 11, 8), (-100, -45, 6, 5), (10, -100, 6, 4), (55, -15, 6, 5)):
@@ -417,10 +427,10 @@ def _font(fs):
     return _F[fs]
 
 
-def subtitle(words, hi, color, y=150, fs=58, extra=None):
-    """Белая карточка с тенью. Сказанные слова — тёмные, текущее — цветом героя, будущие — серые."""
+def subtitle(words, hi, color, y=150, fs=58, extra=None, maxw=860):
+    """Белая карточка с тенью. Сказанные слова — тёмные, текущее — цветом героя, будущие — серые.
+    maxw — ширина строки (860 для 9:16; для 16:9 ставьте ~1400 и geroi.W = 1920)."""
     space = _font(fs).getlength(" ")
-    maxw = 860
     lines, cur, cw = [], [], 0
     for i, w in enumerate(words):
         lw = _font(fs).getlength(w)
@@ -588,3 +598,68 @@ def float_hearts(x, y, t, n=3, spread=90, seed=0):
         sc = (0.6 + 0.35 * math.sin(math.pi * ph)) * (1 - ph * 0.3)
         s += f'<g opacity="{max(0, 1 - ph):.2f}">' + heart(hx, hy, sc) + '</g>'
     return s
+
+
+# ------------------------------------------------------------ серия «Операция „Пузя“» (16:9): Гудзилла и губки-малыши
+COL["baby"] = "#E2558B"
+
+
+def robot_vacuum(cx, base, s=1.0, mood="sleep", dirty=False, t=0.0, look=0.0, glow=True):
+    """Робот-пылесос Гудзилла: широкий диск с большим глазом-сенсором спереди.
+    mood: sleep (глаз закрыт, мигает красный огонёк) | angry (красный глаз, злая бровь) | happy (зелёный ^, румянец)."""
+    o = OUT
+    g = ""
+    eye_c = {"angry": "#FF3B30", "happy": "#3DDC84", "sleep": "#FF3B30"}[mood]
+    if glow and mood != "sleep":
+        g += f'<ellipse cx="{cx}" cy="{base-90*s}" rx="{330*s}" ry="{160*s}" fill="{eye_c}" opacity="0.13"/>'
+    g += f'<ellipse cx="{cx}" cy="{base+8*s}" rx="{285*s}" ry="{40*s}" fill="#000" opacity="0.35"/>'
+    g += f'<g transform="translate({cx},{base}) scale({s})">'
+    # боковые щётки
+    for sx in (-205, 205):
+        for k in range(3):
+            a = t * 14 * (1 if sx > 0 else -1) + k * 2.094
+            g += f'<line x1="{sx}" y1="-6" x2="{sx+math.cos(a)*70:.1f}" y2="{-6+math.sin(a)*16:.1f}" stroke="#2B2B2B" stroke-width="7" stroke-linecap="round"/>'
+    # корпус: бок и верх
+    g += f'<path d="M-270,-110 L-270,-40 Q-270,0 0,0 Q270,0 270,-40 L270,-110 Z" fill="#2E333B" stroke="{o}" stroke-width="{LW}" stroke-linejoin="round"/>'
+    g += f'<ellipse cx="0" cy="-110" rx="270" ry="72" fill="#4A515C" stroke="{o}" stroke-width="{LW}"/>'
+    g += f'<ellipse cx="0" cy="-114" rx="190" ry="46" fill="none" stroke="#5E6672" stroke-width="10"/>'
+    g += f'<path d="M-200,-138 Q-120,-170 -20,-176" fill="none" stroke="#7C8794" stroke-width="10" stroke-linecap="round"/>'
+    g += f'<circle cx="120" cy="-128" r="9" fill="{"#FF3B30" if mood != "happy" else "#3DDC84"}" opacity="{1 if (mood != "sleep" or int(t * 2) % 2 == 0) else 0.25}"/>'
+    # бампер
+    g += f'<path d="M-255,-62 Q0,-18 255,-62" fill="none" stroke="#1C1F24" stroke-width="16" stroke-linecap="round"/>'
+    # глаз-сенсор
+    ex, ey, r = look * 14, -62, 46
+    g += f'<ellipse cx="0" cy="{ey}" rx="{r+16}" ry="{r+10}" fill="#14171B" stroke="{o}" stroke-width="{LW*0.8}"/>'
+    if mood == "sleep":
+        g += f'<path d="M{-r},{ey} Q0,{ey+r*0.6} {r},{ey}" fill="none" stroke="#6B7480" stroke-width="9" stroke-linecap="round"/>'
+    elif mood == "happy":
+        g += f'<path d="M{-r*0.8},{ey+r*0.3} Q0,{ey-r*0.9} {r*0.8},{ey+r*0.3}" fill="none" stroke="{eye_c}" stroke-width="16" stroke-linecap="round"/>'
+        for bx in (-135, 135):
+            g += f'<ellipse cx="{bx}" cy="-60" rx="34" ry="15" fill="#F7A9A8" opacity="0.9"/>'
+    else:
+        g += f'<circle cx="{ex}" cy="{ey}" r="{r}" fill="{eye_c}" opacity="0.35"/>'
+        g += f'<circle cx="{ex}" cy="{ey}" r="{r*0.62}" fill="{eye_c}"/><circle cx="{ex}" cy="{ey}" r="{r*0.25}" fill="#3A0A08"/>'
+        g += f'<circle cx="{ex-r*0.25}" cy="{ey-r*0.25}" r="{r*0.14}" fill="#fff"/>'
+        g += f'<path d="M{-r-22},{ey-r-12} L{r+22},{ey-r+14}" stroke="{o}" stroke-width="16" stroke-linecap="round"/>'
+    if dirty:  # пыль на сенсоре
+        for (dx, dy, rr) in ((-20, -8, 26), (14, 6, 30), (-4, 16, 20), (26, -14, 18)):
+            g += f'<circle cx="{dx}" cy="{ey+dy}" r="{rr}" fill="#8B7B6A" opacity="0.85"/>'
+        g += f'<path d="M-30,{ey-6} q10,-8 20,0 M4,{ey+12} q10,-8 20,0" stroke="#6E604F" stroke-width="5" fill="none"/>'
+    g += '</g>'
+    return g
+
+
+def baby_sponge(cx, base, ex, top="#F06292", body="#FFE082", dy=0, s=1.0):
+    """Губка-малыш: короткий брусок с цветным слоем и огромными глазами."""
+    o = OUT
+    g = f'<g transform="translate({cx},{base+dy}) scale({s})">'
+    g += f'<path d="M80,-70 L104,-94 L104,-24 L80,0 Z" fill="#000" opacity="0.12" stroke="{o}" stroke-width="{LW}" stroke-linejoin="round"/>'
+    g += f'<path d="M-80,-120 L-56,-144 L104,-144 L80,-120 Z" fill="{top}" stroke="{o}" stroke-width="{LW}" stroke-linejoin="round"/>'
+    g += f'<path d="M80,-120 L104,-144 L104,-94 L80,-70 Z" fill="{top}" stroke="{o}" stroke-width="{LW}" stroke-linejoin="round"/>'
+    g += f'<rect x="-80" y="-120" width="160" height="50" fill="{top}" stroke="{o}" stroke-width="{LW}"/>'
+    g += f'<rect x="-80" y="-70" width="160" height="70" fill="{body}" stroke="{o}" stroke-width="{LW}"/>'
+    for (hx, hy) in ((-62, -20), (60, -50), (50, -14)):
+        g += f'<ellipse cx="{hx}" cy="{hy}" rx="7" ry="5" fill="#000" opacity="0.12"/>'
+    g += face(0, -68, 24, 34, ex, body, mw=34, mdy=36, blush_dx=58)
+    g += '</g>'
+    return g
