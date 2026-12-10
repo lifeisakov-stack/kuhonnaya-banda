@@ -11,13 +11,28 @@ const WIDE: [number, number, number] = [960, 540, 1];
 
 // ---- per-project tables (Newton vs the Market)
 export const CAM: Record<string, Key[]> = {
+  // Квантум Капитал studio: Roma (x 690) and Tim (x 1230) as hosts — slow push to whoever reacts
+  promise: [[0, 960, 540, 1.0], [0.6, 960, 540, 1.04], [1, 760, 520, 1.12]],
+  unknown: [[0, 960, 540, 1.0], [0.5, 1000, 530, 1.06], [1, 1140, 520, 1.14]],
+  textbook: [[0, 960, 540, 1.0], [1, 780, 520, 1.12]],
+  but: [[0, 960, 520, 1.25], [1, 960, 540, 1.05]],
+  cta: [[0, 960, 540, 1.06], [1, 960, 540, 1.0]],
+  fomo: [[0, 960, 540, 1.0], [0.5, 760, 520, 1.16], [1, 960, 540, 1.04]],
+  ask: [[0, 960, 540, 1.0], [1, 820, 520, 1.12]],
+  why: [[0, 960, 540, 1.0], [1, 960, 520, 1.08]],
+  psychology: [[0, 960, 540, 1.0], [1, 1100, 520, 1.1]],
+  lesson1: [[0, 960, 540, 1.0], [1, 800, 520, 1.1]],
+  lesson2: [[0, 960, 540, 1.0], [1, 1100, 520, 1.1]],
+  lesson3: [[0, 960, 540, 1.0], [1, 800, 520, 1.1]],
+  lesson4: [[0, 960, 540, 1.0], [1, 1100, 520, 1.1]],
+  rules: [[0, 960, 540, 1.0], [1, 1120, 520, 1.1]],
+
   apple: [at(0, WIDE), [0.28, 900, 640, 1.35], at(0.32, cu(900, 900, 1.05), 'c'), [0.6, 900, 640, 2.2], at(0.62, [1300, 400, 1.3], 'c'), [1, 1450, 300, 1.6]],
   orbits: [[0, 960, 540, 1.25], [1, 960, 540, 1.0]],
   genius: [[0, 960, 520, 1.0], [1, 960, 480, 1.2]],
   hero: [[0, 960, 420, 1.6], [1, 960, 540, 1.0]],
   newton77: [[0, 960, 460, 1.05], [0.5, 960, 420, 1.3, 'c'], [1, 1100, 420, 1.15]],
   crash_hook: [[0, 900, 600, 1.0], [0.6, 1200, 600, 1.15], [1, 1300, 650, 1.25]],
-  promise: [at(0, WIDE), at(0.45, ms(500, 900, 1), 'c'), at(0.55, [1450, 640, 1.35], 'c'), [1, 1300, 600, 1.1]],
   gravity: [[0, 960, 500, 1.15], [1, 960, 560, 1.0]],
   title: [[0, 960, 540, 1.25], [1, 960, 540, 1.0]],
   london: [[0, 600, 450, 1.35], [1, 1150, 480, 1.1]],
@@ -34,10 +49,7 @@ export const CAM: Record<string, Key[]> = {
   coachman: [at(0, WIDE), at(0.4, ms(620, 900, 1.2), 'c'), at(0.7, ms(1300, 900, 1.2), 'c'), [1, 1300, 600, 1.2]],
   mint: [[0, 560, 600, 1.4], [0.45, 1420, 600, 1.3, 'c'], [1, 1400, 600, 1.1]],
   sells: [at(0, WIDE), [1, 960, 480, 1.2]],
-  textbook: [[0, 960, 540, 1.0], [1, 900, 520, 1.15]],
   breaks: [[0, 960, 600, 1.0], [1, 960, 560, 1.7]],
-  but: [[0, 960, 600, 1.4], [1, 960, 560, 1.0]],
-  fomo: [at(0, WIDE), [0.6, 700, 540, 1.3], at(0.62, WIDE, 'c'), [1, 1100, 650, 1.15]],
   watching: [at(0, ms(500, 900, 1.15)), at(0.5, [1270, 420, 1.5], 'c'), [1, 1270, 480, 1.3]],
   september: [[0, 960, 540, 1.25], [1, 960, 540, 1.0]],
   ruined: [[0, 960, 540, 1.0], [1, 960, 600, 1.25]],
@@ -46,7 +58,6 @@ export const CAM: Record<string, Key[]> = {
   attributed: [[0, 960, 700, 1.6], [1, 960, 540, 1.0]],
   fell: [[0, 900, 640, 1.6], [0.3, 900, 620, 1.9], [0.45, 960, 540, 1.0, 'c'], [1, 960, 540, 1.0]],
   next_time: [[0, 960, 540, 1.0], [0.55, 960, 540, 1.1], [0.56, 960, 650, 1.5, 'c'], [1, 960, 600, 1.7]],
-  cta: [[0, 960, 540, 1.1], [1, 960, 540, 1.0]],
   people_same: [at(0, [480, 540, 1.6]), at(0.25, [1440, 540, 1.6], 'c'), at(0.45, WIDE, 'c'), [1, 960, 540, 1.05]],
 };
 
@@ -65,7 +76,7 @@ export const SHAKE: Record<string, number[]> = {
 };
 
 // cinematic letterbox
-export const LETTERBOX = new Set<string>(['title', 'quote', 'breaks', 'apple', 'fell', 'attributed']);
+export const LETTERBOX = new Set<string>(['title', 'quote', 'breaks', 'apple', 'attributed']);
 
 // colour grade: [shadow tint, highlight tint, light-leak colour]
 type Grade = [string, string, string];
@@ -115,3 +126,7 @@ export const camAt = (id: string, t: number): { cx: number; cy: number; z: numbe
 
 // was there a hard cut inside the scene at local time t (for whoosh sfx + punch)?
 export const cutTimes = (id: string) => (CAM[id] ?? []).filter((k) => k[4] === 'c').map((k) => k[0]);
+
+// scenes in the channel's bright studio: no dark grade, light warm vignette like the shorts
+export const STUDIO = new Set<string>('promise unknown textbook but cta fomo ask why psychology lesson1 lesson2 lesson3 lesson4 rules'.split(' '));
+export const isStudio = (id: string, t: number) => STUDIO.has(id) || (id === 'fell' && t > 0.45);

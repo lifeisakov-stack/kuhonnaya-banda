@@ -3,6 +3,7 @@ import React from 'react';
 import { interpolate, staticFile } from 'remotion';
 import { rnd } from '../lib/Person';
 import { Roma, Tim } from '../lib/QPerson';
+import { HostStudio, QCard, CardText, SubscribeBtn, Avatar, StudioBg, RX, TX } from './studio';
 import { W, H, FONT, clamp, ease, Hud, Badge, BigText, Counter, Cloud, Sun, slam } from '../lib/World';
 import {
   Newton, Gent, NightSky, Parchment, Wall, LondonSkyline, River, Ship, Coin, CoinRain, Share, Scroll, Candle, PropDefs, Bubble, Title, Stamp, Chart,
@@ -1167,25 +1168,15 @@ const Fell: React.FC<SP> = ({ f, d }) => {
       {hit && [0, 1, 2].map((i) => <text key={i} x={900 + Math.cos(f / 6 + i * 2) * 70} y={580 + Math.sin(f / 6 + i * 2) * 20} fontSize={36} fill={GOLD}>★</text>)}
       {/* end card */}
       {f > end && (
-        <g opacity={ease(f, end, end + 15)}>
-          <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#06081a" opacity={0.85} />
+        <g opacity={ease(f, end, end + 12)}>
           <Hud>
-            <g transform="translate(960 420)">
-<g>
-          <clipPath id="avClip"><circle r={140} /></clipPath>
-          <image href={staticFile('brand/avatar.jpg')} x={-140} y={-140} width={280} height={280} clipPath="url(#avClip)" />
-          <circle r={140} fill="none" stroke={GOLD} strokeWidth={8} />
-        </g>
-            </g>
-            <text x={960} y={660} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={80} fill="#fff" letterSpacing={4}>КВАНТУМ КАПИТАЛ</text>
-            <text x={960} y={720} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={34} fill="#8f93b0">@КвантумКапитал</text>
-            <g transform={`translate(960 840) scale(${1 + Math.sin(f / 5) * 0.04})`} opacity={ease(f, end + 20, end + 30)}>
-              <rect x={-230} y={-50} width={460} height={100} rx={20} fill="#e3242b" />
-              <text y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill="#fff">ПОДПИШИСЬ</text>
-            </g>
+            <StudioBg f={f} poster="crash" />
+            <Roma x={RX} y={1060} frame={f} scale={2.25} arms="wave" mouth="grin" look={0} />
+            <Tim x={TX} y={1060} frame={f} scale={2.25} facing={-1} arms="point" mouth="smile" look={0} />
+            <Avatar x={960} y={200} r={110} id="fellAv" />
+            <QCard x={960} y={390} w={560} h={110} f={f} start={end + 6}><CardText text="КВАНТУМ КАПИТАЛ" size={46} /></QCard>
+            <SubscribeBtn x={960} y={980} f={f} start={end + 16} />
           </Hud>
-          <Roma x={330} y={1060} frame={f} scale={1.15} arms="wave" mouth="grin" />
-          <Tim x={1590} y={1060} frame={f} scale={1.15} facing={-1} arms="point" mouth="smile" />
         </g>
       )}
     </g>
@@ -1215,6 +1206,90 @@ const Cta: React.FC<SP> = ({ f, d }) => (
   </g>
 );
 
+
+// ------------------------------------------------------------------ Квантум Капитал studio scenes (Roma & Tim as hosts)
+const C = 960, CY = 190;
+const SPromise: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="crash" R={{ arms: 'hold', holding: 'phone', mouth: 'smile', look: 0.6 }} R2={{ eyes: 'wide', mouth: 'o' }} T={{ arms: 'hips', mouth: 'smirk', look: -0.6 }} swap={0.6}
+    over={<g>
+      <QCard x={C - 470} y={CY} w={400} h={150} head="ЧАСТЬ 1" headC="#2E7BE6" f={f} start={d * 0.08}><CardText text="КАК?" sub="что случилось в 1720" size={50} /></QCard>
+      <QCard x={C} y={CY} w={400} h={150} head="ЧАСТЬ 2" headC="#8B5CF6" f={f} start={d * 0.3}><CardText text="ФРАЗА" sub="по легенде" size={50} /></QCard>
+      <QCard x={C + 470} y={CY} w={400} h={150} head="ЧАСТЬ 3" headC="#22B573" f={f} start={d * 0.6}><CardText text="ЛОВУШКА" sub="она ждёт и тебя" size={50} /></QCard>
+    </g>} />
+);
+const SUnknown: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="up" R={{ arms: 'chin', mouth: 'flat' }} T={{ arms: 'chin', mouth: 'flat' }} T2={{ arms: 'point', facing: -1, mouth: 'smile' }} swap={0.5}
+    over={<g>
+      <QCard x={C} y={CY} w={720} h={160} head="ВОПРОС" f={f} start={4}><CardText text={f < d * 0.5 ? 'О ЧЁМ ОН ДУМАЛ?' : 'ЧТО ОН СДЕЛАЛ'} sub={f < d * 0.5 ? 'мы не знаем' : 'а вот это мы знаем'} size={52} /></QCard>
+    </g>} />
+);
+const STextbook: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="up" R={{ arms: 'cheer', eyes: 'hearts', mouth: 'grin', jump: true }} T={{ arms: 'point', facing: -1, mouth: 'smile' }}
+    over={<g>
+      <QCard x={C} y={CY} w={1040} h={170} head="СДЕЛКА НЬЮТОНА" headC="#22B573" f={f} start={4}><CardText text="КУПИЛ ДЁШЕВО → ПРОДАЛ ДОРОГО" sub="как по учебнику ✓" size={42} subC="#22B573" /></QCard>
+    </g>} />
+);
+const SBut: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="down" R={{ arms: 'chest', eyes: 'wide', mouth: 'o', look: 0 }} T={{ arms: 'chest', eyes: 'wide', mouth: 'o', look: 0 }}
+    over={<g>
+      <QCard x={C} y={CY} w={520} h={150} f={f} start={3}><CardText text="НО ДАЛЬШЕ…" size={64} color="#E2553A" /></QCard>
+    </g>} />
+);
+const SCta: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="up" R={{ arms: 'wave', mouth: 'grin', look: 0 }} T={{ arms: 'point', facing: -1, mouth: 'smile', look: 0 }}
+    over={<g>
+      <g transform={`scale(1)`} opacity={ease(f, 2, 10)}><Avatar x={C} y={200} r={110} id="ctaAv" /></g>
+      <QCard x={C} y={390} w={560} h={110} f={f} start={8}><CardText text="КВАНТУМ КАПИТАЛ" size={46} /></QCard>
+      <SubscribeBtn x={C} y={980} f={f} start={d * 0.3} />
+    </g>} />
+);
+const SFomo: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="up" R={{ arms: 'hold', holding: 'phone', eyes: 'hearts', mouth: 'o', look: 0.2 }} T={{ arms: 'hips', mouth: 'flat', look: -0.7 }} T2={{ arms: 'point', facing: -1, mouth: 'smirk' }} swap={0.5}
+    over={<g>
+      <QCard x={C} y={CY} w={760} h={170} head="У ЭТОГО ЕСТЬ ИМЯ" headC="#8B5CF6" f={f} start={d * 0.25}><CardText text="FOMO" sub="страх упустить выгоду" size={70} color="#8B5CF6" /></QCard>
+    </g>} />
+);
+const SAsk: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="up" R={{ arms: 'forward', mouth: 'smile', look: 0 }} T={{ arms: 'chin', mouth: 'smirk', look: 0 }}
+    over={<g>
+      <QCard x={C} y={CY} w={780} h={170} head="ВОПРОС ТЕБЕ" f={f} start={4}><CardText text="А ТЫ БЫ УДЕРЖАЛСЯ?" sub="напиши в комментариях" size={52} /></QCard>
+    </g>} />
+);
+const SWhy: React.FC<SP & { psy?: boolean }> = ({ f, d, psy }) => (
+  <HostStudio f={f} d={d} poster="crash" R={{ arms: 'chin', mouth: 'flat' }} T={{ arms: psy ? 'point' : 'chin', facing: psy ? -1 : 1, mouth: psy ? 'smile' : 'flat' }}
+    over={psy ? (
+      <g>
+        <QCard x={C - 310} y={CY} w={560} h={150} head="ЛОГИКА" headC="#2E7BE6" f={f} start={4}><CardText text="ВЫШЕЛ ВОВРЕМЯ" size={36} color="#2E7BE6" /></QCard>
+        <QCard x={C + 310} y={CY} w={560} h={150} head="ПСИХОЛОГИЯ" headC="#E2553A" f={f} start={d * 0.35}><CardText text="КУПИЛ СНОВА В ИЮНЕ" size={36} color="#E2553A" /></QCard>
+        <Stamp x={C} y={CY + 100} text="ПСИХОЛОГИЯ ПОБЕДИЛА" f={f} start={Math.round(d * 0.5)} rot={-4} size={50} />
+      </g>
+    ) : (
+      <QCard x={C} y={CY} w={820} h={170} head="ВОПРОС" f={f} start={4}><CardText text="ПОЧЕМУ ГЕНИЙ ПРОИГРАЛ?" sub="не потому, что был глуп" size={50} /></QCard>
+    )} />
+);
+const LESSON_POSE: Record<number, { R: any; T: any; R2?: any; T2?: any; poster: any }> = {
+  1: { R: { arms: 'up', eyes: 'wide', mouth: 'o', jump: true }, T: { arms: 'point', facing: -1, mouth: 'smile' }, poster: 'crash' },
+  2: { R: { arms: 'hold', holding: 'phone', eyes: 'hearts', mouth: 'o' }, T: { arms: 'hips', mouth: 'flat' }, T2: { arms: 'point', facing: -1, mouth: 'smirk' }, poster: 'up' },
+  3: { R: { arms: 'chin', mouth: 'flat' }, T: { arms: 'chest', mouth: 'smile' }, R2: { eyes: 'wide', mouth: 'o' }, poster: 'q' },
+  4: { R: { arms: 'cheer', mouth: 'grin' }, T: { arms: 'point', facing: -1, mouth: 'flat' }, R2: { arms: 'chest', eyes: 'wide', mouth: 'o' }, poster: 'down' },
+};
+const SLesson: React.FC<SP & { n: number; title: string; sub: string }> = ({ f, d, n, title, sub }) => {
+  const p = LESSON_POSE[n];
+  return (
+    <HostStudio f={f} d={d} poster={p.poster} R={p.R} T={p.T} R2={p.R2} T2={p.T2} swap={0.6}
+      over={<g>
+        <QCard x={C} y={CY + 6} w={900} h={180} head={`УРОК ${n}`} headC={['', '#2E7BE6', '#8B5CF6', '#22B573', '#E2553A'][n]} f={f} start={4}><CardText text={title} sub={sub} size={48} /></QCard>
+        {n === 4 && <Stamp x={C} y={400} text="СТАВКА" f={f} start={Math.round(d * 0.65)} />}
+      </g>} />
+  );
+};
+const SRules: React.FC<SP> = ({ f, d }) => (
+  <HostStudio f={f} d={d} poster="flat" R={{ arms: 'chin', mouth: 'flat' }} R2={{ arms: 'up', mouth: 'grin' }} T={{ arms: 'point', facing: -1, mouth: 'smile' }} swap={0.6}
+    over={<g>
+      <QCard x={C} y={CY + 6} w={900} h={180} head="ТВОИ ПРАВИЛА" headC="#22B573" f={f} start={d * 0.35}><CardText text="БЕЗ ПРАВИЛ НЕ УСТОЯТЬ" sub="даже Ньютон не устоял" size={46} /></QCard>
+    </g>} />
+);
+
 // ------------------------------------------------------------------ registry
 const withDefs = (C: React.FC<SP>): React.FC<SP> => (p) => (
   <g>
@@ -1231,7 +1306,7 @@ export const MAP: Record<string, React.FC<SP>> = {
   genius: v(Portrait, { badge: 'ГЕНИЙ', sub: 'ИСААК НЬЮТОН', hosts: true }),
   crash_hook: M(CrashHook),
   not_war: M(NotWar),
-  promise: M(Promise),
+  promise: M(SPromise),
   gravity: M(GravityPrice),
   title: M(TitleCard),
   london: v(London, { variant: 'dawn' }),
@@ -1266,18 +1341,18 @@ export const MAP: Record<string, React.FC<SP>> = {
   newton77: v(Portrait, { badge: 'ПРЕЗИДЕНТ КОРОЛЕВСКОГО ОБЩЕСТВА', age: true }),
   mint: M(Mint),
   half: v(Study, { variant: 'half' }),
-  unknown: v(Study, { variant: 'unknown' }),
+  unknown: M(SUnknown),
   sells: v(Study, { variant: 'sells' }),
   profit: v(Study, { variant: 'profit' }),
   income: v(Study, { variant: 'income' }),
-  textbook: v(Study, { variant: 'textbook' }),
-  but: v(Breaks, { badge: false }),
-  cta: M(Cta),
+  textbook: M(STextbook),
+  but: M(SBut),
+  cta: M(SCta),
   kept_rising: v(Window, { variant: 'rising' }),
   neighbors: v(Window, { variant: 'neighbors' }),
   watching: v(Window, { variant: 'watching' }),
-  fomo: v(Window, { variant: 'fomo' }),
-  ask: v(Window, { variant: 'ask' }),
+  fomo: M(SFomo),
+  ask: M(SAsk),
   breaks: M(Breaks),
   buys_back: M(BuysBack),
   slide: M(Slide),
@@ -1293,17 +1368,17 @@ export const MAP: Record<string, React.FC<SP>> = {
   letter: v(Study, { variant: 'letter' }),
   attributed: v(QuoteScene, { tease: true }),
   quote: M(QuoteScene),
-  why: v(Brain, { variant: 'why' }),
+  why: M(SWhy),
   april_right: v(Brain, { variant: 'april' }),
-  psychology: v(Brain, { variant: 'psy' }),
-  lesson1: v(Lesson, { n: 1, title: 'ЦЕНУ ДВИГАЕТ ТОЛПА', icon: 'crowd' }),
-  lesson2: v(Lesson, { n: 2, title: 'НЕ СМОТРИ НА ЧУЖУЮ ПРИБЫЛЬ', icon: 'eyes' }),
-  lesson3: v(Lesson, { n: 3, title: 'ОТКУДА ДЕНЬГИ?', icon: 'pocket' }),
-  lesson4: v(Lesson, { n: 4, title: 'ВСЁ В ОДНО — ЭТО СТАВКА', icon: 'basket' }),
+  psychology: v(SWhy, { psy: true }),
+  lesson1: v(SLesson, { n: 1, title: 'ЦЕНУ ДВИГАЕТ ТОЛПА', sub: 'и сходит с ума дольше, чем ты ждёшь' }),
+  lesson2: v(SLesson, { n: 2, title: 'САМАЯ ОПАСНАЯ СДЕЛКА', sub: 'та, что глядя на чужую прибыль' }),
+  lesson3: v(SLesson, { n: 3, title: 'ОТКУДА У КОМПАНИИ ДЕНЬГИ?', sub: 'иначе — из твоего кармана' }),
+  lesson4: v(SLesson, { n: 4, title: 'ВСЁ В ОДНУ БУМАГУ', sub: 'это не смелость, а ставка' }),
   not_past: v(HistoryMontage, { notPast: true }),
   history: M(HistoryMontage),
   people_same: M(PeopleSame),
-  rules: v(PeopleSame, { rules: true }),
+  rules: M(SRules),
   next_time: M(NextTime),
   fell: M(Fell),
 };

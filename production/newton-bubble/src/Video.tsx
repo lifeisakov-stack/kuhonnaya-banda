@@ -4,7 +4,7 @@ import timings from './timings.json';
 import { MONTSERRAT } from './fontData';
 import { W, H, CamCtx, GlobalDefs } from './lib/World';
 import { rnd } from './lib/Person';
-import { camAt, TRANS, SHAKE, LETTERBOX, GRADE, cutTimes } from './camera';
+import { camAt, TRANS, SHAKE, LETTERBOX, GRADE, isStudio, cutTimes } from './camera';
 import script from '../script.json';
 import { MAP } from './scenes';
 
@@ -81,6 +81,13 @@ const PostFX: React.FC<{ id: string; f: number; frames: number; idx: number; pun
   const lx = 20 + 60 * (0.5 + 0.5 * Math.sin(f / 90 + idx));
   const ly = 10 + 30 * (0.5 + 0.5 * Math.cos(f / 110 + idx * 2));
   const lb = LETTERBOX.has(id) ? interpolate(f, [0, 14, frames - 10, frames], [0, 1, 1, 1], { extrapolateRight: 'clamp' }) : 0;
+  if (isStudio(id, f / frames))
+    return (
+      <AbsoluteFill style={{ pointerEvents: 'none' }}>
+        <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 42%, transparent 62%, rgba(122,74,34,0.2) 100%)' }} />
+        {punch > 0.01 && <AbsoluteFill style={{ background: '#fff', opacity: punch * 0.3 }} />}
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       {/* grade: tinted shadows top/bottom, warm highlight centre */}
@@ -183,12 +190,47 @@ const ChannelHeader: React.FC = () => {
   if (!HIDE_HEADER.has(id) && i > 0 && HIDE_HEADER.has(SCENES[i - 1].id)) o = interpolate(local, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
   if (o <= 0) return null;
   return (
-    <div style={{ position: 'absolute', left: 36, top: 30, display: 'flex', alignItems: 'center', gap: 14, opacity: o * 0.95, padding: '8px 22px 8px 8px', borderRadius: 60, background: 'rgba(15,13,25,0.55)' }}>
-      <Img src={staticFile('brand/avatar.jpg')} style={{ width: 64, height: 64, borderRadius: '50%', border: '3px solid #f2c14e' }} />
+    <div style={{ position: 'absolute', left: 32, top: 28, display: 'flex', alignItems: 'center', gap: 14, opacity: o, padding: '6px 26px 6px 6px', borderRadius: 50, background: '#fff', border: '4px solid #1F1D2B', boxShadow: '3px 5px 0 rgba(0,0,0,0.12)' }}>
+      <Img src={staticFile('brand/avatar.jpg')} style={{ width: 62, height: 62, borderRadius: '50%', border: '3px solid #1F1D2B' }} />
       <div style={{ fontFamily: 'Montserrat, Arial', lineHeight: 1.05 }}>
-        <div style={{ color: '#fff', fontWeight: 900, fontSize: 26 }}>Квантум Капитал</div>
-        <div style={{ color: '#cfc8e0', fontWeight: 700, fontSize: 18 }}>@КвантумКапитал</div>
+        <div style={{ color: '#1F1D2B', fontWeight: 900, fontSize: 26 }}>Квантум Капитал</div>
+        <div style={{ color: '#8A7A6A', fontWeight: 700, fontSize: 17 }}>@КвантумКапитал</div>
       </div>
+    </div>
+  );
+};
+
+// channel captions in the studio scenes: white, ink outline, yellow keywords (as in the shorts)
+const TEXT: Record<string, string> = Object.fromEntries((script as { id: string; text: string }[]).map((x) => [x.id, x.text]));
+const HL = /^(ньютон|гений|гравитац|ловушк|фраз|подписан|квантум|капитал|фомо|выгод|удержал|комментар|психолог|логик|толп|ценность|чужую|прибыль|карман|ставк|правил|дёшево|дорого|страшное|глуп|знаем|сделал|урок)/i;
+const Captions: React.FC = () => {
+  const fr = useCurrentFrame();
+  let i = 0;
+  while (i + 1 < STARTS.length && STARTS[i + 1] <= fr) i++;
+  const sc = SCENES[i];
+  const local = fr - STARTS[i] - LEAD;
+  if (!isStudio(sc.id, (fr - STARTS[i]) / sc.frames) || !TEXT[sc.id] || local < 0 || sc.id === 'cta' || sc.id === 'fell') return null;
+  const words = TEXT[sc.id].split(' ');
+  const chunks: string[][] = [];
+  for (const w of words) {
+    const c = chunks[chunks.length - 1];
+    if (!c || c.length >= 5 || /[.?!:]$/.test(c[c.length - 1])) chunks.push([w]);
+    else c.push(w);
+  }
+  const len = chunks.map((c) => c.join(' ').length + 4);
+  const total = len.reduce((a, b) => a + b, 0);
+  const durF = sc.dur * FPS;
+  let acc = 0, k = chunks.length - 1;
+  for (let j = 0; j < chunks.length; j++) {
+    if (local < ((acc + len[j]) / total) * durF) { k = j; break; }
+    acc += len[j];
+  }
+  if (local > durF + 8) return null;
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 52, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 900, fontSize: 58, lineHeight: 1.1 }}>
+      {chunks[k].map((w, j) => (
+        <span key={j} style={{ color: HL.test(w.replace(/^[«(]/, '')) ? '#FFD23F' : '#fff', WebkitTextStroke: '12px #1F1D2B', paintOrder: 'stroke fill', marginRight: 16 }}>{w}</span>
+      ))}
     </div>
   );
 };
@@ -204,6 +246,7 @@ export const Video: React.FC = () => (
         </Sequence>
       );
     })}
+    <Captions />
     <ChannelHeader />
     {SCENES.map((s, i) =>
       s.audio ? (
