@@ -13,12 +13,13 @@ REFS = {
     "kapa": ("golosa_obrazcy/kapa.wav", "Привет, мальчики. Я — Капа. Я делаю самый вкусный капучино на свете. Мне только нужно немного молока."),
 }
 SEED = int(os.environ.get("SEED", "7"))  # другой SEED — другой дубль
-lines = json.load(open(sys.argv[1]))  # [[file, who, text], ...]
+lines = json.load(open(sys.argv[1]))  # [[file, who, text(, текст с ударениями U+0301 для озвучки)], ...]
 out = sys.argv[2]
 os.makedirs(out, exist_ok=True)
 m = Qwen3TTSModel.from_pretrained(MODEL, device_map="cpu", dtype=torch.bfloat16)
 prompts = {w: m.create_voice_clone_prompt(ref_audio=a, ref_text=t) for w, (a, t) in REFS.items()}
-for name, who, text in lines:
+for row in lines:
+    name, who, text = row[0], row[1], (row[3] if len(row) > 3 else row[2])
     p = f"{out}/{name}.wav"
     if os.path.exists(p):
         continue

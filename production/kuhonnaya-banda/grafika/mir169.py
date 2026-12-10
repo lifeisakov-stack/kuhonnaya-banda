@@ -9,9 +9,14 @@ from geroi import (OUT, LW, SUBFONT, COL, esc, sparkle, heart, sfx, zzz, face, k
 
 W, H = 1920, 1080
 CYW = 760                 # линия столешницы в широком плане кухни
-HS = 0.72                 # масштаб героев в широком плане
-POS = dict(kipish=250, tosha=560, puzya=850, kapa=1160)
-FR2 = (1480, 172, 0.6)    # Палыч: x0, y0, масштаб (стоит на полу справа)
+HS = 0.72                 # (старое) общий масштаб героев
+# Пропорции по «реальным» размерам: чайник 24 см, тостер 24, губка ~10 (мультяшно 14), кофемашина 38, холодильник 180, пылесос Ø35.
+HSC = dict(kipish=0.78, tosha=0.74, puzya=0.6, kapa=0.86)   # масштаб каждого героя на кухне (k=1)
+FK = 1.25                 # во сколько раз крупнее герои в планах «на полу», «обрыв», «ведро»
+POS = dict(kipish=230, tosha=520, puzya=790, kapa=1100)
+KW = 2400                 # ширина мира кухни (Палыч целиком помещается в крупных планах)
+FR2 = (1300, -203, 1.3)   # Палыч: x0, y0, масштаб — высокий, выше столешницы вдвое
+TIME = 0.0                # текущее время кадра (ставит движок) — для дыхания героев
 PAL_FACE = (FR2[0] + 255 * FR2[2], FR2[1] + 305 * FR2[2])
 
 DEFS = '''<defs>
@@ -94,8 +99,8 @@ def kitchen_bg(mode, t, clock="18:40", truck=None):
     """Широкая кухня 16:9. truck — 0..1, положение мусоровоза за окном (или None)."""
     P = PAL[mode]
     night = mode in ("night", "pre")
-    s = f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["wall"]}"/>'
-    s += "".join(f'<rect x="{x}" y="0" width="14" height="560" fill="{P["stripe"]}"/>' for x in range(30, W, 100))
+    s = f'<rect x="0" y="0" width="{KW}" height="{H}" fill="{P["wall"]}"/>'
+    s += "".join(f'<rect x="{x}" y="0" width="14" height="{H}" fill="{P["stripe"]}"/>' for x in range(30, KW, 100))
     # окно
     wx, wy, ww, wh = 610, 130, 360, 330
     s += f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="{P["sky"]}" stroke="{OUT}" stroke-width="{LW}"/>'
@@ -137,7 +142,7 @@ def kitchen_bg(mode, t, clock="18:40", truck=None):
         s += f'<path d="M{x1},{wy-25} L{x2},{wy-25} Q{(x1+x2)/2},{wy+150} {x2+(-1 if side==0 else 1)*-8},{wy+wh+40} L{x1},{wy+wh+50} Z" fill="{P["cur"]}" stroke="{OUT}" stroke-width="{LW*0.8}" stroke-linejoin="round"/>'
     s += f'<rect x="{wx-70}" y="{wy-40}" width="{ww+140}" height="18" rx="9" fill="#8D5B3E" stroke="{OUT}" stroke-width="5"/>'
     # верхние шкафы
-    for (x, w_) in ((-20, 520), (1060, 380)):
+    for (x, w_) in ((-20, 440), (1000, 300)):
         s += f'<rect x="{x}" y="90" width="{w_}" height="270" fill="{P["cab"]}" stroke="{OUT}" stroke-width="{LW}"/>'
         n = 2
         dw = (w_ - 30) / n
@@ -153,27 +158,24 @@ def kitchen_bg(mode, t, clock="18:40", truck=None):
     s += f'<path d="M405,400 Q450,330 470,300 Q460,360 420,400 Z" fill="#4CAF50" stroke="{OUT}" stroke-width="6"/>'
     s += f'<path d="M360,420 L450,420 L438,470 L372,470 Z" fill="#E06A3A" stroke="{OUT}" stroke-width="7" stroke-linejoin="round"/>'
     # часы
-    s += wall_clock(1360, 470, 50, clock, night)
+    s += wall_clock(515, 250, 44, clock, night)
     # лампа
     lx = 790
     s += f'<line x1="{lx}" y1="0" x2="{lx}" y2="20" stroke="{OUT}" stroke-width="6"/>'
     s += f'<path d="M{lx-110},90 Q{lx-105},12 {lx},10 Q{lx+105},12 {lx+110},90 Z" fill="{P["lampshade"]}" stroke="{OUT}" stroke-width="{LW}" stroke-linejoin="round"/>'
     s += f'<ellipse cx="{lx}" cy="94" rx="36" ry="16" fill="{P["lamp"]}" stroke="{OUT}" stroke-width="{LW*0.7}"/>'
     # фартук
-    s += f'<rect x="-10" y="560" width="1460" height="{CYW-560}" fill="{P["tile"]}" stroke="{OUT}" stroke-width="{LW}"/>'
-    for x in range(40, 1450, 100):
+    s += f'<rect x="-10" y="560" width="1320" height="{CYW-560}" fill="{P["tile"]}" stroke="{OUT}" stroke-width="{LW}"/>'
+    for x in range(40, 1300, 100):
         s += f'<line x1="{x}" y1="565" x2="{x}" y2="{CYW}" stroke="{P["grout"]}" stroke-width="4"/>'
     for y in (627, 694):
-        s += f'<line x1="0" y1="{y}" x2="1450" y2="{y}" stroke="{P["grout"]}" stroke-width="4"/>'
+        s += f'<line x1="0" y1="{y}" x2="1300" y2="{y}" stroke="{P["grout"]}" stroke-width="4"/>'
     # столешница и нижние шкафы
-    s += f'<rect x="-10" y="{CYW}" width="1460" height="56" fill="{P["top"]}" stroke="{OUT}" stroke-width="{LW}"/>'
-    s += f'<rect x="-10" y="{CYW+56}" width="1460" height="{H-CYW-46}" fill="{P["front"]}" stroke="{OUT}" stroke-width="{LW}"/>'
-    for i, x in enumerate(range(10, 1400, 360)):
-        s += f'<rect x="{x}" y="{CYW+76}" width="340" height="230" rx="14" fill="{P["door"]}" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
-        s += f'<rect x="{x+150}" y="{CYW+92}" width="40" height="12" rx="6" fill="{OUT}"/>'
-    # пол справа (под Палычем)
-    s += f'<rect x="1440" y="{H-46}" width="500" height="60" fill="{P["floor"]}" stroke="{OUT}" stroke-width="{LW}"/>'
-    s += f'<rect x="1450" y="0" width="12" height="{H-46}" fill="#000" opacity="0.08"/>'
+    s += f'<rect x="-10" y="{CYW}" width="1320" height="56" fill="{P["top"]}" stroke="{OUT}" stroke-width="{LW}"/>'
+    s += f'<rect x="-10" y="{CYW+56}" width="1320" height="{H-CYW-46}" fill="{P["front"]}" stroke="{OUT}" stroke-width="{LW}"/>'
+    for i, x in enumerate(range(10, 1290, 320)):
+        s += f'<rect x="{x}" y="{CYW+76}" width="300" height="230" rx="14" fill="{P["door"]}" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
+        s += f'<rect x="{x+130}" y="{CYW+92}" width="40" height="12" rx="6" fill="{OUT}"/>'
     return s
 
 
@@ -181,26 +183,32 @@ def night_light(mode, lamp=False, fridge=0.0, red=0.0, t=0.0):
     """Свет поверх сцены: ночная синева, тёплая лампа, свет из холодильника, красная тревога."""
     s = ""
     if mode == "night":
-        s += f'<rect width="{W}" height="{H}" fill="#0B1030" opacity="0.30"/>'
+        s += f'<rect width="{KW}" height="{H}" fill="#0B1030" opacity="0.30"/>'
         s += f'<polygon points="620,140 960,140 1260,{CYW} 700,{CYW}" fill="url(#moonShaft)" opacity="0.55"/>'
     elif mode == "pre":
-        s += f'<rect width="{W}" height="{H}" fill="#2A1F55" opacity="0.18"/>'
+        s += f'<rect width="{KW}" height="{H}" fill="#2A1F55" opacity="0.18"/>'
     elif mode == "dawn":
         s += f'<polygon points="620,140 960,140 1500,{H} 520,{H}" fill="#FFE7A3" opacity="0.18"/>'
         s += f'<ellipse cx="790" cy="300" rx="900" ry="500" fill="url(#glowW)" opacity="0.35"/>'
     elif mode == "eve":
-        s += f'<rect width="{W}" height="{H}" fill="#FF9A3C" opacity="0.06"/>'
+        s += f'<rect width="{KW}" height="{H}" fill="#FF9A3C" opacity="0.06"/>'
     if lamp:
         s += f'<ellipse cx="790" cy="300" rx="760" ry="520" fill="url(#glowY)" opacity="0.55"/>'
     if fridge > 0:
         s += f'<ellipse cx="1560" cy="700" rx="{900*fridge:.0f}" ry="{600*fridge:.0f}" fill="url(#glowY)" opacity="{0.9*fridge:.2f}"/>'
     if red > 0:
-        s += f'<rect width="{W}" height="{H}" fill="#FF2A2A" opacity="{red:.2f}"/>'
+        s += f'<rect width="{KW}" height="{H}" fill="#FF2A2A" opacity="{red:.2f}"/>'
     return s
 
 
 # ------------------------------------------------------------ герои в широком плане
-def hero(h, x, base, ex, dy=0.0, s=HS):
+SHADOW = dict(kipish=150, tosha=165, puzya=160, kapa=150)
+BREATH_PH = dict(kipish=0.0, tosha=1.7, puzya=3.1, kapa=4.4)
+
+
+def hero(h, x, base, ex, dy=0.0, k=1.0, s=None, shadow=True):
+    """герой в своём масштабе HSC[h]*k (s — явный масштаб, если нужен), с тенью и лёгким дыханием"""
+    s = HSC[h] * k if s is None else s
     rot = ex.get("_rot", 0)
     if h == "kipish":
         g = kipish(x, base, ex, dy, ex.get("_steam", 0), s=s)
@@ -212,8 +220,13 @@ def hero(h, x, base, ex, dy=0.0, s=HS):
         g = kapa(x, base, ex, dy, s=s, steam=ex.get("_steam", 0), cup=ex.get("_cup", True))
     else:
         g = ""
+    b = 0.014 * math.sin(TIME * 2.6 + BREATH_PH.get(h, 0))     # дыхание: чуть шире-ниже / уже-выше
+    g = f'<g transform="translate({x},{base}) scale({1+b:.4f},{1-b:.4f}) translate({-x},{-base})">{g}</g>'
     if rot:
         g = f'<g transform="rotate({rot} {x} {base})">{g}</g>'
+    if shadow:
+        rx = SHADOW.get(h, 150) * s * (1 - min(0.6, abs(dy) / 400))
+        g = f'<ellipse cx="{x}" cy="{base+4}" rx="{rx:.0f}" ry="{rx*0.14:.0f}" fill="#000" opacity="0.22"/>' + g
     return g
 
 
@@ -315,11 +328,11 @@ def floor_bg(t, x0=0, x1=FW, beam=1.0, red=0.0, mouse_shadow=0.0, dock=True, bin
         # конец полотенца
         s += towel_strip(760, -60, FLOOR_TOP + 60, 120)
     # крошки и горошина
-    for (cx, cy, r, c) in ((1250, FY - 10, 30, "#D9944E"), (1330, FY + 30, 18, "#D9944E"), (1420, FY - 40, 14, "#F3D9A4"), (2050, FY + 40, 22, "#D9944E")):
+    for (cx, cy, r, c) in ((1250, FY - 10, 16, "#D9944E"), (1330, FY + 30, 10, "#D9944E"), (1420, FY - 40, 8, "#F3D9A4"), (2050, FY + 40, 12, "#D9944E")):
         if x0 - 50 < cx < x1 + 50:
             s += f'<path d="M{cx-r},{cy} L{cx-r*0.6},{cy-r} L{cx+r*0.5},{cy-r*0.9} L{cx+r},{cy-r*0.1} L{cx+r*0.4},{cy+r*0.3} L{cx-r*0.7},{cy+r*0.3} Z" fill="{c}" stroke="{OUT}" stroke-width="5" stroke-linejoin="round"/>'
     if x0 - 80 < 1620 < x1 + 80:
-        s += f'<ellipse cx="1620" cy="{FY+20}" rx="56" ry="10" fill="#000" opacity="0.3"/><circle cx="1620" cy="{FY-30}" r="50" fill="#7CB342" stroke="{OUT}" stroke-width="{LW}"/><path d="M1590,{FY-55} q15,-14 32,-8" stroke="#C5E1A5" stroke-width="9" fill="none" stroke-linecap="round"/>'
+        s += f'<ellipse cx="1620" cy="{FY+6}" rx="30" ry="6" fill="#000" opacity="0.3"/><circle cx="1620" cy="{FY-20}" r="26" fill="#7CB342" stroke="{OUT}" stroke-width="7"/><path d="M1605,{FY-33} q8,-8 17,-4" stroke="#C5E1A5" stroke-width="6" fill="none" stroke-linecap="round"/>'
     # ножки стола и стульев
     for (lx, lw, ly) in ((2250, 110, 700), (2700, 70, 640), (3000, 70, 640), (2550, 60, 690)):
         if x0 - 200 < lx < x1 + 200:
@@ -333,7 +346,7 @@ def floor_bg(t, x0=0, x1=FW, beam=1.0, red=0.0, mouse_shadow=0.0, dock=True, bin
             sh = mouse_shadow
             s += (f'<g opacity="{0.75*sh:.2f}"><ellipse cx="3500" cy="360" rx="330" ry="200" fill="#0A0C18"/><circle cx="3260" cy="250" r="90" fill="#0A0C18"/>'
                   f'<circle cx="3300" cy="160" r="60" fill="#0A0C18"/><path d="M3830,400 Q4000,300 4060,140" stroke="#0A0C18" stroke-width="30" fill="none" stroke-linecap="round"/></g>')
-        s += toy_mouse(3500, FY + 10, 0.8)
+        s += toy_mouse(3500, FY + 10, 0.5)
     # док-станция пылесоса
     if dock and x0 - 400 < 4300 < x1 + 400:
         s += f'<path d="M4180,{FLOOR_TOP-10} L4180,{FLOOR_TOP-150} Q4300,{FLOOR_TOP-190} 4420,{FLOOR_TOP-150} L4420,{FLOOR_TOP-10} Z" fill="#2E333B" stroke="{OUT}" stroke-width="{LW}"/>'
@@ -350,7 +363,7 @@ def floor_bg(t, x0=0, x1=FW, beam=1.0, red=0.0, mouse_shadow=0.0, dock=True, bin
             s += f'<line x1="4830" y1="{y}" x2="{FW+10}" y2="{y}" stroke="#2D3044" stroke-width="5"/>'
     # гигантский ботинок
     if x0 - 500 < 5250 < x1 + 500:
-        s += boot(5250, FY + 30, 1.0)
+        s += boot(5250, FY + 30, 0.72)
     # мусорное ведро
     if x0 - 500 < BIN_X < x1 + 500:
         s += pedal_bin(BIN_X, FY + 20, lid=bin_lid)
@@ -425,9 +438,9 @@ def pedal_bin(x, base, lid=0.0, s=1.0):
 
 
 # ------------------------------------------------------------ стена-обрыв: столешница сбоку (высокий мир 1920x2400)
-CW_H = 2400
+CW_H = 1950
 CW_TOP = 420   # уровень верха столешницы
-CW_FLOOR = 2280
+CW_FLOOR = 1630   # 90 см столешницы ≈ 1210 px при масштабе героев «на полу»
 TOWEL_X = 760
 
 
@@ -437,7 +450,7 @@ def cliff_bg(t, towel_sway=0.0):
     s += "".join(f'<rect x="{x}" y="0" width="14" height="{CW_TOP}" fill="#283050"/>' for x in range(30, W, 100))
     s += f'<rect x="-20" y="{CW_TOP}" width="1500" height="80" fill="#5C4433" stroke="{OUT}" stroke-width="{LW*1.3}"/>'
     s += f'<rect x="-20" y="{CW_TOP+80}" width="1500" height="{CW_FLOOR-CW_TOP-80}" fill="#5A463B" stroke="{OUT}" stroke-width="{LW*1.3}"/>'
-    for (x, y, w_, h_) in ((40, CW_TOP + 130, 640, 760), (760, CW_TOP + 130, 660, 760), (40, CW_TOP + 950, 640, 760), (760, CW_TOP + 950, 660, 760)):
+    for (x, y, w_, h_) in ((40, CW_TOP + 130, 640, 950), (760, CW_TOP + 130, 660, 950)):
         s += f'<rect x="{x}" y="{y}" width="{w_}" height="{h_}" rx="26" fill="#64524B" stroke="{OUT}" stroke-width="{LW*1.1}"/>'
     s += f'<rect x="620" y="{CW_TOP+180}" width="30" height="170" rx="15" fill="{OUT}"/><rect x="800" y="{CW_TOP+180}" width="30" height="170" rx="15" fill="{OUT}"/>'
     s += f'<rect x="-20" y="{CW_FLOOR-120}" width="1500" height="120" fill="#2A2230" stroke="{OUT}" stroke-width="{LW}"/>'
@@ -447,10 +460,10 @@ def cliff_bg(t, towel_sway=0.0):
         s += f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#3A2C22" stroke-width="5"/>'
     # справа — тёмная глубина кухни и Палыч вдали
     s += f'<rect x="1480" y="{CW_TOP}" width="460" height="{CW_FLOOR-CW_TOP}" fill="#1D2240"/>'
-    s += f'<g opacity="0.75">' + palych(1560, CW_FLOOR - 1480 * 0.55, dict(eyes="half", brows="flat", mouth="line"), s=0.55) + '</g>'
+    s += f'<g opacity="0.75">' + palych(1540, CW_FLOOR - 1480 * 0.9, dict(eyes="half", brows="flat", mouth="line"), s=0.9) + '</g>'
     # полотенце: висит на ручке духовки у края
     s += f'<rect x="{TOWEL_X-90}" y="{CW_TOP+70}" width="180" height="26" rx="13" fill="#AEB7BF" stroke="{OUT}" stroke-width="{LW*0.8}"/>'
-    s += f'<g transform="rotate({towel_sway:.2f} {TOWEL_X} {CW_TOP+80})">' + towel_strip(TOWEL_X, CW_TOP + 80, CW_FLOOR - 330, 150) + '</g>'
+    s += f'<g transform="rotate({towel_sway:.2f} {TOWEL_X} {CW_TOP+80})">' + towel_strip(TOWEL_X, CW_TOP + 80, CW_TOP + 760, 170) + '</g>'
     s += f'<rect width="{W}" height="{CW_H}" fill="#0B1030" opacity="0.25"/>'
     s += f'<polygon points="1100,0 1500,0 900,{CW_H} 400,{CW_H}" fill="url(#moonShaft)" opacity="0.25"/>'
     return s
