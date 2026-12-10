@@ -1,7 +1,8 @@
 // Period props for "Newton vs the Market" (London, 1720)
 import React from 'react';
 import { interpolate, Easing } from 'remotion';
-import { Person, rnd } from '../lib/Person';
+import { rnd } from '../lib/Person';
+import { QPerson, SKINS } from '../lib/QPerson';
 import { W, H, FONT, clamp, ease, Hud, slam } from '../lib/World';
 
 export const GOLD = '#f2c14e';
@@ -11,28 +12,30 @@ export const PAPER = '#efe2c4';
 export const RED = '#ff4d3d';
 export const GREEN = '#4fd18b';
 
-// ------------------------------------------------------------------ Newton & period people
-export const Newton: React.FC<React.ComponentProps<typeof Person>> = (p) => (
-  <Person shirt="#5b2d4a" pants="#2a2232" wig="#e9e4da" old phase={3} {...p} />
+// ------------------------------------------------------------------ Newton & period people (Квантум Капитал style rig)
+export const Newton: React.FC<React.ComponentProps<typeof QPerson>> = (p) => (
+  <QPerson body="coat" shirt="#6B2D52" shirtD="#4A1F3A" pants="#2A2232" shoe="#1F1D2B" wig="#EEEAE2" old phase={3} {...p} />
 );
 
-const COATS = ['#3d5a80', '#7a3b3b', '#4f6b3a', '#6b4f8a', '#8a6a3a', '#2f6f6f', '#9a4f2f', '#55506a'];
-export const Gent: React.FC<{ seed: number; x: number; y: number; f: number; scale?: number } & Partial<React.ComponentProps<typeof Person>>> = ({ seed, x, y, f, scale = 0.7, ...p }) => {
+const COATS = ['#3d5a80', '#9a4545', '#4f7a3a', '#6b4f8a', '#a8783a', '#2f7f7f', '#b0573a', '#55506a'];
+export const Gent: React.FC<{ seed: number; x: number; y: number; f: number; scale?: number } & Partial<React.ComponentProps<typeof QPerson>>> = ({ seed, x, y, f, scale = 0.7, ...p }) => {
   const r = rnd(seed * 3.7);
   const woman = r > 0.72;
   return (
-    <Person
+    <QPerson
       x={x}
       y={y}
       frame={f}
       scale={scale}
       phase={seed}
+      body={woman ? 'dress' : 'coat'}
       shirt={COATS[seed % COATS.length]}
       pants="#24202e"
-      dress={woman}
-      hair={woman ? (seed % 2 ? 'bun' : 'curly') : 'none'}
-      hairTint={woman ? '#5a3420' : undefined}
-      wig={!woman && r < 0.45 ? (r < 0.2 ? '#d9d2c4' : '#b9a58a') : undefined}
+      shoe="#1F1D2B"
+      skin={SKINS[seed % SKINS.length]}
+      hair={woman ? (seed % 2 ? 'bun' : 'curly') : 'short'}
+      hairTint={woman ? ['#5a3420', '#2a2535', '#8a3b22'][seed % 3] : ['#3a2418', '#1E1A2E', '#6a4a2a'][seed % 3]}
+      wig={!woman && r < 0.45 ? (r < 0.2 ? '#E6E0D4' : '#C9B08C') : undefined}
       tricorn={!woman && r >= 0.45 ? (seed % 2 ? '#1d1a26' : '#3a2a22') : undefined}
       {...p}
     />
@@ -376,7 +379,7 @@ export const Chart: React.FC<{ f: number; d: number; from: number; to: number; a
           {m}
         </text>
       ))}
-      <text x={X0} y={110} fontFamily={FONT} fontWeight={800} fontSize={30} fill="#8f93b0" letterSpacing={4}>
+      <text x={X1} y={110} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={30} fill="#8f93b0" letterSpacing={4}>
         АКЦИЯ КОМПАНИИ ЮЖНЫХ МОРЕЙ · 1720
       </text>
       <path d={area} fill="url(#areaG)" />

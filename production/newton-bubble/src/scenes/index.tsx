@@ -1,7 +1,8 @@
 // Scenes for "Newton vs the Market" — one component per script.json id (variants via props)
 import React from 'react';
-import { interpolate } from 'remotion';
+import { interpolate, staticFile } from 'remotion';
 import { rnd } from '../lib/Person';
+import { Roma, Tim } from '../lib/QPerson';
 import { W, H, FONT, clamp, ease, Hud, Badge, BigText, Counter, Cloud, Sun, slam } from '../lib/World';
 import {
   Newton, Gent, NightSky, Parchment, Wall, LondonSkyline, River, Ship, Coin, CoinRain, Share, Scroll, Candle, PropDefs, Bubble, Title, Stamp, Chart,
@@ -158,7 +159,7 @@ const Orbits: React.FC<SP> = ({ f, d }) => (
   </g>
 );
 
-const Portrait: React.FC<SP & { badge?: string; sub?: string; gallery?: boolean; age?: boolean }> = ({ f, d, badge, sub, age }) => (
+const Portrait: React.FC<SP & { badge?: string; sub?: string; gallery?: boolean; age?: boolean; hosts?: boolean }> = ({ f, d, badge, sub, age, hosts }) => (
   <g>
     <Wall color="#2a2033" floor="#3a2a22" />
     <circle cx={960} cy={420} r={520} fill="url(#goldGlow)" opacity={0.35} />
@@ -174,6 +175,8 @@ const Portrait: React.FC<SP & { badge?: string; sub?: string; gallery?: boolean;
       </g>
     ))}
     {badge && <Badge x={960} y={830} title={badge} value={sub} frame={f} start={d * 0.25} color={GOLD} />}
+    {hosts && <Roma x={300} y={960} frame={f} scale={1.1} arms="point" look={0.8} eyes="wide" mouth="o" />}
+    {hosts && <Tim x={1620} y={960} frame={f} scale={1.1} facing={-1} arms="chin" look={0.8} mouth="smile" />}
     {age && <Counter x={1560} y={260} title="ВОЗРАСТ" from={0} to={77} frame={f} start={d * 0.12} dur={20} color={GOLD} />}
   </g>
 );
@@ -233,7 +236,8 @@ const Promise: React.FC<SP> = ({ f, d }) => (
     <g transform="translate(1060 180) scale(0.333 0.39)">
       <Chart f={f + 200} d={d} from={0} to={6} a={0} b={0.6} price={false} />
     </g>
-    <Gent seed={9} x={1380} y={900} f={f} scale={1} arms="hold" holding="phone" eyes="wide" mouth="o" tricorn={undefined} wig={undefined} hair="spiky" shirt="#3d6fd1" />
+    <Tim x={1660} y={960} frame={f} scale={1.05} facing={-1} arms="hips" mouth="smirk" />
+    <Roma x={1330} y={970} frame={f} scale={1.1} arms="hold" holding="phone" eyes={f > d * 0.6 ? 'wide' : 'normal'} mouth={f > d * 0.6 ? 'o' : 'smile'} look={0.6} />
     <Newton x={500} y={900} frame={f} scale={1} facing={1} arms="point" mouth="flat" />
     <Badge x={500} y={170} title="1720" frame={f} start={d * 0.1} color={GOLD} />
     <Badge x={1380} y={110} title="СЕЙЧАС" frame={f} start={d * 0.55} color={GREEN} />
@@ -279,6 +283,8 @@ const TitleCard: React.FC<SP> = ({ f, d }) => (
         </text>
       </g>
     </Hud>
+    <Roma x={300} y={1050} frame={f} scale={1.1} arms="up" eyes="wide" mouth="o" look={0.5} />
+    <Tim x={1620} y={1050} frame={f} scale={1.1} facing={-1} arms="chin" mouth="smirk" look={0.5} />
   </g>
 );
 
@@ -566,6 +572,12 @@ const PriceStep: React.FC<SP & { from: number; to: number; big?: string; markers
   <g>
     <Chart f={f} d={d} from={from} to={to} a={0.05} b={0.7} markers={markers} big={big} bigAt={0.7} red={red} />
     {!red && to > 3 && <CoinRain f={f} n={8} seed={Math.round(to * 10)} speed={6} />}
+    {!red && (
+      <g>
+        <Tim x={1530} y={1040} frame={f} scale={1.0} arms="hips" mouth={to > 5 ? 'flat' : 'smirk'} look={-0.6} facing={-1} />
+        <Roma x={1770} y={1040} frame={f} scale={1.0} arms={to > 3 ? 'cheer' : 'chin'} eyes={to > 5 ? 'hearts' : 'normal'} mouth={to > 3 ? 'grin' : 'smile'} look={-0.8} facing={-1} />
+      </g>
+    )}
   </g>
 );
 
@@ -810,6 +822,7 @@ const Window: React.FC<SP & { variant: 'rising' | 'neighbors' | 'watching' | 'fo
           </g>
         </Hud>
         <Title y={1040} text="ПИШИ В КОММЕНТАРИЯХ" f={f} start={d * 0.5} size={40} color="#fff" />
+        <Roma x={1750} y={1100} frame={f} scale={0.85} facing={-1} arms="chin" mouth="flat" look={0} />
       </g>
     )}
   </g>
@@ -994,6 +1007,8 @@ const Brain: React.FC<SP & { variant: 'why' | 'april' | 'psy' }> = ({ f, d, vari
           </g>
         </g>
         {variant === 'why' && <Title y={160} text="ПОЧЕМУ ГЕНИЙ ПРОИГРАЛ?" f={f} start={d * 0.05} size={70} color={GOLD} />}
+        {<Roma x={260} y={1020} frame={f} scale={1.0} arms="chin" mouth="flat" look={0.6} />}
+        {<Tim x={1670} y={1020} frame={f} scale={1.0} facing={-1} arms="point" mouth="smile" look={0.6} />}
         {variant === 'psy' && <Stamp x={1150} y={920} text="ПСИХОЛОГИЯ ПОБЕДИЛА" f={f} start={Math.round(d * 0.5)} rot={-4} size={54} />}
       </g>
     )}
@@ -1015,11 +1030,12 @@ const Lesson: React.FC<SP & { n: number; title: string; icon: 'crowd' | 'eyes' |
         <g>
           <Rows f={f} n={14} y={300} x0={-560} x1={560} rows={3} scale={0.55} seed={150} arms="up" mouth="o" eyes="wide" bounce={6} />
           <path d={`M -400 -150 Q 0 ${-300 - Math.sin(f / 8) * 40} 400 -150`} stroke={RED} strokeWidth={10} fill="none" />
+          <Roma x={-80} y={400} frame={f} scale={0.75} arms="up" eyes="wide" mouth="o" bob />
         </g>
       )}
       {icon === 'eyes' && (
         <g>
-          <Gent seed={160} x={-220} y={300} f={f} scale={1.1} look={1} eyes="hearts" mouth="o" arms="down" />
+          <Roma x={-220} y={320} frame={f} scale={1.1} look={1} eyes="hearts" mouth="o" arms="down" />
           <g transform="translate(220 100)">
             {Array.from({ length: 4 }).map((_, i) => <ellipse key={i} cx={0} cy={-i * 22} rx={70} ry={22} fill={i % 2 ? GOLD : GOLD_D} stroke={INK} strokeWidth={2} />)}
             <text y={-140} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill={INK}>ЧУЖАЯ ПРИБЫЛЬ</text>
@@ -1028,7 +1044,7 @@ const Lesson: React.FC<SP & { n: number; title: string; icon: 'crowd' | 'eyes' |
       )}
       {icon === 'pocket' && (
         <g>
-          <Gent seed={161} x={-120} y={300} f={f} scale={1.1} mouth="o" eyes="wide" arms="down" />
+          <Roma x={-120} y={320} frame={f} scale={1.1} mouth="o" eyes="wide" arms="down" />
           <g transform={`translate(${60 + Math.sin(f / 6) * 10} 120)`}>
             <path d="M 0 0 q 60 -60 120 -20 l 20 60 q -40 20 -80 0 Z" fill="#2a2232" />
             <Coin x={100} y={-60 - ((f * 3) % 80)} r={24} f={f} />
@@ -1040,6 +1056,7 @@ const Lesson: React.FC<SP & { n: number; title: string; icon: 'crowd' | 'eyes' |
         <g>
           <path d="M -200 0 L 200 0 L 160 200 L -160 200 Z" fill="#8a6a3a" stroke="#5a3a1a" strokeWidth={8} />
           {Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={-120 + i * 48} cy={-30 - (i % 2) * 30} r={44} fill="#efe6d0" stroke="#5a3a1a" strokeWidth={4} />)}
+          <Tim x={-480} y={320} frame={f} scale={1.05} arms="point" mouth="smile" />
           <g transform={`rotate(${Math.sin(f / 5) * 8} 0 200)`}>
             <path d="M -200 -200 L 200 -200" stroke="#5a3a1a" strokeWidth={0} />
           </g>
@@ -1102,7 +1119,7 @@ const PeopleSame: React.FC<SP & { rules?: boolean }> = ({ f, d, rules }) => (
     <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#181424" />
     <rect x={0} y={0} width={960} height={H} fill="#c99a6a" opacity={0.25} />
     <Gent seed={170} x={480} y={880} f={f} scale={1.2} arms="cheer" mouth="grin" eyes="hearts" />
-    <Gent seed={171} x={1440} y={880} f={f} scale={1.2} arms="cheer" mouth="grin" eyes="hearts" hair="spiky" wig={undefined} tricorn={undefined} shirt="#3d6fd1" holding="phone" />
+    <Roma x={1440} y={900} frame={f} scale={1.2} arms="hold" holding="phone" mouth="grin" eyes="hearts" />
     <Badge x={480} y={140} title="1720" frame={f} start={4} color={GOLD} />
     <Badge x={1440} y={140} title="СЕГОДНЯ" frame={f} start={d * 0.2} color={GREEN} />
     {!rules && <Title y={1010} text="ДЕКОРАЦИИ МЕНЯЮТСЯ. ЛЮДИ — НЕТ" f={f} start={d * 0.45} size={54} color="#fff" />}
@@ -1122,6 +1139,8 @@ const NextTime: React.FC<SP> = ({ f, d }) => (
   <g>
     <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#141022" />
     <Rows f={f} n={20} y={760} rows={3} scale={0.6} seed={180} arms="up" mouth="o" bounce={8} />
+    <Tim x={1250} y={1030} frame={f} scale={0.9} arms="hips" mouth="flat" facing={-1} />
+    <Roma x={700} y={1030 - Math.abs(Math.sin(f / 5)) * 16} frame={f} scale={0.9} arms="up" eyes="hearts" mouth="grin" />
     <BigText x={960} y={260} text="ПОКУПАЙ, ПОКА НЕ ПОЗДНО!" frame={f} start={d * 0.08} size={84} color={GREEN} />
     {f > d * 0.55 && (
       <g opacity={ease(f, d * 0.55, d * 0.7)}>
@@ -1152,11 +1171,11 @@ const Fell: React.FC<SP> = ({ f, d }) => {
           <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#06081a" opacity={0.85} />
           <Hud>
             <g transform="translate(960 420)">
-              <circle r={150} fill={INK} stroke={GOLD} strokeWidth={8} />
-              <circle r={100} fill="none" stroke="#9fb2ff" strokeWidth={4} transform={`rotate(${f}) scale(1 0.4)`} />
-              <circle r={100} fill="none" stroke="#9fb2ff" strokeWidth={4} transform={`rotate(${f + 60}) scale(1 0.4)`} />
-              <circle r={100} fill="none" stroke="#9fb2ff" strokeWidth={4} transform={`rotate(${f + 120}) scale(1 0.4)`} />
-              <text y={30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={90} fill={GOLD}>₭</text>
+<g>
+          <clipPath id="avClip"><circle r={140} /></clipPath>
+          <image href={staticFile('brand/avatar.jpg')} x={-140} y={-140} width={280} height={280} clipPath="url(#avClip)" />
+          <circle r={140} fill="none" stroke={GOLD} strokeWidth={8} />
+        </g>
             </g>
             <text x={960} y={660} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={80} fill="#fff" letterSpacing={4}>КВАНТУМ КАПИТАЛ</text>
             <text x={960} y={720} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={34} fill="#8f93b0">@КвантумКапитал</text>
@@ -1165,6 +1184,8 @@ const Fell: React.FC<SP> = ({ f, d }) => {
               <text y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill="#fff">ПОДПИШИСЬ</text>
             </g>
           </Hud>
+          <Roma x={330} y={1060} frame={f} scale={1.15} arms="wave" mouth="grin" />
+          <Tim x={1590} y={1060} frame={f} scale={1.15} facing={-1} arms="point" mouth="smile" />
         </g>
       )}
     </g>
@@ -1177,8 +1198,11 @@ const Cta: React.FC<SP> = ({ f, d }) => (
     <circle cx={960} cy={440} r={500} fill="url(#goldGlow)" opacity={0.3} />
     <Hud>
       <g transform={`translate(960 400) scale(${Math.max(0.01, slam(f, 4, 16))})`}>
-        <circle r={140} fill={INK} stroke={GOLD} strokeWidth={8} />
-        <text y={30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={90} fill={GOLD}>₭</text>
+<g>
+          <clipPath id="avClip"><circle r={140} /></clipPath>
+          <image href={staticFile('brand/avatar.jpg')} x={-140} y={-140} width={280} height={280} clipPath="url(#avClip)" />
+          <circle r={140} fill="none" stroke={GOLD} strokeWidth={8} />
+        </g>
       </g>
       <text x={960} y={650} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={76} fill="#fff" opacity={ease(f, 10, 20)}>КВАНТУМ КАПИТАЛ</text>
       <g transform={`translate(960 800) scale(${1 + Math.sin(f / 5) * 0.04})`} opacity={ease(f, d * 0.3, d * 0.4)}>
@@ -1186,6 +1210,8 @@ const Cta: React.FC<SP> = ({ f, d }) => (
         <text y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill="#fff">ПОДПИШИСЬ</text>
       </g>
     </Hud>
+    <Roma x={330} y={1060} frame={f} scale={1.15} arms="wave" mouth="grin" look={0.4} />
+    <Tim x={1590} y={1060} frame={f} scale={1.15} facing={-1} arms="point" mouth="smile" look={0.4} />
   </g>
 );
 
@@ -1202,7 +1228,7 @@ const M = (C: React.FC<SP>) => withDefs(C);
 export const MAP: Record<string, React.FC<SP>> = {
   apple: M(AppleScene),
   orbits: M(Orbits),
-  genius: v(Portrait, { badge: 'ГЕНИЙ', sub: 'ИСААК НЬЮТОН' }),
+  genius: v(Portrait, { badge: 'ГЕНИЙ', sub: 'ИСААК НЬЮТОН', hosts: true }),
   crash_hook: M(CrashHook),
   not_war: M(NotWar),
   promise: M(Promise),
@@ -1236,7 +1262,7 @@ export const MAP: Record<string, React.FC<SP>> = {
   bubbles: M(Bubbles),
   legend: v(Bubbles, { legend: true }),
   they_paid: v(Bubbles, { paid: true }),
-  hero: v(Portrait, { badge: 'НАШ ГЕРОЙ' }),
+  hero: v(Portrait, { badge: 'НАШ ГЕРОЙ', hosts: true }),
   newton77: v(Portrait, { badge: 'ПРЕЗИДЕНТ КОРОЛЕВСКОГО ОБЩЕСТВА', age: true }),
   mint: M(Mint),
   half: v(Study, { variant: 'half' }),

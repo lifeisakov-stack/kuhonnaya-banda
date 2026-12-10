@@ -170,6 +170,29 @@ const Shot: React.FC<{ id: string; frames: number; idx: number; nextTrans?: stri
   );
 };
 
+
+// channel header (Квантум Капитал standard): avatar + name + handle, top-left; hidden on title/CTA/end card
+const HIDE_HEADER = new Set(['title', 'cta', 'fell']);
+const ChannelHeader: React.FC = () => {
+  const fr = useCurrentFrame();
+  let i = 0;
+  while (i + 1 < STARTS.length && STARTS[i + 1] <= fr) i++;
+  const id = SCENES[i].id;
+  const local = fr - STARTS[i];
+  let o = HIDE_HEADER.has(id) ? 0 : 1;
+  if (!HIDE_HEADER.has(id) && i > 0 && HIDE_HEADER.has(SCENES[i - 1].id)) o = interpolate(local, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+  if (o <= 0) return null;
+  return (
+    <div style={{ position: 'absolute', left: 36, top: 30, display: 'flex', alignItems: 'center', gap: 14, opacity: o * 0.95, padding: '8px 22px 8px 8px', borderRadius: 60, background: 'rgba(15,13,25,0.55)' }}>
+      <Img src={staticFile('brand/avatar.jpg')} style={{ width: 64, height: 64, borderRadius: '50%', border: '3px solid #f2c14e' }} />
+      <div style={{ fontFamily: 'Montserrat, Arial', lineHeight: 1.05 }}>
+        <div style={{ color: '#fff', fontWeight: 900, fontSize: 26 }}>Квантум Капитал</div>
+        <div style={{ color: '#cfc8e0', fontWeight: 700, fontSize: 18 }}>@КвантумКапитал</div>
+      </div>
+    </div>
+  );
+};
+
 export const Video: React.FC = () => (
   <AbsoluteFill style={{ background: '#0d0b14' }}>
     {SCENES.map((s, i) => {
@@ -181,6 +204,7 @@ export const Video: React.FC = () => (
         </Sequence>
       );
     })}
+    <ChannelHeader />
     {SCENES.map((s, i) =>
       s.audio ? (
         <Sequence key={`a${s.id}`} from={STARTS[i] + LEAD} durationInFrames={s.frames} name={`vo-${s.id}`}>
