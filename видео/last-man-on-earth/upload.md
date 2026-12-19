@@ -71,3 +71,18 @@ Real question: would you rather be the last man on Earth… or one of the 2,000 
 - Категория: **Film & Animation** (или Entertainment). Язык: English (United States).
 - Аудитория: **Not made for kids**: тема донорства и взрослый юмор.
 - Время публикации для США: пт–сб, 12:00–15:00 ET.
+
+## Промпты для Nano Banana (Gemini)
+Прикрепи `thumbnail-A-main.jpg` как референс (персонаж и стиль), потом вставь промпт.
+
+**A — паническое бегство (основная):**
+```
+YouTube thumbnail, 16:9, 1280x720, bold flat 2D vector cartoon style like the attached reference. Keep the SAME main character: round jet-black head, big white googly eyes with brown irises, spiky black hair, bright red hoodie with white drawstrings, dark jeans. He is in the left half of the frame, huge, from the waist up, sprinting toward the camera and looking back over his shoulder in pure panic: eyes wide, mouth open in a scream, sweat drops flying, gripping a wooden baseball bat. Behind him on the right, a massive stampede of hundreds of cartoon women with the same round black heads, colorful dresses, pink heart-shaped eyes and huge grins, arms stretched forward, running straight at him, dust clouds, motion lines. Setting: city street at night under a giant glowing full moon, fiery orange-pink-purple sky, warm orange rim light around the hero, dark vignette. Big bold text top right, white with thick black outline and drop shadow: "MEN LEFT:" and below it a giant red "1" with black outline. Thick yellow curved arrow from the "1" to the hero. High contrast, saturated colors, clean shapes, sharp, readable at small size. No other text, no watermark, no logos.
+```
+
+**B — 4 миллиарда → 1 (для A/B-теста):**
+```
+YouTube thumbnail, 16:9, 1280x720, flat 2D vector cartoon style like the attached reference. Planet Earth in deep space on the left, surrounded by a ring of faded, ghost-like tiny grey men disappearing into sparkles. On top of the planet stands one tiny cartoon man with a round black head, big googly eyes and a red hoodie, hands on his head in shock, glowing, circled by a thick red ring. Right side: bold white text "4 BILLION" with black outline, a yellow arrow pointing down, and a giant glowing red "1" with black outline. Dark starry background, high contrast, clean, readable at small size. No other text, no watermark.
+```
+
+Если Nano Banana искажает буквы: сгенерируй без текста (уберите строки про текст и добавь `no text`), а надписи наложи в Canva шрифтом Montserrat Black.
